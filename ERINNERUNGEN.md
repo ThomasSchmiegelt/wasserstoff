@@ -46,6 +46,10 @@ Surrogat alt gegen neu für den Verbrauch; Kräfte bei Montage, Transport und Ei
   Einzelkanal Re 291 (fRe +2,4 %, Nu 4,2, Luft nach 21 mm auf 95 % Stacktemperatur).
 - `sim/surrogat/` GP über (P_el, Höhe, ΔT_ISA, T_Stack, r.F.) → H₂, Abwärme, Kühlluft, Membran.
 
+**Sicherung:** Git-Repo, privat auf GitHub https://github.com/ThomasSchmiegelt/wasserstoff (Branch main).
+Nicht enthalten (`.gitignore`): `.venv/`, rohe FluidX3D-Felder `*.bin` (1,2 GB, reproduzierbar), FluidX3D-`bin/`,
+LaTeX-Zwischendateien in `bericht/build/` und `entwurf/`. Lauf-Logs in `sim/` sind Belege und bleiben drin.
+
 **Entscheidungen:** Plattenläufe nur als Re-Leiter (reale Re auf 0,1-mm-Gitter instabil); Einzelkanal fein bei realer Re.
 Membranwerte = Richtwerte (Literatur), im Bericht so kennzeichnen. Eigene FluidX3D-Kopien unter `sim/gas/`.
 
