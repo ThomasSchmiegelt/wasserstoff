@@ -1,0 +1,66 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Funktionsprinzip und Komponenten der PEM-Brennstoffzelle
+\subsection{Funktionsprinzip und Komponenten der PEM-Brennstoffzelle}\label{sub:funk}
+
+\beob{Die PEM-Zelle wandelt H$_2$ und O$_2$ elektrochemisch in Strom um — ohne
+Verbrennung, ohne bewegte Teile in der Energieumwandlung.}
+Eine PEM-Zelle erzeugt Strom durch elektrochemische Reaktion von Wasserstoff
+und Sauerstoff an Platin-Katalysatoren, getrennt durch eine protonenleitende
+Membran (PEM):
+
+\begin{align*}
+  \text{Anode:}\quad    &H_2 \rightarrow 2\,H^+ + 2\,e^-\\
+  \text{Kathode:}\quad  &\tfrac{1}{2}\,O_2 + 2\,H^+ + 2\,e^- \rightarrow H_2O\\
+  \text{Gesamt:}\quad   &H_2 + \tfrac{1}{2}\,O_2 \rightarrow H_2O
+\end{align*}
+
+Die theoretische Spannung liegt bei 1{,}23\,V; der Betriebspunkt bei
+0{,}6--0{,}8\,V je Zelle (Aktivierungs-Überspannung $+$ ohmsche Verluste).
+Hunderte Zellen in Reihe (Stack) liefern die Systemspannung
+(typisch 300--500\,V in der Flugzeug-Klasse).
+
+\textbf{Zellen-Aufbau} (jede Einzelzelle):
+\begin{itemize}
+  \item \textbf{Protonen-Membran (PEM)} — leitet H$^+$, trennt H$_2$/O$_2$.
+        LT-Variante: Nafion (60--80\,$^\circ\mathrm{C}$); HT-Variante:
+        PA-PBI oder Ion-Pair (120--200\,$^\circ\mathrm{C}$) — relevant für den
+        Flugbetrieb, weil sich bei $>$100\,$^\circ\mathrm{C}$ das
+        Wasser-Management vereinfacht (vgl.\ \S\ref{sub:indust}, NIMPHEA).
+  \item \textbf{Katalysator-Schichten} — Pt (ggf.\ Pt-Legierung) auf
+        Kohlenstoff-Träger, Anode $+$ Kathode.
+  \item \textbf{Gas-Verteilungsschicht (GDL)} — Kohlenstoff-Papier;
+        gleichmäßige Gasverteilung und Ableitung des Produktwassers.
+  \item \textbf{MEA} — Membran $+$ Katalysator-Schichten $+$ GDL als
+        Sandwich; wertvollste und alterbarste Komponente
+        (vgl.\ \S\ref{sec:maint}).
+  \item \textbf{Bipolarplatten (BPP)} — Stromsammler mit Gas- und
+        Kühlwasser-Kanälen; Graphit oder metallisch beschichtet
+        (vgl.\ \S\ref{sub:bz-aufbau}).
+  \item \textbf{Endplatten / Druckrahmen} — halten den Stack;
+        Dichtung gegen H$_2$/O$_2$-Kreuzvermischung
+        (vgl.\ \S\ref{sub:dichtung}).
+\end{itemize}
+
+\textbf{BOP} (Balance of Plant) — die Komponenten, die die Zelle im Flug
+zum System machen:
+\begin{itemize}
+  \item \textbf{H$_2$-Seite:} Druckregelung, Massendurchflussmessung,
+        Recirculation, Purge-Ventil, Tank (vgl.\ \S\ref{sec:tank}).
+  \item \textbf{Luftseite:} Kompressor, Filter, Befeuchtung
+        (vgl.\ \S\ref{sec:humid}), Recirculation mit Purgierung.
+  \item \textbf{Kühlung:} Kühlmittelkreislauf (Glykol-Wasser),
+        Kondensatablauf, Thermomanagement.
+  \item \textbf{Leistungselektronik:} DC-DC-Wandler, Inverter für
+        den AFM (vgl.\ \S\ref{sec:afm}).
+  \item \textbf{Steuerung (EMS):} Membran-Füllgrad, Kaltstart-PTC,
+        Stromlimitierung, Diagnose.
+\end{itemize}
+
+\beob{Die PEM-BZ ist eine konstante DC-Quelle. Lastwechsel im Flug
+(Steigen, Kreuzen, Landen) regeln über Luftmenge und Stromrichter;
+die Batterie (\S\ref{sec:batterie}) deckt Spitzenlast.}
+
+\fund{Prinzip: PEM-Grundlagen; HT-PEM: NIMPHEA (CORDIS 101101407,
+Betrieb $>$120\,$^\circ\mathrm{C}$); FAME (Clean Aviation, GA 101140559);
+Iron Pod 1{,}2\,MW PEM-System (Airbus Newsroom, 17.01.2024).}
+\status{Funktions-Erklärung als Einstieg zu Kap.\ 2 (Sektion 2.1);
+die Abschnitte \ref{sub:o2-druck}--\ref{sub:bz-raum} bauen darauf auf.}

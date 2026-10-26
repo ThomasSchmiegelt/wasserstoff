@@ -1,0 +1,15 @@
+00_titel_abstract.pdf	1-2
+kapitel01_Einleitung_und_Fragestellung.pdf	3-3
+kapitel02_BZ_im_Flugbetrieb_Systemaspekte.pdf	4-17
+kapitel03_Automotive-Synergien.pdf	18-18
+kapitel04_Speicher-Geometrie_Kugeltank_vs_Zylind.pdf	19-19
+kapitel05_Automotive-Gleichteile_Erweiterte_Syne.pdf	20-20
+kapitel06_Produktwasser_und_Magnetkühlung.pdf	21-21
+kapitel07_Lieferanten_H2-Komponenten_und_Leitung.pdf	22-22
+kapitel08_System-Integration_Personenflugzeug_fü.pdf	23-26
+kapitel09_Erster_Prototyp_Testverfahren_Montagev.pdf	27-30
+kapitel10_Axialfluss-Maschine_AFM_Auslegung_Fert.pdf	31-32
+kapitel11_Wasserstoff-Sicherheit_im_Luftfahrtbet.pdf	33-35
+kapitel12_Offene_Fragen.pdf	36-36
+kapitel13_Conclusion.pdf	37-37
+kapitel14_Zitierte_Quellen.pdf	38-39

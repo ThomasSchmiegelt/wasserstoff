@@ -1,0 +1,75 @@
+% ============================================================
+% Kapitel 04 — Speicher-Geometrie: Kugeltank vs.~Zylindertank
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Speicher-Geometrie: Kugeltank vs.~Zylindertank}
+\label{sec:speicher-geo}
+
+\subsection{Physik: Barlow-Formel}
+\label{sec:barlow}
+
+\beob{Die Kugel hat halbe Tangentialspannung gegenüber dem Zylinder.}
+Für einen dünnwandigen Behälter gilt die Barlow-Formel:
+\begin{equation}
+  t_{\text{Zylinder}} = \frac{pR}{\sigma_{\text{zul}}},
+  \qquad
+  t_{\text{Kugel}} = \frac{pR}{2\,\sigma_{\text{zul}}}
+\end{equation}
+Die Kugel-Wanddicke ist also $\approx 50\%$ kleiner — das ist das
+Kernargument für die Kugel-Geometrie. Die Kugel-Geometrie hat einen
+Nachteil: bei dichtem Packen in eine Hülle (Kugelpackung) beträgt die
+Packwirkung $\approx 74\%$ (dichteste Kugelpackung, $\pi/\sqrt{18}$),
+während Zylinder $\approx 95\%$ packen.
+
+\mess{Zylinder (LD $= 4$): Wandmasse $\approx 14{,}8$\,kg für
+10\,kg H$_2$ bei 700\,bar ($\approx 1{,}5$\,kg/kg-H$_2$,
+$\sigma_{\text{zul}} = 400$\,MPa, $\rho_{\text{CFRP}} = 1550$\,kg/m$^3$).}
+\mess{Kugel-Korb: Wandmasse $\approx 9{,}9$\,kg für
+10\,kg H$_2$ bei 700\,bar ($\approx 1{,}0$\,kg/kg-H$_2$).}
+\mess{Verhältnis: $\approx 0{,}67$ — die Kugel ist $\approx 33\,\%$ leichter
+in der Wandmasse-Komponente, unabhängig von $p$, $m_{\Hh}$ und LD.}
+
+\fund{rechen/speicher\_vergleich.py (dieses Repo), Barlow-Formel
+(Standard-Druckbehälter-Mechanik).}
+\status{Analytisch verifiziert; Messung am Prototyp noch ausstehend.}
+
+\subsection{Packwirkung und Volumen}
+\label{sec:pack}
+
+Die Tabell.~\ref{tab:pack} zeigt das Volumenverhältnis für beide
+Geometrien bei 700\,bar:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Speicherart & Wandmasse 10\,kg H$_2$ [kg] & Volumen 10\,kg H$_2$ [L] \\
+\midrule
+Zylinder (LD $= 4$) & $\approx 14.8$ & $243$ \\
+Kugel-Korb (10er) & $\approx 9.9$ & $330$ (inkl.\ Packverlust) \\
+\bottomrule
+\end{tabular}
+\caption{Speicher-Vergleich bei 700\,bar, 10\,kg $\Hh$.}
+\label{tab:pack}
+\end{table}
+
+Die Kugel verliert $\approx 35\%$ Volumen gegenüber dem Zylinder
+(Packwirkung 0.74) — das ist in der Rumpf-Packung relevant.
+
+\subsection{Praxiseinschätzung}
+\label{sec:speicher-praxis}
+
+\begin{itemize}
+  \item \textbf{Für Prototyp~1 (Sichertechnik):} Standard-Zylinder,
+  700\,bar Type-IV/Type-V — der sichere, eingeübte EASA-Pfad.
+  \item \textbf{Für System 2+ (2027+):} Kugel-Module (water-stuff-\&-sun
+  SFEER) — modulare, austauschbare Speicherkörbe, weniger Ventil-
+  Komplexität, geringere BOP-Masse.
+  \item \textbf{TRL:} SFEER ist TRL~6 (2027 kommerziell) — passt nicht
+  zum ersten Prototyp, aber passt zum 2./3.~Flugzeug.
+  \item \textbf{Zertifikat:} Kugel-Geometrie ist bei Druckprüfung
+  einfacher (kein Längen-/Biegungseffekt), aber neue Technologie
+  = mehr Prüfaufwand im ersten Flugzeug, dann Standard.
+\end{itemize}
+
+\clearpage

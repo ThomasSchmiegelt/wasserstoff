@@ -1,0 +1,9 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'build/k_05_automotive_gleichteile.blg'
+[53] biber:340> INFO - === Mi Okt 21, 2026, 20:04:58
+[63] Biber.pm:419> INFO - Reading 'build/k_05_automotive_gleichteile.bcf'
+[106] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
+[115] bbl.pm:660> INFO - Writing 'build/k_05_automotive_gleichteile.bbl' with encoding 'UTF-8'
+[115] bbl.pm:763> INFO - Output to build/k_05_automotive_gleichteile.bbl
+[115] Biber.pm:131> WARN - The file 'build/k_05_automotive_gleichteile.bcf' does not contain any citations!
+[115] Biber.pm:133> INFO - WARNINGS: 1

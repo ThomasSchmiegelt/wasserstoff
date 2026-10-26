@@ -1,0 +1,93 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — BZ in der Raumfahrt — Material, Brennstoff, Sicherheit, Normen
+\subsection{BZ in der Raumfahrt — Material, Brennstoff, Sicherheit, Normen}\label{sub:bz-raum}
+Die Raumfahrt ist seit 1965 das längste PEM-Dauerbetriebsexperiment der Welt —
+ISS-Elektrolyse-MEA $>$~54\,000~h im Referenzversuch, $>$~25\,000~h
+Flugbetrieb. Sie liefert die einzige Long-Life-Evidenz für Nafion-
+Membranen unter echten Belastungen.
+
+\subsubsection{Einsätze und Leistung}
+\begin{itemize}
+  \item \textbf{Gemini 1--4 (1965/66):} erste BZ im All — 2$\times$~1\,kW
+  PEM (GE), sulfoniertes Polystyrol, $<$~650~W gemessen, $-$~200~h;
+  Membran brach bei zu wenig Wasser (Du Pont Nafion-Lücke).
+  \item \textbf{Apollo 7-17 (1968-72):} alkaline (KOH, keine Membran)
+  $\approx 1{,}5$\,kW pro SM; $>$~200~h pro Flug.
+  \item \textbf{Space Shuttle (1981--2011):} 3 alkaline Systeme
+  $\approx 20$\,kW (96 Zellen); LH$_2$ + LOX, Wasser-Produktion
+  $>$~Bedarf der Besatzung.
+  \item \textbf{ISS (seit 2006):} PEM-Elektrolyse-Split (O$_2$ aus Wasser,
+  28 Zellen, $\approx 200$\,A/\text{ft}$_2$), H$_2$ für Wiederaufarbeitung;
+  die langlebigste PEM-Hardware.
+\end{itemize}
+\subsubsection{Brennstoff und Materialien}
+\begin{itemize}
+  \item \textbf{Brennstoff:} LH$_2$ + LOX, kryogen in Drucktanks; keine
+  Umgebungsluft (im Vakuum ist Luftzug unmöglich). H$_2$-Qualität
+  $>$~99{,}97\,\% (ISO-14687-Analogon,
+  CO $<$~0{,}2\,\textmu mol/mol wegen Pt-Vergiftung).
+  \item \textbf{Membran:} Nafion 112/115 (perfluoriertes Polymer,
+  sulfoniert), 100--160\,\textmu m; bei Gemini zunächst sulfoniertes
+  Polystyrol (brach durch Austrocknung) — Nafion löste das
+  Wasser-Halten-Problem.
+  \item \textbf{Katalysator:} Pt $\approx$ 4 mg/cm$^2$, trägerlos (Raumfahrt: keine Trägerkorrosion); Automobil: 0{,}5 mg/cm$^2$ auf Kohlenstoffträger.
+  \item \textbf{Bipolarplatte:} SS316L / Cu-Legierung (nicht C-C-Komposit,
+  da kein Gewichtsbudget wie im Auto); Kühlung durch Wasser-Kreislauf.
+  \item \textbf{Wasserprodukt:} trinkbares Wasser als Nebenprodukt —
+  das eigentliche wirtschaftliche Argument der Raumfahrt-BZ.
+\end{itemize}
+\subsubsection{Sicherheit — die Raumfahrt-Erfahrung}
+\begin{itemize}
+  \item \textbf{Lehrstück Gemini:} erste PEM-Systeme verloren Wasser-
+  haltung (Membran trocken) und Leistung — Konsequenz: geschlossener
+  Wasser-Kreislauf mit Hygrometern an Anode \emph{und} Kathode,
+  automatischer Stopp bei Unterfeuchtung; Nafion-Passage auf 65\,°C
+  mit 100\,\% RH-Puffer.
+  \item \textbf{Trennung H$_2$/O$_2$:} in der Raumfahrt strikt räumlich
+  (H$_2$-Tanks vs. O$_2$-Tanks an entgegengesetzten Fahrzeugseiten),
+  kein Durchmischen in Zellen; jeder Tank mit Druckbegrenzer,
+  Vent-Schott und Leck-Alarm; Zündquellen-Schutz durch
+  Potential-Isolation der BZ-Gehäuse.
+  \item \textbf{Leck-Detektion:} Katalytische H$_2$-Sensoren (PdO-
+  basiert) + Ultraschall-Leck-Listener am Stackrahmen; Schwellenwert
+  $<$~1\,\% des Nennstroms — Alarm an Bord.
+  \item \textbf{Lehren aus Apollo~1 (27.01.1967):} reines O$_2$ bei
+  $\approx 1{,}18$\,bar — Brand in Sekundenbruchteilen. Folgerung für BZ-Tanks:
+  kein brennbares Gasgemisch in geschlossenen Fächern; Trennung auf Tank-Ebene.
+  \item \textbf{Redundanz:} doppelte Zuleitungen H$_2$ und O$_2$;
+  unabhängige Ventile; Bypass-Pumpe (kein Single-Point-of-Failure im Gasweg).
+ \end{itemize}
+\subsubsection{Normen und Standards (Raumfahrt)}
+\begin{itemize}
+  \item \textbf{ECSS-Q-ST-00-C:} ESA-Raumfahrt-Qualifizierung (Struktur,
+  Umgebungs- und Systemtests) — Vorbild für die FCS-Aufbauprüfung.
+  \item \textbf{NASA-STD-6001:} System Safety (Gefährdanalyse, HSE) für
+  H$_2$/O$_2$-Anlagen an Bord.
+  \item \textbf{MIL-STD-883/202:} mechanische Umgebungshärtung
+  (Schwingung, Stoß, thermische Zyklen) für die FCS-Hardware.
+  \item \textbf{ISO 14687 (2019):} H$_2$-Qualität für PEM-BZ
+  (Index $>$~99{,}97\,\%, CO $<$~0{,}2\,$\textmu$mol/mol) — in der
+  Raumfahrt als Bord-Spezifikation übernommen.
+  \item \textbf{EASA GTR-13 / CS-25:} Luftfahrt-Betreibervorschriften —
+  auf FCS-Integration anwendbar.
+\end{itemize}
+\subsubsection{Überleben der Membran bei Raketenstart}
+Der Start ist die härteste mechanische Umgebung im BZ-Lebenszyklus.
+\begin{itemize}
+  \item \textbf{Vibration} (NASA-Glenn-Vorgabe): sinusoidal auf
+  dem FCS-Rahmen, 5--100~Hz, dann random auf der
+  Plattform; die Bipolarplatten sind so geklemmt, dass die Membran
+  keinen Schlupf erfährt.
+  \item \textbf{Stoß:} $<$~100\,g (kurze Pulse) — die starren
+  Endplatten tragen die Last, nie die Membran.
+  \item \textbf{Thermik beim Start:} die Membran
+  arbeitet bei 65--95\,°C. Beschleunigungs- und
+  Druckschwankungen (Boil-off) im Tank übernimmt der starre
+  Zellrahmen (Endplatten), nicht die Membran.
+  \item \textbf{Strahlung} (Erdorbit): Protonen- und
+  Elektronen-Bestrahlung — ertragen die ISS-MEAs
+  $>$~25~k~h Flugbetrieb \emph{ohne} messbare
+  Leistungseinbußen (ESA-Berichte 2015/2020).
+\end{itemize}
+
+
+\beob{Befund: Die Raumfahrt-PEM ist das laängste PEM-Dauerbetriebsexperiment der Welt: MEA-Labor-Referenz $>$~54\,000\~h, $>$~25\,000\~h Flugbetrieb. Nafion mit Pt (trägerlos) erträgt Vibration, Stoß und Strahlung.}

@@ -1,0 +1,14 @@
+{
+ "hinweis": "Elmer StressSolve 2D: alpha*(1+nu) und sigma_z nachgerechnet",
+ "elmer": {
+  "sx_min": -16.94263390520784,
+  "sz_min": -16.317930516795858,
+  "vm_max": 13.403779861340949
+ },
+ "python": {
+  "sx_min": -15.283656697214662,
+  "sz_min": -15.654427613148494,
+  "vm_max": 12.600077381305093
+ },
+ "abweichung_vm_rel": 0.06378551938326349
+}

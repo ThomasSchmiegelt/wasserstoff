@@ -1,0 +1,84 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Stack-Aufbau und Kern-Materialien
+\subsection{Stack-Aufbau und Kern-Materialien}\label{sub:bz-aufbau}
+Eine PEM-Zelle besteht aus MEA, Bipolarplatte und Dichtung; der Stack aus
+N-Zellen, Endplatten und Zugstaben. Materialkern (nach US-DOE, Fraunhofer):
+
+\begin{itemize}
+  \item \textbf{Membran (PEM):} Nafion-ER, perfluoriert, 100--160\,\textmu m;
+  im Flugbetrieb: Membranfeuchte-Enthaltung ist entscheidend (s. o.).
+
+  \item \textbf{Katalysator:} Pt/C (Anode), Pt-Fe/C (Kathode) auf
+  Kohlenstoff-Träger — CO-Extremempfindlichkeit (s. ISO 14687, 0{,}2\,\textmu mol/mol).
+  \item \textbf{GDL:} Kohlepapier, PTFE-halogen, 400--800\,nm Poren; Wassertransport.
+
+  \item \textbf{Bipolarplatte:} Kohlenstoffkomposit, SS316L oder Al (mit
+  korrosionsbeständigem Coating) — Stromleitung, Gasverteilung, Kühlung.
+\end{itemize}
+
+Abbildung~\ref{fig:bz-stack} zeigt den Aufbau an einem 3D-Anschauungsmodell
+(\texttt{cad/bz\_stack.py}). Die Maße folgen aus der Annahme in
+Kapitel~\ref{sec:integration} (50\,kW, 180\,V): 250~Zellen à 0{,}72\,V,
+278\,A bei 1{,}0\,A/cm$^2$ $\Rightarrow$ 280\,cm$^2$ aktive Fläche
+(280 $\times$ 100\,mm), Zellpitch 1{,}3\,mm, Stack-Länge $\approx$ 385\,mm.
+\status{Plausibilitätswerte (Automotive-typisch), nicht gegen ein Datenblatt geprüft.}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_stack_stack}
+    \caption{Stack: Endplatte (Nassseite, Al-Druckguss, verrippt) mit
+    Medienanschlüssen, Zugstangen M10, Cu-Stromabnehmer mit Fahne.}
+  \end{subfigure}\par\medskip
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_stack_explosion}
+    \caption{Einzelzelle (Explosion): BPP · Dichtung · GDL · CCM ·
+    GDL · Dichtung · BPP.}
+  \end{subfigure}
+  \caption{PEM-Stack, 3D-Modell. $\Hh$-Anschlüsse: Klemmringverschraubung
+  in Swagelok-Bauart (Edelstahl 316, Rohr-AD 12\,mm, Maße angenähert); Luft und
+  Kühlmittel: Stutzen PA66-GF (schwarz) mit Markierungsring blau bzw.\ grün (Gegenstrom). Bipolarplatten mit beidseitigem Flowfield
+  (50 Kanäle 1 $\times$ 0{,}4\,mm) und Manifold-Durchbrüchen.}
+  \label{fig:bz-stack}
+\end{figure}
+
+\textbf{Medienanschlüsse.} Alle sechs Anschlüsse liegen auf der Nassseite
+(Tabelle~\ref{tab:bz-anschluesse}). Luft und $\Hh$ strömen im Gegenstrom durch
+den Stack. Das Produktwasser hat keinen eigenen Anschluss: Es entsteht an der
+Kathode und verlässt den Stack mit der Abluft (Dampf und Tropfen). Der
+Luft-Austritt ist damit zugleich der Wasser-Austritt.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Medienanschlüsse des Stacks (Modell, Nassseite)}
+  \label{tab:bz-anschluesse}
+  \begin{tabular}{l l >{\raggedright\arraybackslash}p{8.2cm}}
+    \toprule
+    Anschluss & Ausführung & Funktion \\
+    \midrule
+    Luft ein & PA66-GF, blau & Verdichtete, befeuchtete Luft zur Kathode ($\Oo$-Lieferant) \\
+    Luft aus & PA66-GF, blau & Kathodenabgas: $\Oo$-arme Luft + Produktwasser
+      (Dampf/flüssig), weiter zu Wasserabscheider bzw.\ Befeuchter \\
+    Kühlung ein/aus & PA66-GF, grün & Wasser-Glykol-Kreis durch die Bipolarplatten;
+      führt die Abwärme ab, etwa so groß wie die elektrische Leistung ($\eta \approx 50$\,\%) \\
+    $\Hh$ ein & Edelstahl 316 & Wasserstoff vom Druckregler zur Anode \\
+    $\Hh$ aus & Edelstahl 316 & Anodenaustritt: nicht verbrauchter $\Hh$ zurück in die
+      Rezirkulation (Pumpe/Ejektor); zeitweise Purge, um $\mathrm{N_2}$ und Wasser auszutragen \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Größenordnung am Auslegepunkt (250 Zellen, 278\,A, Faraday):
+$\dot n_{\Hh} = N I/(2F) = 250 \cdot 278/(2 \cdot 96\,485) \approx 0{,}36$\,mol/s,
+also $\approx 0{,}73$\,g/s bzw.\ 2{,}6\,kg/h $\Hh$ (ohne Purge-Verluste) und
+ebenso $\approx 0{,}36$\,mol/s Produktwasser $\approx 6{,}5$\,g/s bzw.\ 23\,kg/h.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{bz_stack_h2_detail}
+  \caption{$\Hh$-Anschluss: Klemmringverschraubung in Swagelok-Bauart
+  (Edelstahl 316, Dichtring, Gehäuse SW\,24, Überwurfmutter SW\,22,
+  Rohr 12 $\times$ 1\,mm; Maße angenähert, kein Original-CAD), darüber die
+  Kunststoffstutzen für Kühlmittel (grün) und Luft (blau).}
+  \label{fig:bz-h2-anschluss}
+\end{figure}

@@ -1,0 +1,50 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — O$_2$-Druckabfall im Kreuzflug
+\subsection{O$_2$-Druckabfall im Kreuzflug}\label{sub:o2-druck}
+\label{sec:oxy}
+
+\beob{Bei steigender Höhe fällt der O$_2$-Partialdruck ab.}
+An 10.000\,ft ($p_{\text{Amb}}\approx 296$\,hPa, $\approx 27\%$ unter Meeresniveau)
+steht $27\%$ weniger $\Oo$ für die Kathodenreaktion zur Verfügung. Die
+Kathoden-Überspannung $\eta_{\text{Kathode}}$ steigt logarithmisch mit dem
+Abfall des O$_2$-Partialdrucks:
+\[
+  \eta_{\text{Kathode}} \propto \ln\!\left(\frac{p_{\Oo,\,\text{Ref}}}{p_{\Oo,\,\text{Höhe}}}\right)
+  \quad\Longrightarrow\quad
+  p_{\Oo} \downarrow 27\% \;\Rightarrow\; \Delta V \uparrow \approx 60\text{--}120\;\text{mV pro BZ}
+\]
+
+\mess{Bei 10.000\,ft: $p_{\Oo}/p_{\Oo,0} \approx 0.73$.}
+Für einen 100-BZ-Stack ergibt das $\approx 6\text{--}12$\,V Spannungseinbruch
+— je nach Lastpunkt und Membran-Eigenschaft. Der BZ-Stromrichter muss
+diese Spannungsschwankung innerhalb der Batterielade-Toleranz halten.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; arXiv 2502.08688v1 — 12.02.2025.}
+\status{Quantifiziert, aber Messung an unserem Stack noch ausstehend.}
+
+\subsubsection{Sizing-Konsequenz}
+\label{sec:oxy-sizing}
+
+Wer die BZ mit Meeres-Level-Kennlinie plant und den Druckabfall ignoriert,
+unterdimensioniert den Stack um $\approx 10$--$20\%$ (je nach Höheprofil).
+Für das Sizing sind deshalb zwei Optionen offen:
+
+\begin{itemize}
+  \item \textbf{Konservativ:} 25\;\% Überdimensionierung bei Meeresniveau-Kennlinie.
+  Einfach, aber schwerer (und die BZ ist das schwerste Einzelmittel im System).
+  \item \textbf{Korrekturm:} Ein Höhen-Mess-/Korrekturmodell in \texttt{rechen/}
+  anlegen, das pro Höhe die Kathoden-Überspannung und die Membran-Leitfähigkeit
+  korrigiert (siehe Gl.~\ref{eq:membran}).
+  Besser, aber benötigt einen Auslegepunkt (Höheprofil).
+\end{itemize}
+
+\begin{equation}
+  \label{eq:membran}
+  V_{\text{BZ}}(H) = V_{\text{BZ}}(0) - \eta_{\text{Kathode}}(p_{\Oo}(H), J)
+               - \eta_{\text{Membran}}(\lambda_{\text{Membran}}(H), J)
+               + \eta_{\text{Rekombination}}(J)
+\end{equation}
+
+wobei $J$ die Stromdichte, $\lambda_{\text{Membran}}$ der Membran-Füllgrad
+(Füllfraktion aus Luftfeuchte, Druck und Temperatur) ist. Die Gleichung macht
+deutlich: die Membran-Füllfraktion ist der kritische Punkt — bei 296\,hPa
+muss die BZ die Membran aktiv mit Wasser benetzen, sonst trocknet sie aus.

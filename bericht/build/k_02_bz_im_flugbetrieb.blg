@@ -1,0 +1,9 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'build/k_02_bz_im_flugbetrieb.blg'
+[54] biber:340> INFO - === Do Okt 22, 2026, 16:04:34
+[67] Biber.pm:419> INFO - Reading 'build/k_02_bz_im_flugbetrieb.bcf'
+[109] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
+[118] bbl.pm:660> INFO - Writing 'build/k_02_bz_im_flugbetrieb.bbl' with encoding 'UTF-8'
+[118] bbl.pm:763> INFO - Output to build/k_02_bz_im_flugbetrieb.bbl
+[118] Biber.pm:131> WARN - The file 'build/k_02_bz_im_flugbetrieb.bcf' does not contain any citations!
+[118] Biber.pm:133> INFO - WARNINGS: 1

@@ -1,0 +1,30 @@
+<section id="recherche" data-transition="fade" style="background:#F5F3EE;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B4501F">01 · Recherche</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:600;line-height:1.1">Vor dem Rechnen: Literatur, Patente, Normen</h2>
+</div>
+<div style="display:flex;gap:64px">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:30px;line-height:1.4">Der Agent hat sich ein eigenes Recherche-Werkzeug geschrieben: Abfragen an arXiv, PubMed, Google Patents und das Europäische Patentamt, Treffer mit Fundstelle und Datum in einer Liste.</p>
+<p style="font-size:30px;line-height:1.4">Daraus entstanden die Grundlagenkapitel des Berichts: Flugbetrieb gegenüber Auto, Werkstoffe und Dichtungen, Normen, Lieferanten, Patente. Im Bericht stehen 34 Quellen.</p>
+<p style="font-size:30px;line-height:1.4">Für die Berechnung: Werkstoffwerte der Membran, Quellverhalten, Lastvielfache nach CS-23.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Was dabei auffiel</h3>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:28px 32px">
+<p style="font-size:30px;font-weight:600">Datenbanken sperren</p>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Google Patents blockt automatische Abfragen, andere brauchen einen Zugangsschlüssel</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:28px 32px">
+<p style="font-size:30px;font-weight:600">Fundstellen prüfen</p>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Jede Quelle mit Link und Prüfdatum; aus der arXiv-Nummer lässt sich das Erscheinungsjahr nicht ablesen</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:28px 32px">
+<p style="font-size:30px;font-weight:600">Richtwert ist nicht Datenblatt</p>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Werkstoffwerte im Bericht als Richtwerte gekennzeichnet</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6372">KI an einem Beispiel · 5</p>
+<aside>Die Recherche kam vor der Berechnung. Der Agent hat sich dafür ein kleines Werkzeug gebaut, das Literaturdatenbanken und Patentämter abfragt und die Treffer mit Fundstelle in eine Liste schreibt. Daraus hat der Agent die ersten Dokumente erzeugt, die Grundlagenkapitel des Berichts: Was ist im Flugzeug anders als im Auto, welche Werkstoffe und Dichtungen, welche Normen, wer liefert was, welche Patente gibt es. Drei Erfahrungen: Erstens sperren viele Datenbanken automatische Abfragen oder wollen eine Registrierung. Zweitens muss jede Quelle geprüft werden. Ein Beispiel: Der Agent hat anfangs aus der Nummer eines Fachartikels auf dessen Erscheinungsjahr geschlossen, das stimmt nicht immer. Deshalb steht bei jeder Quelle, wann sie geprüft wurde. Drittens: Die Werkstoffwerte für die Membran sind Größenordnungen aus der Literatur, keine Datenblattwerte. Das steht so im Bericht. Und viertens: Viele Fragen ließen sich mit der Recherche allein nicht klären. Wie sieht der Stack konkret aus, wo sitzt die Dichtung, wo wird es eng? Dafür brauchte es ein Modell, das zeige ich als Nächstes.</aside>
+</section>

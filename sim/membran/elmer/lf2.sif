@@ -1,0 +1,71 @@
+Header
+  Mesh DB "." "netz"
+End
+Simulation
+  Coordinate System = Cartesian 2D
+  Simulation Type = Steady
+  Steady State Max Iterations = 1
+  Post File = "lf2.vtu"
+End
+Body 1
+  Equation = 1
+  Material = 1
+End
+Body 2
+  Equation = 1
+  Material = 2
+End
+Material 1  ! GDL isotrop (Vergleichsfall)
+  Youngs Modulus = 40.0
+  Poisson Ratio = 0.1
+  Heat Conductivity = 1.0
+  Heat Expansion Coefficient = 0.0
+  Reference Temperature = 0.0
+End
+Material 2  ! Membran NR-211, 80 C, a = 1
+  Youngs Modulus = 65.25
+  Poisson Ratio = 0.4
+  Heat Conductivity = 1.0
+  Heat Expansion Coefficient = 0.14457559377224555   ! alpha' = alpha (1+nu): Elmer-2D ohne z-Waermedehnung (B-BZ-007)
+  Reference Temperature = 0.0
+End
+Equation 1
+  Active Solvers(2) = 1 2
+End
+Solver 1  ! Traeger der Quelldehnung: T = 1 ueberall
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+  Linear System Solver = Direct
+  Linear System Direct Method = UMFPack
+End
+Solver 2
+  Equation = Linear elasticity
+  Procedure = "StressSolve" "StressSolver"
+  Variable = -dofs 2 Displacement
+  Calculate Stresses = True
+  Displace Mesh = False
+  Linear System Solver = Direct
+  Linear System Direct Method = UMFPack
+End
+Boundary Condition 1  ! Steg unten (Anoden-BPP)
+  Target Boundaries = 1
+  Temperature = 1.0
+  Displacement 1 = 0.0
+  Displacement 2 = 0.0
+End
+Boundary Condition 2  ! Steg oben (Kathoden-BPP), Verpressung
+  Target Boundaries = 2
+  Temperature = 1.0
+  Displacement 1 = 0.0
+  Displacement 2 = -0.06
+End
+Boundary Condition 3  ! Symmetrie
+  Target Boundaries = 3
+  Temperature = 1.0
+  Displacement 1 = 0.0
+End
+Boundary Condition 4  ! Kanal frei
+  Target Boundaries = 4
+  Temperature = 1.0
+End

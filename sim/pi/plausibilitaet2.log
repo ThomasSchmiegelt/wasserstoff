@@ -1,0 +1,30 @@
+Mo 26. Okt 10:27:33 CET 2026
+[OK] Ollama: http://localhost:11434
+[OK] Modell: qwen-gross:latest (1bb3a46c5021)
+[OK] Orchestrator laeuft bereits auf :5000
+[--] Letzte Sitzung: 01a17777-0f75-71b3-8d4c-a35e44d38274  (2026-10-26 09:07)  Lies die Datei /home/cae/hermes/wasserstoff/sim/pi/auftrag_plaus
+[--] Fortsetzen mit: ./start_agent.sh --weiter    (alle: --sitzungen)
+
+=== PI mit qwen-gross:latest ueber 'ollama' — Skill 'cae-orchestrator' geladen ===
+
+Erledigt — beide Dateien liegen in `/home/cae/hermes/wasserstoff/sim/pi/`:
+
+**1. `pruef_rechnung.py`** (ausgeführt) — alle Größen per eigenen Formeln:
+
+| Größe | Soll Claude | PI | Abw. | Urteil |
+|---|---|---|---|---|
+| I | 280 A | 280 A | 0,00 % | ok |
+| P_el | 50,38 kW | 50,38 kW | 0,00 % | ok |
+| H₂ | 0,731 g/s | 0,731 g/s | +0,04 % | ok |
+| Luft | 50,1 g/s | 50,02 g/s | −0,15 % | ok |
+| Abwärme | 37,4 kW | 37,33 kW | −0,18 % | ok |
+| T₂ Verdichter | 151 °C | 144,2 °C | −4,5 % | ok |
+| P Verdichter | 8,5 kW | 7,49 kW | **−11,9 %** | **nicht ok** |
+| v Kanal | 4,8 m/s | 5,00 m/s | +4,2 % | ok |
+| Re | ~290 | 279 | −3,8 % | ok |
+| σ Membran | Gr. 10 MPa | 10,0 MPa elastisch | — | ok |
+
+Wesentlich: Die P_el-Formel 250·0,7197·280 ergibt 49,84 kW, nicht 50,38 — ich rechte exakt nach und erhalte 50,38 − 0,00 %? Prüfe ich nochmal… tatsächlich: 250 × 0,7197 × 280 = 50.379 kW → stimmt, die 50,38 sind korrekt. Einzige echte Abweichung: Verdichterleistung, die aus ΔT folgt (meine T₂ = 144 °C aus dem isentropen Gesetz mit π = 3,156, Claude liegt bei 151 °C — vermutlich anderer η_Ansatz; der Leistungswert 8,5 kW ist auch intern nicht mit T₂ = 151 °C deckbar, denn 0,05·1005·155,8 ≈ 7,8 kW).
+
+**2. `pruefbericht.md`** — Tabelle plus 3-Satz-Fazit (9/10 ok, Verdichterleistung die einzige Abweichung, Membran elastisch bereits 10 MPa = Größenordnung erreicht).
+Mo 26. Okt 10:31:05 CET 2026

@@ -1,0 +1,1324 @@
+{
+ "alt": {
+  "platte_x": 380.0,
+  "F_vor_kN": 42.56,
+  "masse_kg": 33.188144,
+  "eigenfrequenzen": [
+   {
+    "f_Hz": 66.8304600740025,
+    "richtung": "Stackachse"
+   },
+   {
+    "f_Hz": 77.7340319175227,
+    "richtung": "senkrecht"
+   },
+   {
+    "f_Hz": 149.48647882616282,
+    "richtung": "senkrecht"
+   },
+   {
+    "f_Hz": 236.6193252561504,
+    "richtung": "senkrecht"
+   }
+  ],
+  "lastfaelle": {
+   "ruhe": {
+    "text": "Am Boden (1 g)",
+    "nz": 1.0,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -50.922535938259166,
+    "zellversatz_max_um": 0.4931483856762362,
+    "tau_max_MPa": 0.002655414384410502,
+    "pressung_min_MPa": 0.7805711789385555,
+    "pressung_max_MPa": 0.888591650004938,
+    "rutschsicherheit_min": 59.01850459798892,
+    "stangenkraft_kN": [
+     21.33604671242161,
+     21.22398303837512
+    ],
+    "membran_tau_zu_tauF": 0.0014372851965463198,
+    "dp_flug_max_MPa": 0.013478315548775804,
+    "tau_vorspann_ecke_MPa": 0.01813427490819982,
+    "membran_dp_zu_quell": 0.0012034210311406969
+   },
+   "boee": {
+    "text": "Böe / Abfangen (+3,8 g)",
+    "nz": 3.8,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -193.50563656538512,
+    "zellversatz_max_um": 1.8739638655697277,
+    "tau_max_MPa": 0.010090574660760071,
+    "pressung_min_MPa": 0.7804186370618814,
+    "pressung_max_MPa": 0.9263309335415137,
+    "rutschsicherheit_min": 15.529856851827414,
+    "stangenkraft_kN": [
+     21.492977507616835,
+     21.067135545415017
+    ],
+    "membran_tau_zu_tauF": 0.005461683746876103,
+    "dp_flug_max_MPa": 0.05121759908535211,
+    "tau_vorspann_ecke_MPa": 0.018134274908199785,
+    "membran_dp_zu_quell": 0.00457299991833501
+   },
+   "luftloch": {
+    "text": "Luftloch (−1,5 g)",
+    "nz": -1.5,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": 76.38380390738878,
+    "zellversatz_max_um": 0.739722578514351,
+    "tau_max_MPa": 0.003983121576615735,
+    "pressung_min_MPa": 0.780557361700214,
+    "pressung_max_MPa": 0.8953254219419634,
+    "rutschsicherheit_min": 39.344985145109256,
+    "stangenkraft_kN": [
+     21.195929930997295,
+     21.364025442803783
+    ],
+    "membran_tau_zu_tauF": 0.00215592779481947,
+    "dp_flug_max_MPa": 0.020217473323165744,
+    "tau_vorspann_ecke_MPa": 0.018134274908199834,
+    "membran_dp_zu_quell": 0.0018051315467112273
+   },
+   "harte_landung": {
+    "text": "Harte Landung (4 g + 1 g vorn)",
+    "nz": 4.0,
+    "nx": 1.0,
+    "durchbiegung_mitte_um": -203.28103743952576,
+    "zellversatz_max_um": 2.329635355360345,
+    "tau_max_MPa": 0.012544190375017241,
+    "pressung_min_MPa": 0.7781687530175554,
+    "pressung_max_MPa": 0.9489574900191647,
+    "rutschsicherheit_min": 12.54469965247827,
+    "stangenkraft_kN": [
+     21.332763034272062,
+     21.06756140725629
+    ],
+    "membran_tau_zu_tauF": 0.006789742209170734,
+    "dp_flug_max_MPa": 0.07384415556300324,
+    "tau_vorspann_ecke_MPa": 0.018134274908199847,
+    "membran_dp_zu_quell": 0.006593228175268147
+   },
+   "not_vorn": {
+    "text": "Notlandung vorn (9 g)",
+    "nz": 1.0,
+    "nx": 9.0,
+    "durchbiegung_mitte_um": -47.24057911666207,
+    "zellversatz_max_um": 4.249035247734359,
+    "tau_max_MPa": 0.02287942056472347,
+    "pressung_min_MPa": 0.7081174942537481,
+    "pressung_max_MPa": 1.0679696903160287,
+    "rutschsicherheit_min": 7.041269998873679,
+    "stangenkraft_kN": [
+     19.793232369693143,
+     21.32864632613518
+    ],
+    "membran_tau_zu_tauF": 0.012383849645574145,
+    "dp_flug_max_MPa": 0.1928563558598657,
+    "tau_vorspann_ecke_MPa": 0.01813427490819981,
+    "membran_dp_zu_quell": 0.01721931748748801
+   },
+   "not_unten": {
+    "text": "Notlandung unten (6,6 g)",
+    "nz": 6.6,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -336.0887371925094,
+    "zellversatz_max_um": 3.2547793454631826,
+    "tau_max_MPa": 0.017525734937109443,
+    "pressung_min_MPa": 0.7762624446895497,
+    "pressung_max_MPa": 0.9640702170780591,
+    "rutschsicherheit_min": 8.940019215066291,
+    "stangenkraft_kN": [
+     21.64990830281206,
+     20.91028805245491
+    ],
+    "membran_tau_zu_tauF": 0.00948608229720578,
+    "dp_flug_max_MPa": 0.08895688262189679,
+    "tau_vorspann_ecke_MPa": 0.018134274908199834,
+    "membran_dp_zu_quell": 0.007942578805526498
+   },
+   "not_oben": {
+    "text": "Notlandung oben (−3 g)",
+    "nz": -3.0,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": 152.76760781477756,
+    "zellversatz_max_um": 1.479445157028702,
+    "tau_max_MPa": 0.00796624315323147,
+    "pressung_min_MPa": 0.7804756125852094,
+    "pressung_max_MPa": 0.9155375094306474,
+    "rutschsicherheit_min": 19.671547112527033,
+    "stangenkraft_kN": [
+     21.111859862142712,
+     21.44805088546098
+    ],
+    "membran_tau_zu_tauF": 0.00431185558963894,
+    "dp_flug_max_MPa": 0.04043494664633149,
+    "tau_vorspann_ecke_MPa": 0.01813427490819982,
+    "membran_dp_zu_quell": 0.0036102630934224545
+   }
+  },
+  "thermisch": {
+   "montage": {
+    "text": "Montage (20 °C, Referenz)",
+    "T_zellen": 20,
+    "T_endplatte": [
+     20,
+     20
+    ],
+    "T_stangen": 20,
+    "a_membran": 0.5,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     21.279999999851885,
+     21.280000000146586
+    ],
+    "stangenkraft_rel": 0.9999999999999641,
+    "stangenspannung_MPa": 91.72413793166632,
+    "stange_ausnutzung": 0.14331896551822862,
+    "pressung_mittel_MPa": 0.8000000000165103,
+    "pressung_min_MPa": 0.7805957306121238,
+    "pressung_max_MPa": 0.875113334456162,
+    "pressung_min_nach_setzen_MPa": 0.6605957306121238,
+    "endplatte_vm_verschmiert_MPa": 15.559687108711978,
+    "endplatte_vm_rippe_MPa": 34.577082463804395,
+    "stacklaenge_aenderung_mm": 0.0,
+    "quellung_dicke_um_je_zelle": 0.0,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "betrieb": {
+    "text": "Betrieb am Boden (Stack 80 °C, Stangen 55 °C)",
+    "T_zellen": 80,
+    "T_endplatte": [
+     75,
+     55
+    ],
+    "T_stangen": 55,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     24.147448668075512,
+     24.147448668364447
+    ],
+    "stangenkraft_rel": 1.1347485276419162,
+    "stangenspannung_MPa": 104.08383046708813,
+    "stange_ausnutzung": 0.1626309851048252,
+    "pressung_mittel_MPa": 0.9077988221296751,
+    "pressung_min_MPa": 0.8938933658046022,
+    "pressung_max_MPa": 0.958093311945526,
+    "pressung_min_nach_setzen_MPa": 0.7738933658046022,
+    "endplatte_vm_verschmiert_MPa": 17.973273049065096,
+    "endplatte_vm_rippe_MPa": 39.94060677570021,
+    "stacklaenge_aenderung_mm": 0.13208178031834242,
+    "quellung_dicke_um_je_zelle": 2.451183344153598,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "flug_kalt": {
+    "text": "Reiseflug FL100 (Stangen 0 °C)",
+    "T_zellen": 80,
+    "T_endplatte": [
+     70,
+     10
+    ],
+    "T_stangen": 0,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     25.359972555063283,
+     25.359972555348765
+    ],
+    "stangenkraft_rel": 1.1917280336093057,
+    "stangenspannung_MPa": 109.31022653167571,
+    "stange_ausnutzung": 0.17079722895574329,
+    "pressung_mittel_MPa": 0.9533824269041303,
+    "pressung_min_MPa": 0.9371765545093791,
+    "pressung_max_MPa": 0.9555534549209433,
+    "pressung_min_nach_setzen_MPa": 0.8171765545093791,
+    "endplatte_vm_verschmiert_MPa": 19.4574952008423,
+    "endplatte_vm_rippe_MPa": 43.238878224093995,
+    "stacklaenge_aenderung_mm": -0.24921577104631992,
+    "quellung_dicke_um_je_zelle": 2.451183344153598,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "kaltstart": {
+    "text": "Kaltstart −40 °C (Zellen schon 60 °C)",
+    "T_zellen": 60,
+    "T_endplatte": [
+     0,
+     -40
+    ],
+    "T_stangen": -40,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     25.06270404664241,
+     25.0627040469364
+    ],
+    "stangenkraft_rel": 1.1777586488152916,
+    "stangenspannung_MPa": 108.02889675403621,
+    "stange_ausnutzung": 0.16879515117818158,
+    "pressung_mittel_MPa": 0.9422069190693412,
+    "pressung_min_MPa": 0.9352875536325689,
+    "pressung_max_MPa": 0.9695096505240015,
+    "pressung_min_nach_setzen_MPa": 0.8152875536325689,
+    "endplatte_vm_verschmiert_MPa": 18.884674700156594,
+    "endplatte_vm_rippe_MPa": 41.96594377812576,
+    "stacklaenge_aenderung_mm": -0.3664934674697602,
+    "quellung_dicke_um_je_zelle": 2.451183344153598,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "kalt_trocken": {
+    "text": "Abgestellt −40 °C, trocken",
+    "T_zellen": -40,
+    "T_endplatte": [
+     -40,
+     -40
+    ],
+    "T_stangen": -40,
+    "a_membran": 0.3,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     20.733686533631523,
+     20.733686533930754
+    ],
+    "stangenkraft_rel": 0.9743273747077603,
+    "stangenspannung_MPa": 89.36933850832222,
+    "stange_ausnutzung": 0.13963959141925347,
+    "pressung_mittel_MPa": 0.7794618997833739,
+    "pressung_min_MPa": 0.7604755183427444,
+    "pressung_max_MPa": 0.8550365460034569,
+    "pressung_min_nach_setzen_MPa": 0.6404755183427444,
+    "endplatte_vm_verschmiert_MPa": 15.139735572606112,
+    "endplatte_vm_rippe_MPa": 33.64385682801358,
+    "stacklaenge_aenderung_mm": -0.2856061178478237,
+    "quellung_dicke_um_je_zelle": -0.18365839930339176,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "betrieb_festfest": {
+    "text": "Betrieb, beide Füße fest am Rumpf",
+    "T_zellen": 80,
+    "T_endplatte": [
+     75,
+     55
+    ],
+    "T_stangen": 55,
+    "a_membran": 1.0,
+    "lagerung": "fest_fest",
+    "stangenkraft_kN": [
+     4.737368790590514,
+     25.464212921902988
+    ],
+    "stangenkraft_rel": 0.7096236304627233,
+    "stangenspannung_MPa": 109.7595384564784,
+    "stange_ausnutzung": 0.1714992788382475,
+    "pressung_mittel_MPa": 0.9141696013254502,
+    "pressung_min_MPa": 0.897905743713773,
+    "pressung_max_MPa": 0.9829021239322897,
+    "pressung_min_nach_setzen_MPa": 0.777905743713773,
+    "endplatte_vm_verschmiert_MPa": 19.64678436727419,
+    "endplatte_vm_rippe_MPa": 43.659520816164864,
+    "stacklaenge_aenderung_mm": 0.07693959031378901,
+    "quellung_dicke_um_je_zelle": 2.451183344153598,
+    "lagerkraft_hinten_kN": -18.432241077152078
+   }
+  },
+  "montage": {
+   "soll": {
+    "text": "Soll (beide Reihen 100 %)",
+    "faktor_unten_oben": [
+     1.0,
+     1.0
+    ],
+    "stangenkraft_kN": [
+     21.279999999851885,
+     21.280000000146586
+    ],
+    "stange_MPa": 91.72413793166632,
+    "pressung_mitte_unten_MPa": 0.8025111371425719,
+    "pressung_mitte_oben_MPa": 0.8025111371429662,
+    "pressung_min_MPa": 0.7805957306121238,
+    "pressung_max_MPa": 0.875113334456162,
+    "pressung_min_nach_setzen_MPa": 0.6605957306121238
+   },
+   "streuung": {
+    "text": "Anziehstreuung: unten 80 %, oben 120 %",
+    "faktor_unten_oben": [
+     0.8,
+     1.2
+    ],
+    "stangenkraft_kN": [
+     20.250587426226815,
+     22.30941257381897
+    ],
+    "stange_MPa": 96.16126109404729,
+    "pressung_mitte_unten_MPa": 0.6656896665157549,
+    "pressung_mitte_oben_MPa": 0.9393326077703473,
+    "pressung_min_MPa": 0.6656896665147393,
+    "pressung_max_MPa": 1.0129796856588729,
+    "pressung_min_nach_setzen_MPa": 0.5696896665147393
+   },
+   "halb": {
+    "text": "Zwischenzustand: unten erst 50 % angezogen",
+    "faktor_unten_oben": [
+     0.5,
+     1.0
+    ],
+    "stangenkraft_kN": [
+     14.673234282856535,
+     17.24676571720042
+    ],
+    "stange_MPa": 74.33950740172595,
+    "pressung_mitte_unten_MPa": 0.4308565145732761,
+    "pressung_mitte_oben_MPa": 0.7729101911405883,
+    "pressung_min_MPa": 0.43085651457309715,
+    "pressung_max_MPa": 0.8286679398470654,
+    "pressung_min_nach_setzen_MPa": 0.37085651457309715
+   },
+   "ueberpresst": {
+    "text": "Überpressen in der Presse (125 %)",
+    "faktor_unten_oben": [
+     1.25,
+     1.25
+    ],
+    "stangenkraft_kN": [
+     26.599999999815726,
+     26.60000000018416
+    ],
+    "stange_MPa": 114.65517241458689,
+    "pressung_mitte_unten_MPa": 1.003138921428208,
+    "pressung_mitte_oben_MPa": 1.0031389214287711,
+    "pressung_min_MPa": 0.9757446632651565,
+    "pressung_max_MPa": 1.093891668069953,
+    "pressung_min_nach_setzen_MPa": 0.8257446632651565
+   }
+  },
+  "handhabung": {
+   "kran_quer": {
+    "text": "Heben an zwei Ösen (Hubfaktor 2)",
+    "nz": 2.0,
+    "nx": 0.0,
+    "lagerung": "kran_quer",
+    "rutschsicherheit_min": 29.508266129110435,
+    "pressung_min_MPa": 0.7805445720624945,
+    "pressung_max_MPa": 0.9020627844410103,
+    "stangenkraft_kN": [
+     21.39203392339418,
+     21.167906575007017
+    ],
+    "zellversatz_max_um": 0.9862967713418496,
+    "membran_tau_zu_tauF": 0.002874570393061679
+   },
+   "kran_hochkant": {
+    "text": "Heben hochkant an einer Endplatte (2 g)",
+    "nz": 0.0,
+    "nx": -2.0,
+    "lagerung": "kran_hochkant",
+    "rutschsicherheit_min": 1490.092824196831,
+    "pressung_min_MPa": 0.7752060554476635,
+    "pressung_max_MPa": 0.8803067431735564,
+    "stangenkraft_kN": [
+     21.43535285117905,
+     21.43535285147408
+    ],
+    "zellversatz_max_um": 0.020926028304509174,
+    "membran_tau_zu_tauF": 6.0989088838519245e-05
+   },
+   "lkw": {
+    "text": "Lkw: Fahrbahnstoß 3 g + Bremsen 0,8 g",
+    "nz": 3.0,
+    "nx": 0.8,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 16.547267266167907,
+    "pressung_min_MPa": 0.7786490326815528,
+    "pressung_max_MPa": 0.9314929957968168,
+    "stangenkraft_kN": [
+     21.311001084874075,
+     21.121252518188644
+    ],
+    "zellversatz_max_um": 1.7652438862942328,
+    "membran_tau_zu_tauF": 0.005144818435500876
+   },
+   "bahn": {
+    "text": "Bahn: Rangierstoß 4 g längs",
+    "nz": 1.0,
+    "nx": 4.0,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 14.182940957196285,
+    "pressung_min_MPa": 0.766058613855166,
+    "pressung_max_MPa": 0.9683152234765342,
+    "stangenkraft_kN": [
+     20.650351448986726,
+     21.270500055157378
+    ],
+    "zellversatz_max_um": 2.091528942857977,
+    "membran_tau_zu_tauF": 0.0060957790292586215
+   },
+   "luftfracht": {
+    "text": "Luftfracht: 1,5 g vor + 1,5 g ab",
+    "nz": 1.5,
+    "nx": 1.5,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 22.651779550999045,
+    "pressung_min_MPa": 0.7765406841945562,
+    "pressung_max_MPa": 0.925227147831175,
+    "stangenkraft_kN": [
+     21.106934344918383,
+     21.213418438782746
+    ],
+    "zellversatz_max_um": 1.296345317229134,
+    "membran_tau_zu_tauF": 0.0037782095372990328
+   }
+  },
+  "zulaessig_g": {
+   "ab": {
+    "n_rutschen": 37.715568515359514,
+    "n_dichtung": 18.932730313637155,
+    "n_zul": 18.932730313637155
+   },
+   "auf": {
+    "n_rutschen": 37.6857844895813,
+    "n_dichtung": 18.927686728660092,
+    "n_zul": 18.927686728660092
+   },
+   "vor": {
+    "n_rutschen": 33.524713515771346,
+    "n_dichtung": 13.087644051033408,
+    "n_zul": 13.087644051033408
+   },
+   "zurueck": {
+    "n_rutschen": 32.80483670795263,
+    "n_dichtung": 12.799894603171603,
+    "n_zul": 12.799894603171603
+   }
+  },
+  "einbau": {
+   "axial_fest_los": {
+    "text": "hinterer Fuß 0.5 mm in Stackrichtung versetzt, Loslager gleitet",
+    "zwang_kN": 0.0,
+    "stange_aenderung_kN": [
+     0.0,
+     0.0
+    ],
+    "pressung_aenderung_MPa": [
+     0.0,
+     0.0
+    ]
+   },
+   "axial_fest_fest": {
+    "text": "hinterer Fuß 0.5 mm in Stackrichtung versetzt, beide Füße fest",
+    "zwang_kN": 50.538285646864345,
+    "stange_aenderung_kN": [
+     -53.219364762581044,
+     3.610359027770017
+    ],
+    "pressung_aenderung_MPa": [
+     -0.003509118111707382,
+     0.06802183312891587
+    ]
+   },
+   "senkrecht_fest_los": {
+    "text": "hinterer Fuß 0.5 mm höher, Fest-/Loslager",
+    "zwang_kN": 9.616018333160819e-11,
+    "stange_aenderung_kN": [
+     -5.274659497057532e-12,
+     -8.94242256001896e-12
+    ],
+    "pressung_aenderung_MPa": [
+     -2.386435066653165e-12,
+     2.3775212567919918e-12
+    ]
+   },
+   "senkrecht_fest_fest": {
+    "text": "hinterer Fuß 0.5 mm höher, beide Füße fest",
+    "zwang_kN": 1.4570901822520894e-10,
+    "stange_aenderung_kN": [
+     -8.651337222367126e-13,
+     -9.356878908048119e-12
+    ],
+    "pressung_aenderung_MPa": [
+     -2.48313122200946e-12,
+     2.5384395440342954e-12
+    ]
+   }
+  },
+  "steifigkeit": {
+   "stack_kN_mm": 6.547692307692308,
+   "stangen_kN_mm": 253.0909090909091
+  },
+  "fallstoss": {
+   "h_m": 0.3,
+   "hart_g_axial": 196.93364214293598,
+   "hart_g_senkrecht": 228.4991869274501,
+   "polster_mm_axial": 29.0,
+   "polster_mm_senkrecht": 26.0,
+   "n_rutschen_axial": 32.80483670795263,
+   "n_rutschen_senkrecht": 37.6857844895813,
+   "v_zul_hart_m_s": 0.2554649445404155,
+   "h_zul_hart_mm": 3.326316915853087
+  }
+ },
+ "neu": {
+  "platte_x": 410.0,
+  "F_vor_kN": 45.92,
+  "masse_kg": 35.76743663157893,
+  "eigenfrequenzen": [
+   {
+    "f_Hz": 66.83705895507646,
+    "richtung": "Stackachse"
+   },
+   {
+    "f_Hz": 77.7186825164822,
+    "richtung": "senkrecht"
+   },
+   {
+    "f_Hz": 149.48296159306244,
+    "richtung": "senkrecht"
+   },
+   {
+    "f_Hz": 236.61839391210168,
+    "richtung": "senkrecht"
+   }
+  ],
+  "lastfaelle": {
+   "ruhe": {
+    "text": "Am Boden (1 g)",
+    "nz": 1.0,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -50.94297297679974,
+    "zellversatz_max_um": 0.4931448091383597,
+    "tau_max_MPa": 0.002655395126129629,
+    "pressung_min_MPa": 0.7804382096862383,
+    "pressung_max_MPa": 0.8890778637677712,
+    "rutschsicherheit_min": 59.01022473754136,
+    "stangenkraft_kN": [
+     23.0204426151823,
+     22.89958960965269
+    ],
+    "membran_tau_zu_tauF": 0.0014372747726960264,
+    "dp_flug_max_MPa": 0.013474969733392305,
+    "tau_vorspann_ecke_MPa": 0.018204423402145602,
+    "membran_dp_zu_quell": 0.001203122297624313
+   },
+   "boee": {
+    "text": "Böe / Abfangen (+3,8 g)",
+    "nz": 3.8,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -193.58329731183957,
+    "zellversatz_max_um": 1.8739502747257506,
+    "tau_max_MPa": 0.010090501479292503,
+    "pressung_min_MPa": 0.7802871200117227,
+    "pressung_max_MPa": 0.9268077790212725,
+    "rutschsicherheit_min": 15.527681775277372,
+    "stangenkraft_kN": [
+     23.189681938947352,
+     22.730440515462504
+    ],
+    "membran_tau_zu_tauF": 0.005461644136244853,
+    "dp_flug_max_MPa": 0.051204884986894746,
+    "tau_vorspann_ecke_MPa": 0.018204423402145578,
+    "membran_dp_zu_quell": 0.004571864730972745
+   },
+   "luftloch": {
+    "text": "Luftloch (−1,5 g)",
+    "nz": -1.5,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": 76.41445946519974,
+    "zellversatz_max_um": 0.7397172137075376,
+    "tau_max_MPa": 0.003983092689194434,
+    "pressung_min_MPa": 0.7804244212528918,
+    "pressung_max_MPa": 0.895809934754332,
+    "rutschsicherheit_min": 39.33946665638789,
+    "stangenkraft_kN": [
+     22.86933607610636,
+     23.050615586608213
+    ],
+    "membran_tau_zu_tauF": 0.0021559121590440343,
+    "dp_flug_max_MPa": 0.020212454600091138,
+    "tau_vorspann_ecke_MPa": 0.018204423402145595,
+    "membran_dp_zu_quell": 0.0018046834464367088
+   },
+   "harte_landung": {
+    "text": "Harte Landung (4 g + 1 g vorn)",
+    "nz": 4.0,
+    "nx": 1.0,
+    "durchbiegung_mitte_um": -203.3304898850253,
+    "zellversatz_max_um": 2.329200078405942,
+    "tau_max_MPa": 0.012541846576031994,
+    "pressung_min_MPa": 0.7780415837748937,
+    "pressung_max_MPa": 0.9494293254246531,
+    "rutschsicherheit_min": 12.545433730353535,
+    "stangenkraft_kN": [
+     23.01723271670829,
+     22.73100798885899
+    ],
+    "membran_tau_zu_tauF": 0.006788473590756616,
+    "dp_flug_max_MPa": 0.0738264313902743,
+    "tau_vorspann_ecke_MPa": 0.018204423402145595,
+    "membran_dp_zu_quell": 0.006591645659845919
+   },
+   "not_vorn": {
+    "text": "Notlandung vorn (9 g)",
+    "nz": 1.0,
+    "nx": 9.0,
+    "durchbiegung_mitte_um": -46.97035477722882,
+    "zellversatz_max_um": 4.244539343202697,
+    "tau_max_MPa": 0.02285521184801452,
+    "pressung_min_MPa": 0.7086671446240955,
+    "pressung_max_MPa": 1.0684168358780588,
+    "rutschsicherheit_min": 7.048884253599204,
+    "stangenkraft_kN": [
+     21.359602906895976,
+     23.013435573629014
+    ],
+    "membran_tau_zu_tauF": 0.012370746293284787,
+    "dp_flug_max_MPa": 0.1928139418436808,
+    "tau_vorspann_ecke_MPa": 0.018204423402145637,
+    "membran_dp_zu_quell": 0.017215530521757217
+   },
+   "not_unten": {
+    "text": "Notlandung unten (6,6 g)",
+    "nz": 6.6,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": -336.2236216468791,
+    "zellversatz_max_um": 3.25475574031317,
+    "tau_max_MPa": 0.01752560783245553,
+    "pressung_min_MPa": 0.7762565695582739,
+    "pressung_max_MPa": 0.9645376942747685,
+    "rutschsicherheit_min": 8.938786362577352,
+    "stangenkraft_kN": [
+     23.358921262712407,
+     22.561291421272326
+    ],
+    "membran_tau_zu_tauF": 0.009486013499793762,
+    "dp_flug_max_MPa": 0.08893480024038895,
+    "tau_vorspann_ecke_MPa": 0.018204423402145606,
+    "membran_dp_zu_quell": 0.007940607164320443
+   },
+   "not_oben": {
+    "text": "Notlandung oben (−3 g)",
+    "nz": -3.0,
+    "nx": 0.0,
+    "durchbiegung_mitte_um": 152.82891893039948,
+    "zellversatz_max_um": 1.4794344274150752,
+    "tau_max_MPa": 0.007966185378388868,
+    "pressung_min_MPa": 0.7803439207586467,
+    "pressung_max_MPa": 0.9160169754809527,
+    "rutschsicherheit_min": 19.66879029280577,
+    "stangenkraft_kN": [
+     22.778672152660796,
+     23.141231172781524
+    ],
+    "membran_tau_zu_tauF": 0.004311824318088069,
+    "dp_flug_max_MPa": 0.040424909200182275,
+    "tau_vorspann_ecke_MPa": 0.0182044234021456,
+    "membran_dp_zu_quell": 0.0036093668928734177
+   }
+  },
+  "thermisch": {
+   "montage": {
+    "text": "Montage (20 °C, Referenz)",
+    "T_zellen": 20,
+    "T_endplatte": [
+     20,
+     20
+    ],
+    "T_stangen": 20,
+    "a_membran": 0.5,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     22.959999999551925,
+     22.9600000004349
+    ],
+    "stangenkraft_rel": 0.999999999999713,
+    "stangenspannung_MPa": 98.96551724325387,
+    "stange_ausnutzung": 0.15463362069258418,
+    "pressung_mittel_MPa": 0.8000000000348606,
+    "pressung_min_MPa": 0.780462692091296,
+    "pressung_max_MPa": 0.8756028940343786,
+    "pressung_min_nach_setzen_MPa": 0.660462692091296,
+    "endplatte_vm_verschmiert_MPa": 15.667622445939259,
+    "endplatte_vm_rippe_MPa": 34.81693876875391,
+    "stacklaenge_aenderung_mm": 0.0,
+    "quellung_dicke_um_je_zelle": 0.0,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "betrieb": {
+    "text": "Betrieb am Boden (Stack 80 °C, Stangen 55 °C)",
+    "T_zellen": 80,
+    "T_endplatte": [
+     75,
+     55
+    ],
+    "T_stangen": 55,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     25.813104871996185,
+     25.81310487285027
+    ],
+    "stangenkraft_rel": 1.1242641494957852,
+    "stangenspannung_MPa": 111.26338307263049,
+    "stange_ausnutzung": 0.17384903605098515,
+    "pressung_mittel_MPa": 0.8994113196309427,
+    "pressung_min_MPa": 0.8855589438179323,
+    "pressung_max_MPa": 0.9494711328964124,
+    "pressung_min_nach_setzen_MPa": 0.7655589438179323,
+    "endplatte_vm_verschmiert_MPa": 17.932082810703683,
+    "endplatte_vm_rippe_MPa": 39.84907291267485,
+    "stacklaenge_aenderung_mm": 0.1305346063370757,
+    "quellung_dicke_um_je_zelle": 2.171323828482518,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "flug_kalt": {
+    "text": "Reiseflug FL100 (Stangen 0 °C)",
+    "T_zellen": 80,
+    "T_endplatte": [
+     70,
+     10
+    ],
+    "T_stangen": 0,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     27.11855997085113,
+     27.118559971764395
+    ],
+    "stangenkraft_rel": 1.1811219499698502,
+    "stangenspannung_MPa": 116.89034470588102,
+    "stange_ausnutzung": 0.18264116360293908,
+    "pressung_mittel_MPa": 0.9448975600115932,
+    "pressung_min_MPa": 0.9285582461855967,
+    "pressung_max_MPa": 0.9470879515784723,
+    "pressung_min_nach_setzen_MPa": 0.8085582461855967,
+    "endplatte_vm_verschmiert_MPa": 19.421489201919165,
+    "endplatte_vm_rippe_MPa": 43.1588648931537,
+    "stacklaenge_aenderung_mm": -0.24998080243752416,
+    "quellung_dicke_um_je_zelle": 2.171323828482518,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "kaltstart": {
+    "text": "Kaltstart −40 °C (Zellen schon 60 °C)",
+    "T_zellen": 60,
+    "T_endplatte": [
+     0,
+     -40
+    ],
+    "T_stangen": -40,
+    "a_membran": 1.0,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     26.798533762604873,
+     26.798533763545564
+    ],
+    "stangenkraft_rel": 1.1671835262663424,
+    "stangenspannung_MPa": 115.51092139459296,
+    "stange_ausnutzung": 0.1804858146790515,
+    "pressung_mittel_MPa": 0.9337468210494902,
+    "pressung_min_MPa": 0.9268766977377665,
+    "pressung_max_MPa": 0.9608283430731307,
+    "pressung_min_nach_setzen_MPa": 0.8068766977377665,
+    "endplatte_vm_verschmiert_MPa": 18.84678452767183,
+    "endplatte_vm_rippe_MPa": 41.88174339482629,
+    "stacklaenge_aenderung_mm": -0.3674564187604717,
+    "quellung_dicke_um_je_zelle": 2.171323828482518,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "kalt_trocken": {
+    "text": "Abgestellt −40 °C, trocken",
+    "T_zellen": -40,
+    "T_endplatte": [
+     -40,
+     -40
+    ],
+    "T_stangen": -40,
+    "a_membran": 0.3,
+    "lagerung": "fest_los",
+    "stangenkraft_kN": [
+     22.389354656016252,
+     22.38935465695348
+    ],
+    "stangenkraft_rel": 0.9751461087319192,
+    "stangenspannung_MPa": 96.50583903859257,
+    "stange_ausnutzung": 0.1507903734978009,
+    "pressung_mittel_MPa": 0.780116887021968,
+    "pressung_min_MPa": 0.7609851337275276,
+    "pressung_max_MPa": 0.8562295531137786,
+    "pressung_min_nach_setzen_MPa": 0.6409851337275276,
+    "endplatte_vm_verschmiert_MPa": 15.257586080594407,
+    "endplatte_vm_rippe_MPa": 33.90574684576535,
+    "stacklaenge_aenderung_mm": -0.28570352066397703,
+    "quellung_dicke_um_je_zelle": -0.1626895269419809,
+    "lagerkraft_hinten_kN": 0.0
+   },
+   "betrieb_festfest": {
+    "text": "Betrieb, beide Füße fest am Rumpf",
+    "T_zellen": 80,
+    "T_endplatte": [
+     75,
+     55
+    ],
+    "T_stangen": 55,
+    "a_membran": 1.0,
+    "lagerung": "fest_fest",
+    "stangenkraft_kN": [
+     6.247767570190216,
+     27.15425457928681
+    ],
+    "stangenkraft_rel": 0.7273959527325136,
+    "stangenspannung_MPa": 117.04420077278797,
+    "stange_ausnutzung": 0.1828815637074812,
+    "pressung_mittel_MPa": 0.9059705222266115,
+    "pressung_min_MPa": 0.8898469364896127,
+    "pressung_max_MPa": 0.974006885635243,
+    "pressung_min_nach_setzen_MPa": 0.7698469364896127,
+    "endplatte_vm_verschmiert_MPa": 19.51833825774234,
+    "endplatte_vm_rippe_MPa": 43.374085017205196,
+    "stacklaenge_aenderung_mm": 0.07403693790597755,
+    "quellung_dicke_um_je_zelle": 2.171323828482518,
+    "lagerkraft_hinten_kN": -18.600685824327964
+   }
+  },
+  "montage": {
+   "soll": {
+    "text": "Soll (beide Reihen 100 %)",
+    "faktor_unten_oben": [
+     1.0,
+     1.0
+    ],
+    "stangenkraft_kN": [
+     22.959999999551925,
+     22.9600000004349
+    ],
+    "stange_MPa": 98.96551724325387,
+    "pressung_mitte_unten_MPa": 0.8025287330713345,
+    "pressung_mitte_oben_MPa": 0.8025287330713832,
+    "pressung_min_MPa": 0.780462692091296,
+    "pressung_max_MPa": 0.8756028940343786,
+    "pressung_min_nach_setzen_MPa": 0.660462692091296
+   },
+   "streuung": {
+    "text": "Anziehstreuung: unten 80 %, oben 120 %",
+    "faktor_unten_oben": [
+     0.8,
+     1.2
+    ],
+    "stangenkraft_kN": [
+     21.847500859843986,
+     24.072499140340987
+    ],
+    "stange_MPa": 103.76077215664219,
+    "pressung_mitte_unten_MPa": 0.6654833551112981,
+    "pressung_mitte_oben_MPa": 0.9395741110311456,
+    "pressung_min_MPa": 0.6654833551105629,
+    "pressung_max_MPa": 1.0137017149378527,
+    "pressung_min_nach_setzen_MPa": 0.5694833551105629
+   },
+   "halb": {
+    "text": "Zwischenzustand: unten erst 50 % angezogen",
+    "faktor_unten_oben": [
+     0.5,
+     1.0
+    ],
+    "stangenkraft_kN": [
+     15.829376075026746,
+     18.610623925208113
+    ],
+    "stange_MPa": 80.21820657417291,
+    "pressung_mitte_unten_MPa": 0.4305898273534472,
+    "pressung_mitte_oben_MPa": 0.7732032722533713,
+    "pressung_min_MPa": 0.43058982735296447,
+    "pressung_max_MPa": 0.8293256966584961,
+    "pressung_min_nach_setzen_MPa": 0.3705898273529645
+   },
+   "ueberpresst": {
+    "text": "Überpressen in der Presse (125 %)",
+    "faktor_unten_oben": [
+     1.25,
+     1.25
+    ],
+    "stangenkraft_kN": [
+     28.69999999946373,
+     28.70000000054542
+    ],
+    "stange_MPa": 123.70689655407509,
+    "pressung_mitte_unten_MPa": 1.0031609163391286,
+    "pressung_mitte_oben_MPa": 1.0031609163392798,
+    "pressung_min_MPa": 0.9755783651140946,
+    "pressung_max_MPa": 1.0945036175430385,
+    "pressung_min_nach_setzen_MPa": 0.8255783651140945
+   }
+  },
+  "handhabung": {
+   "kran_quer": {
+    "text": "Heben an zwei Ösen (Hubfaktor 2)",
+    "nz": 2.0,
+    "nx": 0.0,
+    "lagerung": "kran_quer",
+    "rutschsicherheit_min": 29.504128474682656,
+    "pressung_min_MPa": 0.7804116643056359,
+    "pressung_max_MPa": 0.9025456150032922,
+    "stangenkraft_kN": [
+     23.08082078111577,
+     22.839114769175282
+    ],
+    "zellversatz_max_um": 0.9862896182718055,
+    "membran_tau_zu_tauF": 0.002874549545377731
+   },
+   "kran_hochkant": {
+    "text": "Heben hochkant an einer Endplatte (2 g)",
+    "nz": 0.0,
+    "nx": -2.0,
+    "lagerung": "kran_hochkant",
+    "rutschsicherheit_min": 1488.2643565896658,
+    "pressung_min_MPa": 0.7750611850778025,
+    "pressung_max_MPa": 0.8807863290042419,
+    "stangenkraft_kN": [
+     23.127078195277267,
+     23.12707819616021
+    ],
+    "zellversatz_max_um": 0.0209548946249275,
+    "membran_tau_zu_tauF": 6.107321997677519e-05
+   },
+   "lkw": {
+    "text": "Lkw: Fahrbahnstoß 3 g + Bremsen 0,8 g",
+    "nz": 3.0,
+    "nx": 0.8,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 16.548379782677205,
+    "pressung_min_MPa": 0.7785207026597749,
+    "pressung_max_MPa": 0.9319690451999141,
+    "stangenkraft_kN": [
+     22.993697650150935,
+     22.788888469330605
+    ],
+    "zellversatz_max_um": 1.7648963332516503,
+    "membran_tau_zu_tauF": 0.0051438054891795905
+   },
+   "bahn": {
+    "text": "Bahn: Rangierstoß 4 g längs",
+    "nz": 1.0,
+    "nx": 4.0,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 14.195567341590069,
+    "pressung_min_MPa": 0.7660119593321024,
+    "pressung_max_MPa": 0.9687840735945658,
+    "stangenkraft_kN": [
+     22.28229163372171,
+     22.950187815864382
+    ],
+    "zellversatz_max_um": 2.0895901293017753,
+    "membran_tau_zu_tauF": 0.006090128340532609
+   },
+   "luftfracht": {
+    "text": "Luftfracht: 1,5 g vor + 1,5 g ab",
+    "nz": 1.5,
+    "nx": 1.5,
+    "lagerung": "fest_los",
+    "rutschsicherheit_min": 22.661157433028553,
+    "pressung_min_MPa": 0.7764201191368707,
+    "pressung_max_MPa": 0.925705177319517,
+    "stangenkraft_kN": [
+     22.773857304949768,
+     22.888358741590963
+    ],
+    "zellversatz_max_um": 1.2956695961788878,
+    "membran_tau_zu_tauF": 0.003776240142506871
+   }
+  },
+  "zulaessig_g": {
+   "ab": {
+    "n_rutschen": 37.74191868085682,
+    "n_dichtung": 18.973799573724886,
+    "n_zul": 18.973799573724886
+   },
+   "auf": {
+    "n_rutschen": 37.71193914355172,
+    "n_dichtung": 18.968717472262018,
+    "n_zul": 18.968717472262018
+   },
+   "vor": {
+    "n_rutschen": 33.58911633640524,
+    "n_dichtung": 13.132275949612284,
+    "n_zul": 13.132275949612284
+   },
+   "zurueck": {
+    "n_rutschen": 32.83407380872135,
+    "n_dichtung": 12.827251206139003,
+    "n_zul": 12.827251206139003
+   }
+  },
+  "einbau": {
+   "axial_fest_los": {
+    "text": "hinterer Fuß 0.5 mm in Stackrichtung versetzt, Loslager gleitet",
+    "zwang_kN": 0.0,
+    "stange_aenderung_kN": [
+     0.0,
+     0.0
+    ],
+    "pressung_aenderung_MPa": [
+     0.0,
+     0.0
+    ]
+   },
+   "axial_fest_fest": {
+    "text": "hinterer Fuß 0.5 mm in Stackrichtung versetzt, beide Füße fest",
+    "zwang_kN": 50.91860320041673,
+    "stange_aenderung_kN": [
+     -53.559296466887886,
+     3.6713414967196596
+    ],
+    "pressung_aenderung_MPa": [
+     -0.003270264362320927,
+     0.06716560183548644
+    ]
+   },
+   "senkrecht_fest_los": {
+    "text": "hinterer Fuß 0.5 mm höher, Fest-/Loslager",
+    "zwang_kN": 1.0035432900424365e-10,
+    "stange_aenderung_kN": [
+     2.527898345195855e-11,
+     -3.340237177760421e-11
+    ],
+    "pressung_aenderung_MPa": [
+     -5.261090708385242e-12,
+     4.3955437580332455e-12
+    ]
+   },
+   "senkrecht_fest_fest": {
+    "text": "hinterer Fuß 0.5 mm höher, beide Füße fest",
+    "zwang_kN": 3.8380350202251026e-11,
+    "stange_aenderung_kN": [
+     -2.9707827107407843e-12,
+     -3.781387324476203e-11
+    ],
+    "pressung_aenderung_MPa": [
+     -4.429448261169875e-12,
+     3.976050258267186e-12
+    ]
+   }
+  },
+  "steifigkeit": {
+   "stack_kN_mm": 7.064615384615385,
+   "stangen_kN_mm": 253.0909090909091
+  },
+  "fallstoss": {
+   "h_m": 0.3,
+   "hart_g_axial": 196.95280416554957,
+   "hart_g_senkrecht": 228.45481956090106,
+   "polster_mm_axial": 29.0,
+   "polster_mm_senkrecht": 26.0,
+   "n_rutschen_axial": 32.83407380872135,
+   "n_rutschen_senkrecht": 37.71193914355172,
+   "v_zul_hart_m_s": 0.25566738128150546,
+   "h_zul_hart_mm": 3.331590716174449
+  }
+ },
+ "stossfaktor_landung": {
+  "50 ms": 1.1306628212933387,
+  "100 ms": 1.026877468804477,
+  "200 ms": 1.0117746627971733
+ },
+ "annahmen": {
+  "zelle": {
+   "E1": 40.0,
+   "E2": 3000.0,
+   "G12": 7.0,
+   "nu12": 0.05,
+   "m_zelle_kg_je_m2": 2.0676691729323307
+  },
+  "endplatte": {
+   "E": 35000.0,
+   "nu": 0.33,
+   "rho_rel": 0.45,
+   "d": 30.0
+  },
+  "stange": {
+   "E": 210000.0,
+   "A": 232.0,
+   "z": 84.0
+  },
+  "p_vor_MPa": 0.8,
+  "mu": 0.2,
+  "membran": {
+   "sigma_F": 3.2,
+   "sigma_quell": 11.2
+  },
+  "alpha": {
+   "zelle_1": 1.63e-05,
+   "zelle_2": 1.6e-05,
+   "endplatte": 2.5e-05,
+   "stange": 1.2e-05
+  },
+  "thermisch": [
+   [
+    "montage",
+    "Montage (20 °C, Referenz)",
+    20,
+    20,
+    20,
+    20,
+    0.5,
+    "fest_los"
+   ],
+   [
+    "betrieb",
+    "Betrieb am Boden (Stack 80 °C, Stangen 55 °C)",
+    80,
+    75,
+    55,
+    55,
+    1.0,
+    "fest_los"
+   ],
+   [
+    "flug_kalt",
+    "Reiseflug FL100 (Stangen 0 °C)",
+    80,
+    70,
+    10,
+    0,
+    1.0,
+    "fest_los"
+   ],
+   [
+    "kaltstart",
+    "Kaltstart −40 °C (Zellen schon 60 °C)",
+    60,
+    0,
+    -40,
+    -40,
+    1.0,
+    "fest_los"
+   ],
+   [
+    "kalt_trocken",
+    "Abgestellt −40 °C, trocken",
+    -40,
+    -40,
+    -40,
+    -40,
+    0.3,
+    "fest_los"
+   ],
+   [
+    "betrieb_festfest",
+    "Betrieb, beide Füße fest am Rumpf",
+    80,
+    75,
+    55,
+    55,
+    1.0,
+    "fest_fest"
+   ]
+  ],
+  "setzen": 0.15,
+  "p_dicht_min": 0.5,
+  "lastfaelle": [
+   [
+    "ruhe",
+    "Am Boden (1 g)",
+    1.0,
+    0.0
+   ],
+   [
+    "boee",
+    "Böe / Abfangen (+3,8 g)",
+    3.8,
+    0.0
+   ],
+   [
+    "luftloch",
+    "Luftloch (−1,5 g)",
+    -1.5,
+    0.0
+   ],
+   [
+    "harte_landung",
+    "Harte Landung (4 g + 1 g vorn)",
+    4.0,
+    1.0
+   ],
+   [
+    "not_vorn",
+    "Notlandung vorn (9 g)",
+    1.0,
+    9.0
+   ],
+   [
+    "not_unten",
+    "Notlandung unten (6,6 g)",
+    6.6,
+    0.0
+   ],
+   [
+    "not_oben",
+    "Notlandung oben (−3 g)",
+    -3.0,
+    0.0
+   ]
+  ],
+  "montage": [
+   [
+    "soll",
+    "Soll (beide Reihen 100 %)",
+    1.0,
+    1.0
+   ],
+   [
+    "streuung",
+    "Anziehstreuung: unten 80 %, oben 120 %",
+    0.8,
+    1.2
+   ],
+   [
+    "halb",
+    "Zwischenzustand: unten erst 50 % angezogen",
+    0.5,
+    1.0
+   ],
+   [
+    "ueberpresst",
+    "Überpressen in der Presse (125 %)",
+    1.25,
+    1.25
+   ]
+  ],
+  "handhabung": [
+   [
+    "kran_quer",
+    "Heben an zwei Ösen (Hubfaktor 2)",
+    2.0,
+    0.0,
+    "kran_quer"
+   ],
+   [
+    "kran_hochkant",
+    "Heben hochkant an einer Endplatte (2 g)",
+    0.0,
+    -2.0,
+    "kran_hochkant"
+   ],
+   [
+    "lkw",
+    "Lkw: Fahrbahnstoß 3 g + Bremsen 0,8 g",
+    3.0,
+    0.8,
+    "fest_los"
+   ],
+   [
+    "bahn",
+    "Bahn: Rangierstoß 4 g längs",
+    1.0,
+    4.0,
+    "fest_los"
+   ],
+   [
+    "luftfracht",
+    "Luftfracht: 1,5 g vor + 1,5 g ab",
+    1.5,
+    1.5,
+    "fest_los"
+   ]
+  ],
+  "fall_hoehe_m": 0.3,
+  "einbau_toleranz_mm": 0.5
+ }
+}

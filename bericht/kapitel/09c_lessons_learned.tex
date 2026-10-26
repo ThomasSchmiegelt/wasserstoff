@@ -1,0 +1,83 @@
+% ============================================================
+% Kapitel 09c — Lessons Learned der Stackberechnung (26.10.2026)
+% Langfassung: LESSONS_LEARNED.md im Projektordner
+% ============================================================
+\section{Lessons Learned der Stackberechnung}
+\label{sec:lessons}
+
+Die Berechnung in den Abschnitten~\ref{sec:berechnung_stack} und~\ref{sec:alt_neu} ist an einem Arbeitstag
+mit zwei KI-Agenten entstanden: Claude Code hat programmiert und gerechnet, PI (ein lokales Sprachmodell)
+hat Handrechnungen geprüft. Was dabei gelernt wurde, steht hier, damit der nächste Lauf nicht von vorn
+anfängt. Die Langfassung liegt in \texttt{LESSONS\_LEARNED.md}, die Belege in \texttt{sim/LAUFPROTOKOLL.md}
+und den Befunden B-BZ-004 bis B-BZ-013.
+
+\subsection{Fachlich}
+\begin{itemize}
+  \item \textbf{Die Membran leidet unter Feuchte, nicht unter Last.} Behinderte Quellung bringt NR-211 auf
+  das 3,5-Fache der Fließgrenze. Böen, Luftlöcher und harte Landungen erreichen höchstens 1,2\,\% der
+  Schub-Fließgrenze. Wer Membranen für die Luftfahrt bewertet, muss Feuchtezyklen zählen, nicht g.
+  \item \textbf{Bei Eigendehnung liegt das Maximum nicht an der Einspannung.} Die Spannung folgt der
+  behinderten Dehnung, also den nassen Ecken, und nicht dem vertrauten Bild vom eingespannten Balken.
+  \item \textbf{Die Verteilerzone entscheidet die Gasverteilung.} Eine flache, schmale Zone hat so viel
+  Widerstand wie die Kanäle selbst. Die Anordnung der Anschlüsse (U oder Z) wirkt erst, wenn die Zone
+  breit genug ist.
+  \item \textbf{Der Kühler wird beim Start am Heißtag ausgelegt.} Im Reiseflug ist er überdimensioniert, am
+  Boden bei 40\,°C knapp.
+  \item \textbf{Die Vorspannung schwankt vor allem durch Quellen} (drei Viertel) und erst dann durch Wärme.
+  Die Schwachstelle am Gehäuse ist eine fest-feste Lagerung, nicht die Verschraubung selbst.
+  \item \textbf{Am Boden ist der Stack verwundbarer als in der Luft.} Ein hartes Absetzen (rund 200\,g
+  Antwort aus 30\,cm Fall) und starres Verschrauben mit 0{,}5\,mm Lagefehler (Zugstangen werden lose) sind
+  kritischer als jede Fluglast. Transportrahmen mit Polster und Fest-/Loslager lösen beides.
+  \item \textbf{Verbrauch fair vergleichen heißt: Antriebsleistung vorgeben.} Erst dann zählen Verdichter,
+  Kühlerlüfter und Wasserstoffdurchtritt mit. v2 spart so 2--4\,\%, bei Teillast braucht sie 0{,}8\,\% mehr.
+  \item \textbf{Schwingung statt Stoß.} Stöße wirken bei 67--78\,Hz Eigenfrequenz quasistatisch; die
+  Propelleranregung um 100\,Hz ist der eigentliche Prüfpunkt.
+\end{itemize}
+
+\subsection{Modellfehler und wie sie gefunden wurden}
+\begin{table}[htbp]\centering\small
+\caption{Modell- und Bewertungsfehler während des Laufs. Keiner hat ein Programm abstürzen lassen, alle hätten falsche
+Zahlen im Bericht ergeben.}\label{tab:lessons_fehler}
+\begin{tabular}{p{5.2cm}p{3.6cm}p{5.0cm}}\toprule
+Fehler & gefunden durch & Lehre\\\midrule
+Dichtungsstreifen quoll in der Membran-Draufsicht mit, keine Einspannung sichtbar & Frage des Auftraggebers zum Bild & Randzonen bekommen ihren eigenen Zustand; Schnittlage und Einspannung immer mitzeigen\\
+Kanalreihenfolge im Diagramm vertauscht & Abgleich Bild gegen Daten & Index-Konvention festlegen und an die Achse schreiben\\
+Zellspannung 0{,}63 statt 0{,}72\,V im Vergleich & bekannter Kalibrierpunkt & Modellzustand (Kalibrierung) vor jeder Nutzung setzen\\
+Vorspannung zum Teil vom Rumpf getragen & ungleiche Stangenkräfte, Handrechnung & erst statisch bestimmt verspannen, dann einbauen\\
+Eckensingularität dominierte die Rutschprüfung & Vergleich mit $\tau = mg/2A$ & Bewertungsgrößen ohne Singularitäten bilden\\
+Endplatte mit Zellen verklebt, Linienlagerung & Bild sah unplausibel aus & Gleitschicht und Punktlagerung (Fest/Los) modellieren\\
+Feste Zahlen in Bildtiteln & Titel passte nicht zum Lauf & Titel aus dem Ergebnis formatieren\\
+Fallstoß gegen Dichtpressung statt gegen Rutschen bewertet & Überlegung zur Lastdauer & Kriterium zur Lastdauer passend wählen\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Werkzeuge}
+\begin{description}
+  \item[FluidX3D.] Die reale Reynoldszahl ist auf dem Plattengitter nicht stabil zu rechnen. Eine Re-Leiter
+  plus ein fein aufgelöster Einzelkanal ersetzen sie. Temperaturränder an Festkörpern wirken nicht, ein
+  ungeduldiger Druckregler lässt die Rechnung divergieren.
+  \item[ElmerFEM.] Im ebenen Dehnungszustand fehlt die Wärmedehnung in Dickenrichtung, das Netz wird
+  standardmäßig verschoben, und Ränder werden über Toleranzen schlecht erkannt. Nach drei Korrekturen
+  stimmen Elmer und das eigene FEM auf 6\,\% überein.
+  \item[PI (lokales Sprachmodell).] Braucht die Grafikkarte für sich und einen kurzen, rechnenden Auftrag
+  mit vollständigen Eingaben. Dann rechnet es auf 0{,}2\,\% genau nach. Sein Urteil über die Membran war
+  falsch: Nachrechnen kann es, bewerten noch nicht.
+  \item[Blender.] Varianten als Schalter im selben Skript, die Ausgangslage vorher auf Gleichheit prüfen.
+  Renderings dauern Minuten je Ansicht und laufen im Hintergrund.
+\end{description}
+
+\subsection{Arbeitsweise}
+\begin{enumerate}
+  \item \textbf{Handrechnung vor jedem FEM-Ergebnis.} Drei der acht Fehler hat ein Vergleich mit einer
+  Überschlagsrechnung gefunden.
+  \item \textbf{Fragen zum Bild ernst nehmen.} Ein Bild, das man dem Auftraggeber nicht erklären kann, ist
+  verdächtig. Der folgenreichste Fehler wurde so entdeckt.
+  \item \textbf{Zwei unabhängige Lösungen} (eigenes FEM und Elmer, FluidX3D und Lehrbuch) schaffen mehr
+  Vertrauen als ein feineres Netz.
+  \item \textbf{Sofort protokollieren.} Das Laufprotokoll mit Uhrzeit war die Grundlage für Bericht,
+  Befunde und Artikel.
+  \item \textbf{Varianten durch dieselbe Rechenkette.} Nur so ist ein Vergleich alt gegen neu fair.
+  \item \textbf{Annahmen sichtbar lassen.} Lastvielfache, Setzbetrag und Werkstoffwerte sind Richtwerte und
+  im Text als offen markiert.
+\end{enumerate}

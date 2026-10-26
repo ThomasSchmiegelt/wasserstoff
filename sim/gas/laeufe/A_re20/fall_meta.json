@@ -1,0 +1,81 @@
+{
+ "fall": {
+  "variante": "A",
+  "zone_breite_mm": 10.0,
+  "dx_mm": 0.1,
+  "u_ziel": 0.004076228870078052,
+  "re_faktor": 1.0,
+  "re_lbm": 20,
+  "drho_ziel": 0.04,
+  "regeln": false,
+  "subgrid": false,
+  "trt": true,
+  "pruef": 2000,
+  "min_schritte": 60000,
+  "max_schritte": 400000,
+  "regel_ab": 20000,
+  "t_gdl_plus_K": 3.0,
+  "betriebspunkt": "fl100",
+  "name": "A_re20"
+ },
+ "meta": {
+  "nx": 3640,
+  "ny": 1240,
+  "nz": 6,
+  "zellen": 27081600,
+  "nu_lbm": 0.0011646368200223006,
+  "tau": 0.5034939104600669,
+  "alpha_lbm": 0.0016403335493271841,
+  "Re_real": 290.64264840511345,
+  "Re_lbm": 20,
+  "dh_zellen": 5.714285714285714,
+  "eu_kanal_analytisch": 1604.913429504,
+  "drho_start": 0.03999999999999999,
+  "geometrie": {
+   "aktiv_x": 280.0,
+   "aktiv_y": 100.0,
+   "ein_loch": [
+    -180.0,
+    -150.0,
+    20.0,
+    60.0
+   ],
+   "ein_zone": [
+    -150.0,
+    -140.0,
+    -50.0,
+    60.0
+   ],
+   "aus_loch": [
+    150.0,
+    180.0,
+    20.0,
+    60.0
+   ],
+   "aus_zone": [
+    140.0,
+    150.0,
+    -50.0,
+    60.0
+   ],
+   "x0": -182.0,
+   "x1": 182.0,
+   "y0": -62.0,
+   "y1": 62.0,
+   "kanal_b": 1.0,
+   "steg_b": 1.0,
+   "n_kanal": 50,
+   "tiefe": 0.4
+  },
+  "Ma": 0.007060235506254261,
+  "rechenzeit_min": 2.235310443242391,
+  "defines": [
+   "D3Q19",
+   "EQUILIBRIUM_BOUNDARIES",
+   "FP16S",
+   "TEMPERATURE",
+   "TRT",
+   "UPDATE_FIELDS"
+  ]
+ }
+}

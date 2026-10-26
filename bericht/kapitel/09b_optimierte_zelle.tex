@@ -1,0 +1,233 @@
+% ============================================================
+% Kapitel 09b — Optimierte Zelle: alt gegen neu (26.10.2026)
+% Quelle der Zahlen: sim/vergleich/vergleich.json, sim/stack_mechanik/ergebnis.json,
+% sim/membran/ergebnis_*.json; CAD: cad/bz_stack.py --variante=v2 -> cad/v2/
+% ============================================================
+\section[Optimierte Zelle: alt gegen neu]{Optimierte Zelle: Ausgangslage gegen Variante v2}
+\label{sec:alt_neu}
+
+Die Berechnung in Abschnitt~\ref{sec:berechnung_stack} hat am bestehenden Aufbau vier Schwächen gezeigt:
+die ungleiche Luftverteilung, die plastisch zyklierende Membran, die trockene Eintrittsluft in der Höhe und
+einen zu kleinen Kühler für den Start am Heißtag. Daraus wurde eine Variante v2 abgeleitet und im selben
+parametrischen CAD-Modell aufgebaut (\texttt{cad/bz\_stack.py --variante=v2}, Ausgabe in
+\texttt{cad/v2/}). Beide Varianten laufen danach durch dieselbe Rechenkette
+(\texttt{sim/vergleich/vergleich\_alt\_neu.py}, \texttt{sim/stack\_mechanik/stack\_fem.py}).
+
+\subsection{Von der Erkenntnis zur Änderung}
+
+\begin{table}[htbp]\centering\small
+\caption{Erkenntnisse aus der ersten Berechnung und die Änderung in v2}\label{tab:alt_neu_aenderungen}
+\begin{tabular}{p{4.3cm}p{5.0cm}p{3.6cm}}\toprule
+Erkenntnis & Änderung in v2 & Quelle\\\midrule
+Untere Kanäle bekommen halb so viel Luft (max/min 2,17, $\lambda_\mathrm{min}=1{,}37$) &
+Z-Anordnung (Luft oben rein, unten raus; \Hh\ gegenläufig), Verteilerzone 25 statt 10\,mm &
+FluidX3D, Variante C, B-BZ-005\\
+NR-211 fließt bei jeder Befeuchtung, Restzug auf Höhe der Fließgrenze &
+ePTFE-verstärkte Membran 15\,µm, Subgasket-Rahmen an der Dichtkante & Membran-FEM, B-BZ-006/007, B-BZ-010\\
+Eintrittsluft hinter Verdichter und Ladeluftkühler in FL100 bei 1\,\% relativer Feuchte &
+Plattenbefeuchter über dem Stack, Abluft befeuchtet die Zuluft & 0D-Modell, Luftkette\\
+Kühler legt sich beim Start am Heißtag aus (2,06\,kg/s Kühlluft) &
+Kühlerstirnfläche vervierfacht (560\,$\times$\,440 statt 280\,$\times$\,220\,mm), zwei Lüfter & Surrogat, Mission\\
+Gleichverteilung erlaubt weniger Luftüberschuss & Stöchiometrie 1,8 statt 2,0 & Verteilung + 0D\\
+Stack darf thermisch nicht verspannt am Rumpf hängen & Fest-/Loslager, Tellerfedern vorgesehen & Stack-FEM, B-BZ-012\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Aufbau im Bild}
+Die Zellplatte wird durch die breitere Verteilerzone 30\,mm länger (410 statt 380\,mm, $+8$\,\%
+Plattenfläche bei gleicher aktiver Fläche). Die Anschlüsse für Luftaustritt und \Hh-Eintritt tauschen die
+Höhe, damit beide Medien als Z durch die Zelle laufen.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.49\linewidth]{vgl_gesamt_alt}\hfill
+\includegraphics[width=0.49\linewidth]{vgl_gesamt_neu}
+\caption{Stack mit Explosionsdarstellung einer Zelle, links Ausgangslage, rechts v2. Rechts ist die
+längere Platte zu sehen und an der Stirnseite die geänderte Lage der Anschlüsse (Luftaustritt unten,
+\Hh-Eintritt oben).}
+\label{fig:alt_neu_gesamt}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.49\linewidth]{vgl_explosion_alt}\hfill
+\includegraphics[width=0.49\linewidth]{vgl_explosion_neu}
+\caption{Zellaufbau im Detail. Rechts (v2): breitere Verteilerzonen zwischen Port und Kanalfeld, gelb der
+Subgasket-Rahmen, der die Membran an der Dichtkante einfasst.}
+\label{fig:alt_neu_explosion}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.49\linewidth]{vgl_stack_alt}\hfill
+\includegraphics[width=0.49\linewidth]{vgl_stack_neu}
+\caption{Stack mit Endplatten und Zugstangen, links Ausgangslage, rechts v2. Der Plattenbefeuchter und der
+größere Kühler sitzen außerhalb dieses Ausschnitts (Systemansichten in \texttt{cad/v2/}).}
+\label{fig:alt_neu_stack}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.49\linewidth]{vgl_system_alt}\hfill
+\includegraphics[width=0.49\linewidth]{vgl_system_neu}
+\caption{Stack mit Peripherie, links Ausgangslage, rechts v2. Neu ist der Plattenbefeuchter oben auf dem
+Stack (hinter dem Kühlkörper des Wandlers): Die trockene Luft vom Ladeluftkühler läuft durch ihn hindurch,
+bevor sie in den Stack geht; die feuchte Abluft gibt auf dem Weg zur Düse rechts ihr Wasser an ihn ab. Der
+größere Kühler links ist nur angeschnitten.}
+\label{fig:alt_neu_system}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_zellplatte_alt_neu}
+\caption{Kathodenplatte schematisch mit Luftmenge je Kanal (Kanal 0 unten). Oben U-Anordnung mit 10-mm-Zone:
+die oberen Kanäle bekommen doppelt so viel Luft wie die unteren. Unten Z-Anordnung mit 25-mm-Zone: alle Kanäle innerhalb von
+$\pm3$\,\%.}
+\label{fig:alt_neu_zellplatte}
+\end{figure}
+
+\subsection{Gegenüberstellung}
+
+\begin{table}[htbp]\centering\small
+\caption{Ausgangslage gegen v2. Betriebspunkt Reiseflug FL100, 1\,A/cm$^2$, 80\,°C. Kühler beim Start am
+Heißtag (ISA$+$25\,K). Stackmechanik aus Abschnitt~\ref{sec:stack_fluglasten} und~\ref{sec:stack_vorspannung}.}
+\label{tab:alt_neu}
+\begin{tabular}{lrrl}\toprule
+Größe & alt & neu & Bemerkung\\\midrule
+\multicolumn{4}{l}{\emph{Gasverteilung}}\\
+Luft je Kanal max/min & 2,17 & 1,06 & FluidX3D\\
+kleinste Stöchiometrie bei $\lambda=2{,}0$ & 1,37 & 1,95 & \\
+kleinste Stöchiometrie bei $\lambda=1{,}8$ & -- & 1,76 & neu darf mit weniger Luft fahren\\
+Druckverlust Verteilung [Pa] & 6650 & 6230 & breitere Zone\\
+\multicolumn{4}{l}{\emph{Betriebspunkt FL100}}\\
+Zellspannung [V] & 0,720 & 0,723 & dünnere Membran\\
+Verdichterleistung [kW] & 8,5 & 7,7 & $\lambda$ 1,8\\
+Nettoleistung [kW] & 41,8 & 43,0 & $+2{,}7$\,\%\\
+Netto-Wirkungsgrad & 0,477 & 0,489 & \\
+Eintrittsfeuchte ohne Befeuchter & 1\,\% & 50\,\% & v2 mit Befeuchter\\
+\multicolumn{4}{l}{\emph{Membran}}\\
+Ausnutzung Querschnitt nass & 3,49 & 1,38 & $\sigma_\mathrm{vM}/\sigma_F$\\
+Ausnutzung Draufsicht (Ecke) & 3,36 & 1,32 & \\
+Flugtag-Zyklus & plastisch & Shakedown & elastisch ab Zyklus 2\\
+\multicolumn{4}{l}{\emph{Kühler, Start Heißtag (50,5\,kW, 2,06\,kg/s)}}\\
+Anströmgeschwindigkeit [m/s] & 29,7 & 7,4 & \\
+Druckverlust [Pa] & 2690 & 170 & \\
+Lüfterleistung [kW] & 12,3 & 0,8 & alt praktisch nicht machbar\\
+\multicolumn{4}{l}{\emph{Stackmechanik}}\\
+Masse Stack [kg] & 33,2 & 35,8 & $+8$\,\%\\
+Vorspannkraft [kN] & 42,6 & 45,9 & gleiche Pressung 0,8\,MPa\\
+erste Eigenfrequenzen [Hz] & 67 / 78 & 67 / 78 & Masse und Steifigkeit wachsen gleich\\
+kleinste Rutschsicherheit & 7,0 & 7,0 & Notlandung vorn\\
+Vorspannung im Betrieb & $+19$\,\% & $+18$\,\% & weniger Quellung in der Dicke\\
+Mindestpressung kalt, nach Setzen [MPa] & 0,64 & 0,64 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verbrauch über die Mission: zwei Surrogate}\label{sec:alt_neu_verbrauch}
+Ein einzelner Betriebspunkt sagt wenig über den Verbrauch eines Fluges. Deshalb wurde für beide Varianten
+ein eigenes Surrogat trainiert (Gauß-Prozess, je 300 Proben des Vollmodells, gleicher Versuchsplan;
+\texttt{surrogat.py doe/trainiere --variante neu}). Beide treffen das Vollmodell mit $R^2 > 0{,}99$, eine
+Stichprobe im Reiseflug auf 0{,}01\,\% beim \Hh-Verbrauch. Zwei Dinge sind gegenüber dem ersten Surrogat
+neu: Der Verbrauch enthält den \Hh-Durchtritt durch die Membran, der bei der dünnen Membran größer ist.
+Und die Mission gibt nicht die Stackleistung vor, sondern die \emph{Leistung, die der Antrieb braucht}.
+Der Stack muss zusätzlich Verdichter und Kühlerlüfter versorgen; die Stackleistung dafür sucht das
+Surrogat selbst (\texttt{surrogat.py verbrauch}, Millisekunden je Mission). Der Lüfter muss nur den
+Druckverlust decken, den der Staudruck im Flug nicht liefert (Annahme: halber Staudruck nutzbar).
+
+\begin{table}[htbp]\centering\small
+\caption{Verbrauch der Beispielmission (147\,min, Antriebsbedarf 10--42\,kW, Reiseflug 29\,kW auf FL100)
+aus den Surrogaten. Stack 80\,°C, Eintrittsfeuchte 50\,\% in beiden Varianten.}
+\label{tab:alt_neu_verbrauch}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{ISA} & \multicolumn{2}{c}{Heißtag ISA$+$25\,K}\\
+ & alt & neu & alt & neu\\\midrule
+\Hh\ gesamt [kg] & 3,53 & 3,46 & 3,65 & 3,51\\
+davon Durchtritt durch die Membran [g] & 13 & 22 & 13 & 22\\
+Verdichter [kWh] & 10,8 & 9,5 & 12,2 & 10,6\\
+Kühlerlüfter [kWh] & 0,01 & 0 & 0,88 & 0\\
+spezifisch [g \Hh\ je kWh Antrieb] & 57,7 & 56,5 & 59,9$^{*}$ & 57,5\\
+Ersparnis neu & \multicolumn{2}{c}{2,1\,\%} & \multicolumn{2}{c}{3,8\,\%$^{*}$}\\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^{*}$ alt liefert beim Start 4{,}7\,kW zu wenig (55-kW-Grenze erreicht); der Vergleich schont alt.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.92\linewidth]{sim_verbrauch_alt_neu_heisstag}
+\caption{Beispielmission am Heißtag, alt (rot gestrichelt) gegen neu (grün). (a) Flugprofil.
+(b) Antriebsbedarf (schwarz) und die Stackleistung, die dafür nötig ist. Beim Start erreicht alt die
+55-kW-Grenze und liefert 4{,}7\,kW zu wenig. (c) Eigenbedarf: Der kleine Kühler der Ausgangslage braucht beim
+Start 10\,kW Lüfterleistung, im Steigflug noch 2{,}6\,kW; ab Reisegeschwindigkeit reicht der Staudruck.
+(d) \Hh-Verbrauch und Summe. (e) Luftstöchiometrie im schlechtesten Kanal: alt immer unter dem Richtwert
+1{,}5, neu bei 1{,}76.}
+\label{fig:alt_neu_verbrauch}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_verbrauch_karten}
+\caption{Spezifischer \Hh-Verbrauch je kWh Antriebsenergie über Antriebsleistung und Flughöhe (ISA,
+252\,km/h), links alt, Mitte neu, rechts Differenz. Schraffiert: Bereich, in dem der alte Stack den Bedarf
+mit 55\,kW nicht mehr decken kann.}
+\label{fig:alt_neu_karten}
+\end{figure}
+
+\paragraph{Was die Surrogate zeigen.}
+\begin{itemize}
+  \item \textbf{v2 spart 2 bis 4\,\% Wasserstoff}, im Reiseflug 2\,\%, am Heißtag fast 4\,\%. Der größte Teil
+  kommt vom Verdichter (weniger Luft bei $\lambda=1{,}8$), am Heißtag zusätzlich vom Kühlerlüfter.
+  \item \textbf{Der Gewinn wächst mit Höhe und Leistung} (Kennfeld rechts): bis 8\,\% oben rechts, wo der
+  Verdichter am meisten arbeitet. Dort stößt der alte Stack auch zuerst an seine Leistungsgrenze.
+  \item \textbf{Bei kleiner Leistung braucht v2 etwas mehr} (bis $+0{,}8$\,\% unter 10\,kW). Dort fällt
+  der größere \Hh-Durchtritt der dünnen Membran ins Gewicht, und es gibt wenig Verdichterleistung zu sparen.
+  Rollen und lange Warteschleifen bei Teillast sind also der Bereich, in dem v2 nichts bringt.
+  \item \textbf{Die Ersparnis ist kleiner als der Mehraufwand an Masse}, wenn man nur auf den Verbrauch
+  schaut: 75\,g \Hh\ je Flug gegen 2{,}6\,kg mehr Stack plus Befeuchter und Kühler. Der eigentliche Grund für
+  v2 bleibt Haltbarkeit (Membran, Sauerstoffmangel unten) und dass der alte Stack am Heißtag die Startleistung
+  nicht schafft.
+\end{itemize}
+Grenzen: Die Lüfterleistung folgt aus einer einfachen Druckverlustbeziehung; der Widerstand des größeren
+Kühlers im Flug (Kühlluftwiderstand) ist nicht enthalten und würde einen Teil der Ersparnis wieder kosten.
+Die Eintrittsfeuchte ist in beiden Varianten 50\,\%; ohne Befeuchter wäre die alte Zelle trockener und
+schlechter, das Modell bildet das nicht ab. \offen{Kühlluftwiderstand und Befeuchtereinfluss in das
+Vollmodell aufnehmen}
+
+\befund{B-BZ-015}{Variante v2 braucht über die Beispielmission 2,1\,\% (ISA) bzw. 3,8\,\% (Heißtag) weniger
+\Hh; bei Teillast unter 10\,kW 0,8\,\% mehr (Durchtritt).}{Zwei GP-Surrogate (je 300 Proben, $R^2>0{,}99$),
+Mission mit vorgegebener Antriebsleistung, Verdichter, Kühlerlüfter und Durchtritt.}{\texttt{sim/surrogat/}
+(\texttt{verbrauch\_alt\_neu*.json/.png}, \texttt{verbrauch\_karten.png})}{Kühlluftwiderstand und
+Befeuchter nicht im Modell.}
+
+\subsection{Bewertung}
+\paragraph{Was v2 bringt.}
+\begin{itemize}
+  \item \textbf{Gleichmäßige Luft.} Kein Kanal läuft mehr mit Sauerstoffmangel. Der Gewinn liegt weniger in
+  der Spannung als in der Alterung: Bei $\lambda_\mathrm{min}=1{,}37$ hätten die unteren Kanäle bei Volllast
+  örtlich verarmt und schneller gealtert.
+  \item \textbf{Weniger Luft, weniger Verdichter.} Weil alle Kanäle gleich versorgt sind, reicht
+  $\lambda=1{,}8$. Das spart 0{,}9\,kW Verdichterleistung, zusammen mit der dünneren Membran
+  $+1{,}1$\,kW netto. Über die Mission spart das 2 bis 4\,\% \Hh\ (Abschnitt~\ref{sec:alt_neu_verbrauch}).
+  \item \textbf{Die Membran hält.} Die verstärkte Membran wird zwar beim ersten Befeuchten ebenfalls über die
+  Fließgrenze gedrückt, verfestigt sich aber und bleibt danach elastisch. NR-211 wird dagegen an jedem
+  Flugtag erneut plastisch verformt.
+  \item \textbf{Ein Kühler, der funktioniert.} Mit 280\,$\times$\,220\,mm hätte der Start am Heißtag
+  30\,m/s Anströmung und über 12\,kW Lüfterleistung verlangt, ein Viertel der Stackleistung. Mit der
+  vierfachen Fläche sind es unter 1\,kW.
+\end{itemize}
+
+\paragraph{Was v2 kostet.}
+\begin{itemize}
+  \item \textbf{Masse und Bauraum.} Stack $+2{,}6$\,kg, dazu der Befeuchter (Masse nicht berechnet) und ein Kühler mit
+  vierfacher Stirnfläche, der im Rumpf oder in einer Gondel untergebracht werden muss. Für ein Flugzeug ist
+  das der eigentliche Preis.
+  \item \textbf{Mehr \Hh-Durchtritt.} Die 15-µm-Membran lässt rund zwei Drittel mehr Wasserstoff durch
+  als die 25-µm-Membran. Das kostet etwas Wirkungsgrad im Teillastbereich und ist ein Sicherheitsthema
+  beim Abstellen (Abschnitt~\ref{sec:sicher}).
+  \item \textbf{Kosten und Lieferanten.} Verstärkte Membranen und Subgaskets sind Standard im Automobil,
+  aber teurer; der Befeuchter ist ein zusätzliches Bauteil mit eigener Vereisungsfrage in der Höhe.
+  \item \textbf{Mechanik unverändert.} Die Resonanz bei 67--78\,Hz bleibt. v2 löst das Schwingungsthema nicht,
+  dafür braucht es die elastische Lagerung aus Abschnitt~\ref{sec:stack_fluglasten}.
+\end{itemize}
+
+\paragraph{Grenzen des Vergleichs.} Die Werte für v2 stammen aus denselben Modellen wie die Ausgangslage,
+mit zwei Anpassungen: 0{,}004\,$\Omega$cm$^2$ weniger Membranwiderstand und ein um 25/15 höherer Durchtritt.
+Die Verteilung in v2 ist die FluidX3D-Variante C, also eine Rechnung, nicht nur eine Schätzung. Befeuchter
+und Kühler sind dagegen nur über Bilanz und einfache Druckverlustbeziehungen bewertet. Ein Prototyp beider
+Varianten im Versuch (Abschnitt~\ref{sec:prototyp}) wäre der nächste Schritt.
+\offen{Befeuchter auslegen (Fläche, Vereisung), Kühlerintegration im Rumpf, Gewichtsbilanz System}

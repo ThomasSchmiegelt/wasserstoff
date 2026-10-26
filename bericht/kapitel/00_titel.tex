@@ -1,0 +1,37 @@
+% ============================================================
+% 00_titel.tex — Titelblatt, Zusammenfassung, Inhaltsverzeichnis
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\LARGE\bfseries \BerichtTitel\par}
+  \vspace{10pt}
+  {\large \BerichtUntertitel\par}
+  \vspace{18pt}
+  {\normalsize \BerichtArt\ $\cdot$ \BerichtStand\par}
+  \vspace{4pt}
+  {\small Ersteller: \textbf{\BerichtAutor} $\cdot$ \BerichtVertraulichkeit\ $\cdot$ Version \BerichtVersion\ $\cdot$ Status: \BerichtStatus\par}
+\end{center}
+
+\vspace{12pt}
+\hrule
+\vspace{12pt}
+
+\begin{abstract}
+Dieser Bericht analysiert die Anforderungen an ein PEM-Wasserstoff-Brennstoff-
+zellensystem in einem elektrifizierten Flugantrieb (BZ + Axialflussmaschine)
+und leitet konkrete Sizing-Richtwerte ab. Zentrale Punkte: (1)~der O$_2$-Druckabfall
+im Kreuzflug verändert die Brennstoffzellen-Kennlinie im Vergleich zum Meeresniveau
+um 10--20\;\%; (2)~der Kaltstart ist der dominante Degradationsfaktor unter
+Flugbetrieb-Bedingungen; (3)~Automotive-Technologie (Stack, BOP, Kühlung) ist
+grundsätzlich übertragbar, erfordert aber eine Umstellung der Lastprofil-Dimensionierung;
+(4)~sphärische H$_2$-Speichermodule (Kugeltank) sind Wandmasse-optimal im
+Vergleich zu Zylindertanks, verlieren jedoch bei dichtem Packen etwa 32\;\% des
+volumetrischen Nutzens gegenüber dicht gepackten Zylindern — für das erste
+System (Sizing: Flugzeugklasse, kW, Endurance noch offen) wird die Zylinder-Variante als Sicherheitspfad empfohlen. Alle Ziffern sind mit verifizierten
+Publikationen (arXiv/PubMed) oder mit den Annahmen der hier dokumentierten
+Barlow-Analyse unterlegt.
+\end{abstract}
+
+\clearpage
+\tableofcontents

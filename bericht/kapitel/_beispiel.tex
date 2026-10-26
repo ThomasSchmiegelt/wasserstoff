@@ -1,0 +1,47 @@
+% ============================================================
+% _beispiel.tex — Beispiel für alle Bausteine (wird NICHT gebaut, nur zum Nachschlagen)
+% ============================================================
+\section{Bausteine der Vorlage}
+\label{sec:beispiel}
+
+\subsection{Einheiten und Formeln}
+Speicherdruck \SI{700}{bar}, Heizwert \SI{33.3}{\kilo\watt\hour\per\kilo\gram},
+Reaktion \ce{2 H2 + O2 -> 2 H2O}.
+\begin{equation}
+  P_\mathrm{el} = U_\mathrm{Stack} \cdot I
+  \label{eq:pel}
+\end{equation}
+Gleichung~\eqref{eq:pel} gilt je Stack.
+
+\subsection{Tabelle}
+\begin{table}[H]
+  \centering
+  \caption{Rahmenannahmen}
+  \label{tab:annahmen}
+  \begin{tabular}{lll}
+    \toprule
+    Parameter & Annahme & Status \\
+    \midrule
+    BZ-Typ & PEM & zu bestätigen \\
+    BZ-Wirkungsgrad & \SIrange{45}{55}{\percent} & grob \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Abbildung}
+% Bilder nach abbildungen/ legen, Endung weglassen:
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{blockdiagramm}
+%   \caption{Blockdiagramm des Antriebs}
+%   \label{fig:blockdiagramm}
+% \end{figure}
+
+\subsection{Befund und offene Punkte}
+\befund{B-XX-001}
+  {Kennlinie fällt im Reiseflug ab.}
+  {\SIrange{10}{20}{\percent} geringere Leistung bei \SI{3000}{m}.}
+  {\cite{arxiv_2504_04201}}
+  {bestätigt}
+
+\offen{Flugzeugklasse festlegen.}

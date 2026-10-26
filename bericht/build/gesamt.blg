@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'build/gesamt.blg'
+[52] biber:340> INFO - === Mi Okt 21, 2026, 20:06:37
+[62] Biber.pm:419> INFO - Reading 'build/gesamt.bcf'
+[105] Biber.pm:976> INFO - Using all citekeys in bib section 0
+[114] Biber.pm:4419> INFO - Processing section 0
+[120] Biber.pm:4610> INFO - Looking for bibtex file 'quellen.bib' for section 0
+[121] bibtex.pm:1713> INFO - LaTeX decoding ...
+[128] bibtex.pm:1519> INFO - Found BibTeX data source 'quellen.bib'
+[148] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[148] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[148] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'de-DE'
+[148] Biber.pm:4245> INFO - No sort tailoring available for locale 'de-DE'
+[154] bbl.pm:660> INFO - Writing 'build/gesamt.bbl' with encoding 'UTF-8'
+[157] bbl.pm:763> INFO - Output to build/gesamt.bbl

@@ -1,0 +1,10 @@
+Mo 26. Okt 10:07:32 CET 2026
+[OK] Ollama: http://localhost:11434
+[OK] Modell: qwen-gross:latest (1bb3a46c5021)
+[OK] Orchestrator laeuft bereits auf :5000
+[--] Letzte Sitzung: 01a1775a-440b-761f-8d07-be973a346ca6  (2026-10-26 08:36)  Lies die Datei /home/cae/hermes/wasserstoff/sim/pi/auftrag_plaus
+[--] Fortsetzen mit: ./start_agent.sh --weiter    (alle: --sitzungen)
+
+=== PI mit qwen-gross:latest ueber 'ollama' — Skill 'cae-orchestrator' geladen ===
+
+Mo 26. Okt 10:26:34 CET 2026

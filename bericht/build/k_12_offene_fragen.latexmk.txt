@@ -1,0 +1,4 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: Nothing to do for 'main.tex'.
+

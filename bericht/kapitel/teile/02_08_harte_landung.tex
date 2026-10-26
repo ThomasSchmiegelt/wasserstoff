@@ -1,0 +1,35 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Harte Landung und Luftloch — Membran und Tests
+\subsection{Harte Landung und Luftloch — Membran und Tests}
+\label{sec:landung}
+
+\beob{Mechanische Impulse (harte Berührung $\approx 2$--$4$\,g,
+Luftloch/Ruck $\approx 5$--$10$\,g) wirken auf Stack, Membran
+und BOP-Gehäuse.} Die Membran selbst ist eine dünn
+(18--50\,$\mu$m) Polymerfolie, die zwischen Bipolarplatten
+eingelegt wird — ein Impuls von $10$\,g erzeugt in der
+Membran-Schicht eine Biegespannung von $\approx 0{,}5$--$2$\,MPa.
+Das ist \emph{unter} der Bruchlast der Membran ($\approx 10\,\mathrm{MPa}$),
+aber oberhalb der Dauer-Delaminations-Grenze. Das
+echte Risiko ist nicht der Moment, sondern die \emph{Wiederholung}:
+jede Ruck-Immission kann die GDL-Versiegelung mikro
+delaminieren.
+
+\mess{Tests für die Zulassung (CS-25 §34.391, CS-23 §23.371):}
+\begin{enumerate}
+  \item \textbf{Impuls-/Ruck-Test:} $\le 10$\,g, $\le 10$\,ms,
+  100--1000 Zyklen pro Achse, danach Membran-Integritätsprüfung
+  (Druckprüfung + ICP-Oszillogramm der Membran),
+  \item \textbf{Vibrations-Spectrum:} $0{,}1$--$200$\,Hz,
+  ESDU-90021G / MIL-STD-810H, 10\,h pro Achse, danach
+  Membran-Kaltprüfung,
+  \item \textbf{Slosh-/Verdrängungstest:} 5\,min bei $180^\circ$
+  Seitenneigung, $\le 5$\,g — prüft, wie Kondensat in den
+  Kathodenkanal fließt,
+  \item \textbf{Thermal-Shock:} $-30$ bis $+80$\,$^\circ\mathrm{C}$,
+  500 Zyklen — Membran-Delaminationsprüfung danach.
+\end{enumerate}
+
+\fund{CS-25 §34.391 (Landestest), §37.20 (Vibration);
+arXiv 2606.14478v1 (BZ-Vibration, 2026);
+MIL-STD-810H Method 514 (Vibration, 2019).}
+\status{Tests müssen vor TRL-7-Prototyp durchgeführt werden.}

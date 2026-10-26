@@ -1,0 +1,82 @@
+% ============================================================
+% Kapitel 03 — Automotive-Synergien
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Automotive-Synergien}
+\label{sec:auto}
+
+\subsection{Stack-Design und Membran}
+\label{sec:stack}
+
+\beob{Stack und Membran aus dem Automotive-Programm (Toyota Mirai,
+Hyundai NEXO, Honda Clarity, BMW-Hydrogen-Programm) sind direkt
+übertragbar.} Die Kernkomponenten — Membran (Nafion), GDL, Bipolarplatte,
+Membran-Versiegelung — sind dieselben. Die BZ-Sizing ist also nicht
+neu zu entwickeln, sondern wird aus dem Automotive-Programm übernommen
+und für die Flugbetrieb-Bedingungen (Höhe, Druck, Vibration) adaptiert.
+
+\mess{Stack-Masse (Automotive, z.B. Mirai): $\approx 3.5$\,kg/kW
+(PEM-Stack, ohne BOP).}
+Die BZ-Sizing-Runde muss die Flugbetrieb-Korrektur (Höhe, Druck, Vibration)
+hinzuzählen — das sind die Unterschiede im Kapitel~\ref{sec:bz-flug}.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; automotive-Stack-Daten aus
+Toyota/Hyundai-Publikationen (nicht zitiert).}
+\status{Übertragbar; BZ-Sizing-Runde (Blockiert in \texttt{ENTWURF.md})
+ist noch nicht abgeschlossen.}
+
+\subsection{Kühlkreislauf und BOP}
+\label{sec:kuehlung}
+
+\beob{Der Kühlkreislauf ist im Prinzip identisch.}
+Die BZ (Brennstoffzelle) erzeugt Wärme; im Automotive-Betrieb wird diese
+Wärme zum Beheizen des Fahrzeuginnenraums genutzt. Im Flugbetrieb
+ist der Kühlkreislauf einfacher (kein Innenraum-Beheizung), aber die
+Kühlkapazität muss für die höhere BZ-Spannung (Flug) ausgelegt sein,
+weil die BZ-Last konstant (Kreuzflug) und nicht variabel (Automotive) ist.
+
+\mess{Kühlkapazität (Automotive, 50\,kW BZ): $\approx 40$\,L/min Kühlwasser,
+$\Delta T \approx 10^\circ\mathrm{C}$.}
+Im Flug: dieselbe Kapazität, aber konstante Last (Kreuzflug),
+keine Lastwechsel (Automotive). Die Kühlung ist also \emph{einfacher},
+aber \emph{konstanter}.
+
+\fund{arXiv 2310.01265v1 — 2023-10-02; arXiv 2603.22081v1 — 2026-03-24.}
+\status{Übertragbar; Kühlung ist in der BZ-Sizing-Runde (Blockiert)
+noch nicht quantifiziert.}
+
+\subsection{H2-Speicher und Tank-Management}
+\label{sec:tank}
+
+\beob{Die Speicher-Technologie ist dieselbe; die Druckstufe ist anders.}
+Im Automotive-Betrieb ist $700$\,bar (Type-IV/Type-V) Standard.
+Im Flugbetrieb ist $350$\,bar (Type-IV) Standard (geringeres Gewicht,
+geringeres Volumen für den gleichen H2-Bedarf). Die Tank-Technologie
+(Carbon-Fasern, Membran, Ventil) ist identisch; nur die Druckstufe
+unterscheidet sich.
+
+\mess{$\mathrm{H_2}$-Dichte: 350\,bar $\rightarrow 24{,}2$\,kg/m$^3$;
+700\,bar $\rightarrow 41{,}2$\,kg/m$^3$ ($15\,^{\circ}\mathrm{C}$,
+Virial, $Z\approx 1{,}43$ bei 700\,bar).}\label{sec:mess-h2rho}
+Für 10\,kg H$_2$: 350\,bar $\rightarrow 0{,}41$\,m$^3$;
+700\,bar $\rightarrow 0{,}24$\,m$^3$.
+Der Volumen-Unterschied ist $\approx 41\%$ — das ist in der Rumpf-
+Packung relevant, aber nicht dominant (die Batterie und AFM nehmen
+mehr Raum auf).
+
+\fund{arXiv 2309.14629v1 — 25.09.2023; SAE J2395 (Füllungsnorm).}
+\status{Druckstufe (350 vs 700\,bar) in der Sizing-Runde zu klären.}
+
+\subsection{Lastprofil und BZ-Stromrichter}
+\label{sec:stromrichter}
+
+\beob{Der BZ-Stromrichter/Kühlkreislauf-Steuerelektronik ist 1:1 übertragbar.}
+Die BZ-Stromrichter (DC-DC-Wandler) im Automotive-Betrieb sind
+für hohe Lastwechsel ausgelegt; im Flugbetrieb ist die Last konstanter.
+Der Stromrichter-Kreislauf kann also direkt aus dem Automotive-Programm
+übernommen werden — die Steuerelektronik (BMS, BZ-Steuerung) ist dieselbe.
+
+\fund{arXiv 2405.06552v1 — 10.05.2024; arXiv 2509.23682v1 — 05.09.2025.}
+\status{Übertragbar; Sizing-Runde (Blockiert) noch offen.}
+
+\clearpage

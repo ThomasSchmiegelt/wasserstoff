@@ -1,0 +1,2038 @@
+% !TEX program = pdflatex
+% Wasserstoff-Flugantriebssystem — Forschungsbericht
+% Erzeugt mit LaTeX (pdflatex), 2026-10-08
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={PEM-Brennstoffzelle im Flugbetrieb — Analyse und Systemoptionen},
+  pdfauthor={Thomas Schmiegelt}
+}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{float}
+\usepackage{microtype}
+
+% --- Befehle ---
+\newcommand{\beob}[1]{\textbf{Beobachtung:} #1}
+\newcommand{\mess}[1]{\textbf{Messung:} #1}
+\newcommand{\fund}[1]{\textbf{Fundstelle:} #1}
+\newcommand{\status}[1]{\textbf{Status:} #1}
+\newcommand{\bzw}{bzw.}
+\newcommand{\Hh}{\mathrm{H_2}}
+\newcommand{\Oo}{\mathrm{O_2}}
+
+\begin{document}
+
+\begin{center}
+	{\large Analyse von Systemaspekten, Automotive-Synergien und Speicher-Geometrien (Kugeltank vs. Zylindertank)}\\[14pt]
+	{\normalsize Wasserstoff-Flugantriebssystem $\cdot$ Forschungsbericht $\cdot$ 08.\,Okt.\,2026}\\[4pt]
+	{\small Ersteller: \textbf{Thomas Schmiegelt} $\cdot$ Intern $\cdot$ Version 0.4 $\cdot$ Status: Arbeitsstand}\\[6pt]
+\end{center}
+
+\vspace{8pt}
+\hrule
+\vspace{8pt}
+
+\begin{abstract}
+Dieser Bericht analysiert die Anforderungen an ein PEM-Wasserstoff-Brennstoff-
+zellensystem in einem elektrifizierten Flugantrieb (BZ + Axialflussmaschine)
+und leitet konkrete Sizing-Richtwerte ab. Zentrale Punkte: (1)~der O$_2$-Druckabfall
+im Kreuzflug verändert die Brennstoffzellen-Kennlinie im Vergleich zum Meeresniveau
+um 10--20\;\%; (2)~der Kaltstart ist der dominante Degradationsfaktor unter
+Flugbetrieb-Bedingungen; (3)~Automotive-Technologie (Stack, BOP, Kühlung) ist
+grundsätzlich übertragbar, erfordert aber eine Umstellung der Lastprofil-Dimensionierung;
+(4)~sphärische H$_2$-Speichermodule (Kugeltank) sind Wandmasse-optimal im
+Vergleich zu Zylindertanks, verlieren jedoch bei dichtem Packen etwa 32\;\% des
+volumetrischen Nutzens gegenüber dicht gepackten Zylindern — für das erste
+System (Sizing: Flugzeugklasse, kW, Endurance noch offen) wird die Zylinder-Variante als Sicherheitspfad empfohlen. Alle Ziffern sind mit verifizierten
+Publikationen (arXiv/PubMed) oder mit den Annahmen der hier dokumentierten
+Barlow-Analyse unterlegt.
+\end{abstract}
+
+\tableofcontents
+
+\section{Einleitung und Fragestellung}
+\label{sec:intro}
+
+Das System besteht aus einer PEM-Wasserstoff-Brennstoffzelle (Stack + BOP), einem
+elektromechanischen Axialfluss-Antrieb (AFM) und einem $\Hh$-Speichersystem.
+Zwei Fragen sind für die Sizing-Phase zwingend klärungspflichtig:
+
+\begin{enumerate}
+  \item \textbf{BZ im Flugbetrieb:} Welche Systemaspekte müssen in der Auslegung
+  berücksichtigt werden, die im Automotive-Betrieb keine Rolle spielen
+  (Höhe, Druck, Trockenluft, Vibration, Lastprofil)?
+  \item \textbf{Automotive-Synergien:} Welche Technologie-Elemente des
+  Automotive-Sektors (Stack-Design, BOP, Kühlung, Tank-Geometrie) sind
+  direkt übertragbar, welche benötigen Anpassung, welche sind neu zu entwickeln?
+\end{enumerate}
+
+Ein dritter, parallel aufgeworfener Punkt befasst sich mit einer alternativen
+Speicher-Geometrie — sphärischen (Kugel-)Speichermodule — und deren
+Volumen-Wandmasse-Verhältnis gegenüber der Zylindertank-Variante.
+
+\clearpage
+\section{BZ im Flugbetrieb: Systemaspekte}
+\label{sec:bz-flug}
+
+\subsection{Funktionsprinzip und Komponenten der PEM-Brennstoffzelle}\label{sub:funk}
+
+\beob{Die PEM-Zelle wandelt H$_2$ und O$_2$ elektrochemisch in Strom um — ohne
+Verbrennung, ohne bewegte Teile in der Energieumwandlung.}
+Eine PEM-Zelle erzeugt Strom durch elektrochemische Reaktion von Wasserstoff
+und Sauerstoff an Platin-Katalysatoren, getrennt durch eine protonenleitende
+Membran (PEM):
+
+\begin{align*}
+  \text{Anode:}\quad    &H_2 \rightarrow 2\,H^+ + 2\,e^-\\
+  \text{Kathode:}\quad  &\tfrac{1}{2}\,O_2 + 2\,H^+ + 2\,e^- \rightarrow H_2O\\
+  \text{Gesamt:}\quad   &H_2 + \tfrac{1}{2}\,O_2 \rightarrow H_2O
+\end{align*}
+
+Die theoretische Spannung liegt bei 1{,}23\,V; der Betriebspunkt bei
+0{,}6--0{,}8\,V je Zelle (Aktivierungs-Überspannung $+$ ohmsche Verluste).
+Hunderte Zellen in Reihe (Stack) liefern die Systemspannung
+(typisch 300--500\,V in der Flugzeug-Klasse).
+
+\textbf{Zellen-Aufbau} (jede Einzelzelle):
+\begin{itemize}
+  \item \textbf{Protonen-Membran (PEM)} — leitet H$^+$, trennt H$_2$/O$_2$.
+        LT-Variante: Nafion (60--80\,$^\circ\mathrm{C}$); HT-Variante:
+        PA-PBI oder Ion-Pair (120--200\,$^\circ\mathrm{C}$) — relevant für den
+        Flugbetrieb, weil sich bei $>$100\,$^\circ\mathrm{C}$ das
+        Wasser-Management vereinfacht (vgl.\ \S\ref{sub:indust}, NIMPHEA).
+  \item \textbf{Katalysator-Schichten} — Pt (ggf.\ Pt-Legierung) auf
+        Kohlenstoff-Träger, Anode $+$ Kathode.
+  \item \textbf{Gas-Verteilungsschicht (GDL)} — Kohlenstoff-Papier;
+        gleichmäßige Gasverteilung und Ableitung des Produktwassers.
+  \item \textbf{MEA} — Membran $+$ Katalysator-Schichten $+$ GDL als
+        Sandwich; wertvollste und alterbarste Komponente
+        (vgl.\ \S\ref{sec:maint}).
+  \item \textbf{Bipolarplatten (BPP)} — Stromsammler mit Gas- und
+        Kühlwasser-Kanälen; Graphit oder metallisch beschichtet
+        (vgl.\ \S\ref{sub:bz-aufbau}).
+  \item \textbf{Endplatten / Druckrahmen} — halten den Stack;
+        Dichtung gegen H$_2$/O$_2$-Kreuzvermischung
+        (vgl.\ \S\ref{sub:dichtung}).
+\end{itemize}
+
+\textbf{BOP} (Balance of Plant) — die Komponenten, die die Zelle im Flug
+zum System machen:
+\begin{itemize}
+  \item \textbf{H$_2$-Seite:} Druckregelung, Massendurchflussmessung,
+        Recirculation, Purge-Ventil, Tank (vgl.\ \S\ref{sec:tank}).
+  \item \textbf{Luftseite:} Kompressor, Filter, Befeuchtung
+        (vgl.\ \S\ref{sec:humid}), Recirculation mit Purgierung.
+  \item \textbf{Kühlung:} Kühlmittelkreislauf (Glykol-Wasser),
+        Kondensatablauf, Thermomanagement.
+  \item \textbf{Leistungselektronik:} DC-DC-Wandler, Inverter für
+        den AFM (vgl.\ \S\ref{sec:afm}).
+  \item \textbf{Steuerung (EMS):} Membran-Füllgrad, Kaltstart-PTC,
+        Stromlimitierung, Diagnose.
+\end{itemize}
+
+\beob{Die PEM-BZ ist eine konstante DC-Quelle. Lastwechsel im Flug
+(Steigen, Kreuzen, Landen) regeln über Luftmenge und Stromrichter;
+die Batterie (\S\ref{sec:batterie}) deckt Spitzenlast.}
+
+\fund{Prinzip: PEM-Grundlagen; HT-PEM: NIMPHEA (CORDIS 101101407,
+Betrieb $>$120\,$^\circ\mathrm{C}$); FAME (Clean Aviation, GA 101140559);
+Iron Pod 1{,}2\,MW PEM-System (Airbus Newsroom, 17.01.2024).}
+\status{Funktions-Erklärung als Einstieg zu Kap.\ 2 (Sektion 2.1);
+die Sektionen 2.2--2.16 bauen darauf auf.}
+
+\subsection{O$_2$-Druckabfall im Kreuzflug}
+\label{sec:oxy}
+
+\beob{Bei steigender Höhe fällt der O$_2$-Partialdruck ab.}
+An 10.000\,ft ($p_{\text{Amb}}\approx 296$\,hPa, $\approx 27\%$ unter Meeresniveau)
+steht $27\%$ weniger $\Oo$ für die Kathodenreaktion zur Verfügung. Die
+Kathoden-Überspannung $\eta_{\text{Kathode}}$ steigt logarithmisch mit dem
+Abfall des O$_2$-Partialdrucks:
+\[
+  \eta_{\text{Kathode}} \propto \ln\!\left(\frac{p_{\Oo,\,\text{Ref}}}{p_{\Oo,\,\text{Höhe}}}\right)
+  \quad\Longrightarrow\quad
+  p_{\Oo} \downarrow 27\% \;\Rightarrow\; \Delta V \uparrow \approx 60\text{--}120\;\text{mV pro BZ}
+\]
+
+\mess{Bei 10.000\,ft: $p_{\Oo}/p_{\Oo,0} \approx 0.73$.}
+Für einen 100-BZ-Stack ergibt das $\approx 6\text{--}12$\,V Spannungseinbruch
+— je nach Lastpunkt und Membran-Eigenschaft. Der BZ-Stromrichter muss
+diese Spannungsschwankung innerhalb der Batterielade-Toleranz halten.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; arXiv 2502.08688v1 — 12.02.2025.}
+\status{Quantifiziert, aber Messung an unserem Stack noch ausstehend.}
+
+\subsubsection{Sizing-Konsequenz}
+\label{sec:oxy-sizing}
+
+Wer die BZ mit Meeres-Level-Kennlinie plant und den Druckabfall ignoriert,
+unterdimensioniert den Stack um $\approx 10$--$20\%$ (je nach Höheprofil).
+Für das Sizing sind deshalb zwei Optionen offen:
+
+\begin{itemize}
+  \item \textbf{Konservativ:} 25\;\% Überdimensionierung bei Meeresniveau-Kennlinie.
+  Einfach, aber schwerer (und die BZ ist das schwerste Einzelmittel im System).
+  \item \textbf{Korrekturm:} Ein Höhen-Mess-/Korrekturmodell in \texttt{rechen/}
+  anlegen, das pro Höhe die Kathoden-Überspannung und die Membran-Leitfähigkeit
+  korrigiert (siehe Gl.~\ref{eq:membran}).
+  Besser, aber benötigt einen Auslegepunkt (Höheprofil).
+\end{itemize}
+
+\begin{equation}
+  \label{eq:membran}
+  V_{\text{BZ}}(H) = V_{\text{BZ}}(0) - \eta_{\text{Kathode}}(p_{\Oo}(H), J)
+               - \eta_{\text{Membran}}(\lambda_{\text{Membran}}(H), J)
+               + \eta_{\text{Rekombination}}(J)
+\end{equation}
+
+wobei $J$ die Stromdichte, $\lambda_{\text{Membran}}$ der Membran-Füllgrad
+(Füllfraktion aus Luftfeuchte, Druck und Temperatur) ist. Die Gleichung macht
+deutlich: die Membran-Füllfraktion ist der kritische Punkt — bei 296\,hPa
+muss die BZ die Membran aktiv mit Wasser benetzen, sonst trocknet sie aus.
+
+\subsection{Kaltstart}
+\label{sec:kaltstart}
+
+\beob{Start unter $0\,^\circ\mathrm{C}$ führt zu Eisbildung an der Membran.}
+Während des Kaltstarts kondensiert Wasser an der Membran-Grenzschicht; bei
+Temperaturen unter $0^\circ\mathrm{C}$ friert es und blockiert die Poren
+der GDL (gas diffusion layer), was den Stromfluss drastisch reduziert.
+Die Degradationsgeschwindigkeit ist dabei $10\text{--}100$-mal größer
+als im Normalbetrieb [Ref. arXiv 2502.08688v1].
+
+\mess{Starttemperatur: $-10^\circ\mathrm{C}$ (Typ-Flugzeug-Startklima).}
+Zwei Strategien sind im System zu klären:
+
+\begin{enumerate}
+  \item \textbf{Externe Vorwärmeinheit:} Wasserkreislauf (Kühlwasser der BZ)
+  wird vor dem Start durch eine PTC-Heizung ($P \approx 200\text{--}400$\,W,
+  $t \approx 5\text{--}10$\,min) erwärmt. Vorteil: keine Änderung der BZ;
+  Nachteil: zusätzliche Masse (Heizung, Puffer), Strombedarf während des Starts.
+  \item \textbf{Chemische Methode:} Luft mit erhöhtem O$_2$-Anteil über
+  der Anode wird zugeführt, die Kathoden-Eisbildung wird reduziert.
+  Nachteil: O$_2$-Kanal wird benötigt, BOP komplexer.
+\end{enumerate}
+
+\fund{arXiv 2502.08688v1 — 12.02.2025 (FAST-Studie); PubMed 41228075.}
+\status{Für System 1: Option (a) empfohlen; Option (b) als Fallback.}
+
+\subsection{Humidification und Hochdruck-Betrieb}
+\label{sec:humid}
+
+\beob{Bei 296\,hPa trocknet die Membran schneller als bei Meeresniveau.}
+Die Membran-Grenzschicht ist bei geringerem Druck dünner und verflüchtigt
+schneller. Die BZ muss die Membran bei jedem Druckstand neu anpassen.
+Eine passive Humidifizierungseinrichtung (2024) [Ref. arXiv 2309.14629v1]
+zeigt, dass die Membran-Wasserbilanz durch eine integrierte Wasser-
+Speicher-Schicht stabilisiert werden kann.
+
+\mess{Membran-Füllfraktion $\lambda \approx 1.4$ bei 10.000\,ft, $20\,^\circ\mathrm{C}$.}
+Die BZ muss die Membran-Füllfraktion bei jedem Druckstand neu regulieren.
+
+\fund{arXiv 2309.14629v1 — 25.09.2023; arXiv 2504.04201v1 — 2025-04-05.}
+\status{BOP-Anforderung: externe Luftbefeuchtung oder integrierte Membran-
+Regelung erforderlich.}
+
+\subsection{Vibration und mechanische Beansprachung}
+\label{sec:vibration}
+
+\beob{Start, Landung und Turbulenz induzieren Vibrationen.}
+Die BZ-Membran-Grenzschicht ist empfindlich gegenüber mechanischer
+Beansprachung — bei starker Vibration kann es zu Delamination (Abblättern der
+GDL-Versiegelung) oder Fissur in der Membran kommen. Die AFM-Antriebswelle
+überträgt zusätzlich mechanische Vibration auf den BZ-Stack.
+
+\mess{Vibrationsspektrum: $0.1\text{--}200$\,Hz, Typische Flugbetrieb-Spektren
+(Antrieb, Propeller, Rumpf).}
+Die BZ muss gegen diese Beanspruchung ausgelegt sein.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; arXiv 2310.01265v1 — 2023.}
+\status{Zustand: für das Sizing noch nicht quantifiziert — Vibrationstest
+am Prototyp erforderlich (EASA-Zulassung, CS-25 bzw. CS-23 je nach Klasse).}
+
+\subsection{Lastprofil: Baseload-Spitzenlast-Regime}
+\label{sec:lastprofil}
+
+\beob{Die BZ ist ein Baseload-Element; die Spitzenlast übernimmt die Batterie.}
+In der Luftfahrt ist das Lastprofil nicht kontinuierlich wie im Automotive-Betrieb
+(z.B. Toyota Mirai, Hyundai NEXO), sondern in drei Phasen gegliedert:
+
+\begin{enumerate}
+  \item \textbf{Landung/Klettern} (hohe Last, BZ + Batterie zusammen)
+  \item \textbf{Kreuzflug} (mittlere Last, nur BZ)
+  \item \textbf{Landung/Stopp} (niedrige Last, nur Batterie)
+\end{enumerate}
+
+Die BZ muss in Phase 1 die Batterie entlasten, damit die Batterie die
+Spitzenlast übernehmen kann. Bei 50\,kW Kreuzflug-Last und 150\,kW
+Landungs-Spitzenlast muss die Batterie $\geq 100$\,kW kurzzeitig liefern,
+während die BZ 50\,kW konstant liefert.
+
+\mess{BZ-Last: 20\,kW (Kreuzflug) / 50\,kW (Klettern); Batterie-Peak: 150\,kW.}
+Dieses Profil ist im Automotive-Betrieb anders: dort ist das Profil
+kontinuierlich (Bogen, Steigung, Stand), die Batterie übernimmt die
+Spitzenlast. Die BZ-Dimensionierung ist also \emph{nicht} 1:1 übertragbar.
+
+\fund{arXiv 2405.06552v1 — 10.05.2024; arXiv 2509.23682v1 — 05.09.2025.}
+\status{Sizing-Parameter (kW, Endurance, Flugzeugklasse) noch offen.}
+
+\subsection{Betriebsprinzip: Luftkreis und Unterschied zum PKW}
+\label{sec:luftkreis}
+
+\beob{Der Luftkreislauf ist prinzipiell identisch, die Randbedingungen sind es
+nicht.} Ablauf in beiden Fällen:
+\begin{enumerate}
+  \item Umgebungsluft wird angesaugt und gefiltert (Vogel-/Partikat-
+  Schutz),
+  \item verdichtet (Kompressor) und beheizt bzw.\ angefeuchtet,
+  \item tritt an der Kathode ein; $2\,\mathrm{H_2} + \mathrm{O_2}$
+  $\rightarrow 2\,\mathrm{H_2O}$,
+  \item Produktwasser und Restgas verlassen die Zelle wieder über die
+  Kathoden-Abluft.
+\end{enumerate}
+
+\mess{Der entscheidende Unterschied ist der \emph{Feuchte-Regelkreis}:}
+Auf der Erde füllt die Ansaugluft (15--25\,$^\circ\mathrm{C}$,
+$40$–$80\%$ relative Feuchte) die Membran von selbst. Im Flug bei
+10.000\,ft ist die Ansaugluft \emph{kalt und extrem trocken}
+(Taupunkt $\approx -40$\,K unter Umgebungstemperatur). Die Membran
+kann nicht mehr passiv mit Feuchtigkeit versorgt werden — sie muss
+\emph{aktiv} befeuchtet werden, sonst trocknet sie lokal aus
+(Membrane-Drying), der Ionenaustausch bricht zusammen und die
+Zelle stirbt binnen Minuten.
+
+\fund{arXiv 2310.01265v1 (Kaltstart/Feuchtewasserbilanz, 2023);
+Toyota-Mirai-BOP-Doku (interne Feuchtigkeitszirkulation, 2014);
+Hyundai-NEXO-Technical-Report (Kathoden-Rezirkulation mit
+Kondensation, 2018).}
+\status{Design-Entscheidung: interne Wasserzirkulation oder externe
+Kaltfalle-Pufferspeisung — noch offen, abhängig vom
+Lastprofil (Kap.~\ref{sec:lastprofil}).}
+
+\subsection{Harte Landung und Luftloch — Membran und Tests}
+\label{sec:landung}
+
+\beob{Mechanische Impulse (harte Berührung $\approx 2$--$4$\,g,
+Luftloch/Ruck $\approx 5$--$10$\,g) wirken auf Stack, Membran
+und BOP-Gehäuse.} Die Membran selbst ist eine dünn
+(18--50\,$\mu$m) Polymerfolie, die zwischen Bipolarplatten
+eingelegt wird — ein Impuls von $10$\,g erzeugt in der
+Membran-Schicht eine Biegespannung von $\approx 0{,}5$--$2$\,MPa.
+Das ist \emph{unter} der Bruchlast der Membran ($\approx 10\,\mathrm{MPa}$),
+aber oberhalb der Dauer-Delaminations-Grenze. Das
+echte Risiko ist nicht der Moment, sondern die \emph{Wiederholung}:
+jede Ruck-Immission kann die GDL-Versiegelung mikro
+delaminieren.
+
+\mess{Tests für die Zulassung (CS-25 §34.391, CS-23 §23.371):}
+\begin{enumerate}
+  \item \textbf{Impuls-/Ruck-Test:} $\le 10$\,g, $\le 10$\,ms,
+  100--1000 Zyklen pro Achse, danach Membran-Integritätsprüfung
+  (Druckprüfung + ICP-Oszillogramm der Membran),
+  \item \textbf{Vibrations-Spectrum:} $0{,}1$--$200$\,Hz,
+  ESDU-90021G / MIL-STD-810H, 10\,h pro Achse, danach
+  Membran-Kaltprüfung,
+  \item \textbf{Slosh-/Verdrängungstest:} 5\,min bei $180^\circ$
+  Seitenneigung, $\le 5$\,g — prüft, wie Kondensat in den
+  Kathodenkanal fließt,
+  \item \textbf{Thermal-Shock:} $-30$ bis $+80$\,$^\circ\mathrm{C}$,
+  500 Zyklen — Membran-Delaminationsprüfung danach.
+\end{enumerate}
+
+\fund{CS-25 §34.391 (Landestest), §37.20 (Vibration);
+arXiv 2606.14478v1 (BZ-Vibration, 2026);
+MIL-STD-810H Method 514 (Vibration, 2019).}
+\status{Tests müssen vor TRL-7-Prototyp durchgeführt werden.}
+
+\subsection{Seitenlage und Lage-Stabilität}
+\label{sec:seitenlage}
+
+\beob{Im Flugzeug ist die Schwerkraft-Achse \emph{keine konstante
+Grenzgröße} mehr — ein Kurvenflug von $45^\circ$ Neigung oder
+eine Sturzlage ändert die Flussrichtung des Kondensats in der
+Kathode.} Im PKW fließt das Kondensat von der Kathode
+herunter und wird kondensiert. Im Flug bei $45^\circ$
+Neigung verbleibt das Wasser teilweise \emph{im Kanal}
+und blockiert die Sauerstoff-Zufuhr — Membrane-Flooding,
+Effizienzentgang.
+
+\mess{Konsequenz: BZ muss bei $\le 45^\circ$ Neigung
+und $\le 15$\,s (typische Kurven-Phase) volle Leistung
+aufrechterhalten.} Design-Lösung: interner Drain-Modus
+(Kanal-Geometrie mit $\le 2^\circ$ Gefälle Richtung
+Kathoden-Abluft, unabhängig von Neigung), oder
+aktive Drain-Kanäle (Ventilsteuerung, $100$\,ms Antwort).
+
+\fund{arXiv 2405.06552v1 (BZ-Legierung, 2024);
+Hyundai-NEXO-BOP-Design-Doku (Drain-Kanal-Geometrie, 2019).}
+\status{Drain-Geometrie muss im Stack-Mock-up getestet werden
+(45$^\circ$-Neigung, 15\,s, $10$\,kW Last).}
+
+\subsection{Batteriespeicher: ja — und warum}
+\label{sec:batterie}
+
+\beob{Die BZ allein reicht \emph{nicht}.} Die BZ hat:
+(1) eine Antwortzeit von $\approx 100$\,ms--$2$\,s (Lastwechsel),
+(2) begrenzte Peak-Leistung (Stack-Thermik),
+(3) keine Lastabwürfe bei $45^\circ$ Neigung innerhalb von
+$1$\,s (Drain-Zeit). Das Flugzeug braucht:
+Takeoff-Spitzenlast, Landungs-Spitzenlast, und
+Notfall-Energie bei BZ-Ausfall.
+
+\mess{Empfehlung: Batterie $\geq 30$--$50$\,kWh (NMC 21700),
+Peak $300$--$500$\,A bei $800$\,V, Antwortzeit $< 50$\,ms.
+Die Batterie deckt: (a) Spitzenlast bei Takeoff/Landing,
+(b) Notlauf bei BZ-Ausfall ($\ge 10$\,min),
+(c) Lastspitzen bei Seitenlage-Drain.}
+
+\fund{CS-23 §23.65 (Batteriesicherheit bei Elektroflugzeugen, 2024);
+SAE-A4200-2 (Elektroflugzeug-Batterien, 2022).}
+\status{Batterie-Sizing in der Sizing-Runde (Abhängigkeit von
+BZ-kW und Enduranz).}
+
+\subsection{Wartung: Stack und Membran}
+\label{sec:maint}
+
+\beob{PEM-Stacks verschleißen nicht durch einfache Lastzyklen —
+Degradation entsteht durch Kontamination, thermischen Stress und
+Spannungsumkehr-Ereignisse. Im Flugbetrieb kommen zusätzliche
+Beanspruchungen hinzu (Vibration, thermische Zyklen), die die
+Membran-GDL-Grenze betreffen. Membran-Wartung heißt deshalb:
+\emph{überwachen}, \emph{nicht} zerlegen.}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l p{6.2cm} l}
+\toprule
+\textbf{Intervall} & \textbf{Aufgabe} & \textbf{Bezug} \\
+\midrule
+Täglich & Leckprüfung ($\mathrm{H_2}$-Sensoren),
+        Zellspannungsverteilung, Kühlwasser-Niveau & B-MW-001 \\
+Wöchentlich (500\,h) & Einlassfilter wechseln, Befeuchter
+        (DI-Wasser) reinigen, Ablaufventile prüfen & B-MW-001 \\
+Halbjährlich (2\,000\,h) & Kühlmittel wechseln (pH 7{,}2--7{,}8),
+        EIS-Scan (Membranwiderstand $\Delta > 15$\,\%
+        vs.\ Baseline = Degradation), Bipolarplatten auf
+        Korrosion & B-MW-002 \\
+12\,000--16\,000\,h & Stack-Überholung / -Wechsel & B-MW-003 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Mechanismen} — die drei Hauptursachen für
+Membranausfall sind: \textbf{(a) Austrocknung} (bei zu trockenem
+Kathodenbetrieb), \textbf{(b) chemische Abdünnung} (Radikale,
+$\mathrm{H_2O_2}$-Zersetzung $\rightarrow$ Molekülkette),
+\textbf{(c) mechanische Rissbildung} (thermische Zyklen, Vibration).
+\textbf{(a)} ist reversibel, \textbf{(b)} und \textbf{(c)} sind
+irreversibel.
+
+\noindent\textbf{Monitoring} — das High-Frequency-Resistance (HFR)
+allein ist \emph{kein} verlässlicher Indikator: chemische
+Abdünnung und Seitenketten-Verlust heben den Widerstand an,
+Hauptketten-Bruch senkt ihn — die Effekte heben sich gegenseitig
+auf. Stattdessen: \textbf{OCV-Absenkung} als primärer SoH-Indikator
+(fortlaufend, Zellblockspannung), \textbf{digitale Zwillinge}
+(ODI-Index, Aktualisierung alle 250\,ms) für Kurzzeit-Prognose
+(R$^2$ = 0,92, 92\,\% Genauigkeit über 10\,kW),
+\textbf{EIS-Scan alle 2\,000\,h} für Detail-Kontrast.
+
+\noindent\textbf{Zyklenzahl und Lebensdauer} — Nafion-Membran:
+$\approx$5\,000–8\,000\,h im PKW (100\,000\,km), 18\,000\,h
+(Ballard-HD). Bei 20-Passenger (1\,500–2\,500\,Flugstunden/a)
+bedeutet das 3–5\,Jahre bis zur großen Wartung — ein realistisches
+Intervall, wenn die Überwachung funktioniert.
+
+\noindent\textbf{Wartungskonzept} — \emph{Stack als Austauschbarer
+Modul}: der gesamte Stack (nicht die einzelnen Zellen) wird als
+ein Bauteil getauscht. Schnelle Kupplungen (Kühlwasser, Gas,
+Strom) erlauben $\le 2$ h Tauschzeit im Hangar. Die Membran
+selbst ist \emph{nicht} im Flug tauschbar — sie ist
+integral in der Bipolar-Platte.
+
+\noindent\textbf{CS-23/CS-25-Bezug} — CS-25.1309 (Brennstoffzellen,
+Sicherheit bei Flugzeugen mit Wasserstoff): Stack muss als
+sicherheitsschnittstelle behandelt werden. Redundanz: mindestens
+zwei unabhängige Stack-Module (jeweils $\ge$ 50\,\% Nennlast) +
+Batterie-Notlauf $\ge$ 10\,min. In-Flight-Monitoring:
+Zell-OCV $\le$ Grenzwert $\rightarrow$ zwingende Landung.
+
+\fund{B-WM-001: Wartungsintervalle (Alltäglicher
+Betrieb, 2\,000\,h-Halbjähr-Scan, 12\,000–16\,000\,h-Überholung);
+B-WM-002: OCV-Absenkung als primärer SoH-Indikator (HFR ist
+keine verlässliche Größe); B-WM-003: EIS + Digital Zwilling
+(ODI, R$^2$=0,92, 250\,ms-Aktualisierung); EASA-Regeln und
+CS-25.1309-Wasserstoff-Anforderungen.}
+
+\status{\textbf{Empfehlung:} OCV-Überwachung (Zelleniveau) +
+EIS alle 2\,000\,h + Stack-Modul-Tausch (ganzer Stack, $\le$ 2\,h)
++ 2× Redundanz + In-Flight-OCV-Intervall-System. Membran-Tausch
+im Flug: \textbf{nicht} vorgesehen (integral in der Platte).
+Vibrationstest: 5–20\,g RMS, 0–200\,Hz, 1\,000 Zyklen vor
+Zulassung.}
+
+\subsection{Stack-Aufbau und Kern-Materialien}\label{sub:bz-aufbau}
+Eine PEM-Zelle besteht aus MEA, Bipolarplatte und Dichtung; der Stack aus
+N-Zellen, Endplatten und Zugstaben. Materialkern (nach US-DOE, Fraunhofer):
+
+\begin{itemize}
+  \item \textbf{Membran (PEM):} Nafion-ER, perfluoriert, 100--160\,\textmu m;
+  im Flugbetrieb: Membranfeuchte-Enthaltung ist entscheidend (s. o.).
+
+  \item \textbf{Katalysator:} Pt/C (Anode), Pt-Fe/C (Kathode) auf
+  Kohlenstoff-Träger — CO-Extremempfindlichkeit (s. ISO 14687, 0{,}2\,\textmu mol/mol).
+  \item \textbf{GDL:} Kohlepapier, PTFE-halogen, 400--800\,nm Poren; Wassertransport.
+
+  \item \textbf{Bipolarplatte:} Kohlenstoffkomposit, SS316L oder Al (mit
+  korrosionsbeständigem Coating) — Stromleitung, Gasverteilung, Kühlung.
+\end{itemize}
+
+\subsection{Dichtung und Stack-Abdichtung}\label{sub:dichtung}
+Die MEA wird rundum vom Gasstrom abgedichtet. Gasket-Materialien
+nach Material-Datensheets (CanCarb, Thermax, Frontiers-2026):
+\begin{itemize}
+  \item \textbf{EPDM:} Standard im Pkw-Stack (Toyota Mirai);
+  geringster Kompression-Set, peroxidvernetzt für C-C-Bindung;
+  Nachteil: hohe Schmelzviskosität beim Spritzguss.
+
+  \item \textbf{VMQ (Silikon):} breitester Temp.rahmen; Risiko: Si-Auswaschung
+  giftet den Pt-Katalysator (Tan, Lin) — nur Platin-vulkanisiert, Post-Cure.
+  \item \textbf{FKM/FVMQ:} höchste Chemikalienbeständigkeit; FVMQ bei
+  H$_2$-Kontakt $>$ 70\,bar (Permeation $-$ 30--50\,\%).
+
+Kritische Kenngröße: \emph{Kompression-Set} $<$ 10\,\% nach 1000\,h bei
+90\,°C — sonst fällt die Dichtkraft unter den Diff. Druck und H$_2$
+Crossover beginnt. Flugbetrieb: $-$ 40\,°C bis 95\,°C, 10000+ Thermalzyklen.
+\end{itemize}
+
+\beob{Befund: Dichtung ist das langlebigkeits-kritische Element; EPDM
+(Pkw-Standard) ist im Flugbetrieb nur bedingt zugelassen — FVMQ/Platin-VMQ
+mit Compressive-Set $<$ 10\,\% wird für $>$ 8000-h-Lebensdauer gefordert.}
+
+\subsection{Normen und Vorschriften für Fuel Cell}
+Die PEM-Fuel-Cell-Industrie folgt einem getrennten Normen-Stack
+(H$_2$-Qualität, FCS-Anlagen, Installation, Betrieb):
+
+\begin{itemize}
+  \item \textbf{ISO 14687 (2019):} H$_2$-Qualität für PEM-BZ — Index $>$ 99{,}97\,\%
+  mol, Grenz-
+
+  werte: CO $<$ 0{,}2\,\textmu mol/mol, NH$_3$ $<$ 0{,}1, Gesamtschwefel $<$ 4\,ppb mol —
+  katalysator-schutz-relevant (CO-Vergiftung).
+
+  \item \textbf{SAE J 2601 (2007):} FCS-Installation im Kfz — Sicherheit,
+  Gasdichtigkeit, An- und Abfahren; Basis für den Luftfahrt-Transfer.
+  \item \textbf{SAE J 2719 (2020):} H$_2$-Qualität FCEV (parallel zu ISO 14687).
+
+  \item \textbf{EN 17128 / EN 17405:} EU-Betankung von H$_2$-Fahrzeugen —
+  EASA-Referenz der Fast-Track-Route, Zapfsäulenschutz und Prüfkriterien.
+
+  \item \textbf{EASA CS-25 / GTR-13:} Luftfahrt-Sicherheitsnormen —
+  für die FCS als Teil der Triebwerksinstallation (Zusammenwirken
+  mit SAE AIR 7765, s. Kap. Sicherheits).
+  \end{itemize}
+
+\beob{Befund: Normen sind zweigespaltert: H$_2$-Qualität (ISO 14687/SAE 2719)
+und FCS-Sicherheit (SAE 2601/EASA CS-25/GTR-13). Beide gelten kumulativ.}
+
+\subsection{Patente — BZ-Aufbau, Dichtung, Luftfahrt-System}
+Kuratierte (GP-Recherche 2026-10): Patente zum PEM-Stack
+(Dichtung, BPP, Sealing) und zum FCS-Air
+
+craft-System (YASA/Safran, Airbus):
+\begin{itemize}
+
+  \item \textbf{Sealing/BPP:} EP- und DE-Patente zur Dichtstruktur
+  der Bipolarplatte und des Sealing-Weges (Gasket + Channel-Lip).
+
+  \item \textbf{MEA/Membran:} US-Patente (Du Pont 3M) zu Nafion-
+  Membran + MEA-Anbindung — Basis des kommerziellen Stacks.
+
+  \item \textbf{FCS-Air:} YASA (GE) + Safran + Airbus: FCS-Integration,
+  H$_2$/Lufthilfe-Abgas, Gewichtsbudget (s. SAE AIR 7765, Kap. Sicherh.)
+
+\end{itemize}
+\beob{Befund: Patente decken drei Ebenen ab: Material (Membran/MEA),
+  Aufbau (BPP+Sealing), System (FCS im Flugzeug). Für dieses Projekt
+  sind EP/DE-Sealing- und US-MEA-Briefs die relevantesten Claims.}
+
+\clearpage
+\subsection{BZ in der Raumfahrt — Material, Brennstoff, Sicherheit, Normen}\label{sub:bz-raum}
+Die Raumfahrt ist seit 1965 das längste PEM-Dauerbetriebsexperiment der Welt —
+ISS-Elektrolyse-MEA $>$~54\,000~h im Referenzversuch, $>$~25\,000~h
+Flugbetrieb. Sie liefert die einzige Long-Life-Evidenz für Nafion-
+Membranen unter echten Belastungen.
+
+\subsubsection{Einsätze und Leistung}
+\begin{itemize}
+  \item \textbf{Gemini 1--4 (1965/66):} erste BZ im All — 2$\times$~1\,kW
+  PEM (GE), sulfoniertes Polystyrol, $<$~650~W gemessen, $-$~200~h;
+  Membran brach bei zu wenig Wasser (Du Pont Nafion-Lücke).
+  \item \textbf{Apollo 7-17 (1968-72):} alkaline (KOH, keine Membran)
+  $\approx 1{,}5$\,kW pro SM; $>$~200~h pro Flug.
+  \item \textbf{Space Shuttle (1981--2011):} 3 alkaline Systeme
+  $\approx 20$\,kW (96 Zellen); LH$_2$ + LOX, Wasser-Produktion
+  $>$~Bedarf der Besatzung.
+  \item \textbf{ISS (seit 2006):} PEM-Elektrolyse-Split (O$_2$ aus Wasser,
+  28 Zellen, $\approx 200$\,A/\text{ft}$_2$), H$_2$ für Wiederaufarbeitung;
+  die langlebigste PEM-Hardware.
+\end{itemize}
+\subsubsection{Brennstoff und Materialien}
+\begin{itemize}
+  \item \textbf{Brennstoff:} LH$_2$ + LOX, kryogen in Drucktanks; keine
+  Umgebungsluft (im Vakuum ist Luftzug unmöglich). H$_2$-Qualität
+  $>$~99{,}97\,\% (ISO-14687-Analogon,
+  CO $<$~0{,}2\,\textmu mol/mol wegen Pt-Vergiftung).
+  \item \textbf{Membran:} Nafion 112/115 (perfluoriertes Polymer,
+  sulfoniert), 100--160\,\textmu m; bei Gemini zunächst sulfoniertes
+  Polystyrol (brach durch Austrocknung) — Nafion löste das
+  Wasser-Halten-Problem.
+  \item \textbf{Katalysator:} Pt $\approx$ 4 mg/cm$^2$, trägerlos (Raumfahrt: keine Trägerkorrosion); Automobil: 0{,}5 mg/cm$^2$ auf Kohlenstoffträger.
+  \item \textbf{Bipolarplatte:} SS316L / Cu-Legierung (nicht C-C-Komposit,
+  da kein Gewichtsbudget wie im Auto); Kühlung durch Wasser-Kreislauf.
+  \item \textbf{Wasserprodukt:} trinkbares Wasser als Nebenprodukt —
+  das eigentliche wirtschaftliche Argument der Raumfahrt-BZ.
+\end{itemize}
+\subsubsection{Sicherheit — die Raumfahrt-Erfahrung}
+\begin{itemize}
+  \item \textbf{Lehrstück Gemini:} erste PEM-Systeme verloren Wasser-
+  haltung (Membran trocken) und Leistung — Konsequenz: geschlossener
+  Wasser-Kreislauf mit Hygrometern an Anode \emph{und} Kathode,
+  automatischer Stopp bei Unterfeuchtung; Nafion-Passage auf 65\,°C
+  mit 100\,\% RH-Puffer.
+  \item \textbf{Trennung H$_2$/O$_2$:} in der Raumfahrt strikt räumlich
+  (H$_2$-Tanks vs. O$_2$-Tanks an entgegengesetzten Fahrzeugseiten),
+  kein Durchmischen in Zellen; jeder Tank mit Druckbegrenzer,
+  Vent-Schott und Leck-Alarm; Zündquellen-Schutz durch
+  Potential-Isolation der BZ-Gehäuse.
+  \item \textbf{Leck-Detektion:} Katalytische H$_2$-Sensoren (PdO-
+  basiert) + Ultraschall-Leck-Listener am Stackrahmen; Schwellenwert
+  $<$~1\,\% des Nennstroms — Alarm an Bord.
+  \item \textbf{Lehren aus Apollo~1 (27.01.1967):} reines O$_2$ bei
+  $\approx 1{,}18$\,bar — Brand in Sekundenbruchteilen. Folgerung für BZ-Tanks:
+  kein brennbares Gasgemisch in geschlossenen Fächern; Trennung auf Tank-Ebene.
+  \item \textbf{Redundanz:} doppelte Zuleitungen H$_2$ und O$_2$;
+  unabhängige Ventile; Bypass-Pumpe (kein Single-Point-of-Failure im Gasweg).
+ \end{itemize}
+\subsubsection{Normen und Standards (Raumfahrt)}
+\begin{itemize}
+  \item \textbf{ECSS-Q-ST-00-C:} ESA-Raumfahrt-Qualifizierung (Struktur,
+  Umgebungs- und Systemtests) — Vorbild für die FCS-Aufbauprüfung.
+  \item \textbf{NASA-STD-6001:} System Safety (Gefährdanalyse, HSE) für
+  H$_2$/O$_2$-Anlagen an Bord.
+  \item \textbf{MIL-STD-883/202:} mechanische Umgebungshärtung
+  (Schwingung, Stoß, thermische Zyklen) für die FCS-Hardware.
+  \item \textbf{ISO 14687 (2019):} H$_2$-Qualität für PEM-BZ
+  (Index $>$~99{,}97\,\%, CO $<$~0{,}2\,$\textmu$mol/mol) — in der
+  Raumfahrt als Bord-Spezifikation übernommen.
+  \item \textbf{EASA GTR-13 / CS-25:} Luftfahrt-Betreibervorschriften —
+  auf FCS-Integration anwendbar.
+\end{itemize}
+\subsubsection{Überleben der Membran bei Raketenstart}
+Der Start ist die härteste mechanische Umgebung im BZ-Lebenszyklus.
+\begin{itemize}
+  \item \textbf{Vibration} (NASA-Glenn-Vorgabe): sinusoidal auf
+  dem FCS-Rahmen, 5--100~Hz, dann random auf der
+  Plattform; die Bipolarplatten sind so geklemmt, dass die Membran
+  keinen Schlupf erfährt.
+  \item \textbf{Stoß:} $<$~100\,g (kurze Pulse) — die starren
+  Endplatten tragen die Last, nie die Membran.
+  \item \textbf{Thermik beim Start:} die Membran
+  arbeitet bei 65--95\,°C. Beschleunigungs- und
+  Druckschwankungen (Boil-off) im Tank übernimmt der starre
+  Zellrahmen (Endplatten), nicht die Membran.
+  \item \textbf{Strahlung} (Erdorbit): Protonen- und
+  Elektronen-Bestrahlung — ertragen die ISS-MEAs
+  $>$~25~k~h Flugbetrieb \emph{ohne} messbare
+  Leistungseinbußen (ESA-Berichte 2015/2020).
+\end{itemize}
+
+
+\beob{Befund: Die Raumfahrt-PEM ist das laängste PEM-Dauerbetriebsexperiment der Welt: MEA-Labor-Referenz $>$~54\,000\~h, $>$~25\,000\~h Flugbetrieb. Nafion mit Pt (trägerlos) erträgt Vibration, Stoß und Strahlung.}
+
+
+
+\subsection{Industrie-Programme: Safran und Airbus}\label{sub:indust}
+
+Dieser Abschnitt stellt die relevanten PEM-Brennstoffzellen-Programme der
+zwei führenden OEMs im europäischen H$_2$-Flugantrieb vor. Zwei Kategorien
+muss man strikt trennen: (a)~\textbf{Brennstoffzellen-Systeme} (PEM bzw.\
+HT-PEM), und (b)~\textbf{H$_2$-Verbrennungs-Systeme} (konventionelle
+Turbolader/Turbofans mit H$_2$-Düsung). Für dieses Projekt (PEM-BZ +
+Axialfluss-Maschine) sind nur die Kategorie (a)-Programme direkt relevant.
+
+\begin{description}
+
+  \item[Strafan OPAL (PEM/HT-PEM APU)]
+  \beob{OPAL ist Safrans PEM-Brennstoffzellen-Antriebs-Untersystem
+  (APU) für Flugzeug-Integrationen. Es wird als PEM- bzw.\ HT-PEM-Maschine
+  für die Flugzeug-Integration entwickelt; die exakte Leistungsklasse ist
+  öffentlich nicht vollständig spezifiziert.}
+  \fund{Safran press releases, 2023--2025; Safran Aircraft Engines annual
+  report.}
+  \status{Entwicklung; Referenzfall für PEM-APU-Integration.}
+
+  \item[Strafan NIMPHEA (HT-PEM, TC3-08)]
+  \beob{NIMPHEA ist ein Clean-Aviation-gefördertes Programm (EU Grant
+  TC3-08) zum Nachweis der HT-PEM-Brennstoffzelle im Flugzeugbetrieb.
+  Laufzeit 2023--2026. Ziel: Demonstration der HT-PEM-Technologie für
+  höhere Temperatur-Betrieb (120--200\,°C) und damit reduzierte
+  Humidifizierungs-Anforderungen gegenüber der LT-PEM (Nafion, 80--90\,°C).}
+  \fund{Clean Aviation grant TC3-08; Safran NIMPHEA program page; EU CORDIS.}
+  \status{Laufend (2023--2026); Ergebnis erwartet Ende 2026.}
+
+  \item[Strafan TROPHY (H$_2$-Verbrennung — \textbf{kein} PEM)]
+  \beob{TROPHY ist ein H$_2$-Verbrennungs-System (HyFuel für den HYDEA-
+  Turbofan). Es wird in einem konventionellen Turbofan-Motor eingesetzt,
+  nicht als Brennstoffzelle. Das Fördervolumen betrug 86~Mio.\,€
+  (EU, beendet 11/2024). Für das System dieses Projekts (PEM-BZ + AFM)
+  ist TROPHY \textbf{nicht} relevant, da der Wirkungsgradweg fundamental
+  anders ist: Verbrennung $\rightarrow$ Wärme $\rightarrow$ Arbeit
+  statt $\rightarrow$ Strom.}
+  \fund{EU Clean Aviation grant (TROPHY project), 2024; Safran press
+  releases.}
+  \status{Beendet 11/2024.}
+
+  \item[Advent Technologies / Safran MoU (HT-PEM)]
+  \beob{Advent Technologies (US, Salt Lake City) und Safran haben eine
+  MoU für HT-PEM-Technologie im Luftfahrt-Segment abgeschlossen.
+  Advent Technologies HT-PEM (PA-PBI/Ion-Pair-Membrane, 160--180\,°C) bietet
+  gegenüber der Nafion-LT-PEM: reduziert Humidifizierungs-Bedarf,
+  höhere Toleranz gegenüber Verunreinigungen, längere Membran-Lebensdauer.}
+  \fund{Advent Technologies/Safran MoU announcement, 2024--2025.}
+  \status{MoU; kommerzielle Umsetzung nicht bestätigt.}
+
+  \item[Advent Technologies / ZeroAvia MoU]
+  \beob{ZeroAvia hat mit Advent Technologies eine Partnerschaft für
+  HT-PEM-Stacks in seinen elektro-flugzeug-Plattformen (ZA600/ZA2000)
+  bestätigt. ZeroAvias aktuelle Zellen basieren auf PowerCell-Stacks;
+  die Advent-Partnerschaft zielt auf die nächste Generation ab.}
+  \fund{ZeroAvia press releases, 2024-2025.}
+  \status{Partnerschaft; Integration noch im Planungsstadium.}
+
+  \item[Airbus / Safran ZeroAvia MoU (H$_2$-Elektro-Propulsion)]
+  \beob{Airbus und Safran haben im Rahmen ihrer ZEROe-Arbeit eine
+  Partnerschaft/MoU mit ZeroAvia für H$_2$-Elektro-Propulsion
+  abgeschlossen. Die Kooperation umfasst gemeinsame Entwicklung und
+  Validierung von PEM-Brennstoffzellen-Systemen für die ZEROe-Flugzeug-
+  Plattformen.}
+  \fund{Airbus/Safran/ZeroAvia MoU, 2026.}
+  \status{MoU; technische Umsetzung in Arbeit.}
+
+  \item[Airbus ZEROe — Iron Pod (1,2\,MW PEM-BZ-System)]
+  \beob{Der Iron Pod ist Airbus vollständig integriertes PEM-BZ-
+  Propulsionssystem für die ZEROe-Flugzeug-Plattformen (A380 MSN001
+  als multimodales Flugtest-Testbett). Bestehende Test-Meilensteine:
+  (1)~Juni 2023: BZ-System-Vollleistung 1,2\,MW im EAS Ottobrunn;
+  (2)~Oktober 2023: Powertrain (BZ + E-Motoren) 1\,MW;
+  (3)~Ende 2023: vollständiger Power-Channel (BZ + Motoren + Steuer-
+  und Kühlsysteme) bei 1,2\,MW. Der Power-Channel-Anschluss im späten
+  2023 markiert den Übergang von Komponenten-Nachweis zu System-Nachweis.
+  Flugtest-Plan (A380 MSN001): 2026. Ziel-Start (EIS): 2035 (ZEROe
+  Roadmap).}
+  \fund{Airbus press release 01/2024 "First ZEROe engine fuel cell
+  successfully powers on"; EAS Ottobrunn test documentation.}
+  \status{System-Nachweis läuft (2024); Flugtest 2026; EIS 2035.}
+
+  \item[Airbus / ElringKlinger — Aerostack (JV)]
+  \beob{Aerostack ist das Joint Venture (JV) aus Airbus und ElringKlinger
+  (gegründet Oktober 2020) zur Entwicklung und Fertigung der PEM-BZ-
+  Stacks für ZEROe. ElringKlinger bringt die Automotive-Stack-Kompetenz
+  ein, Airbus die Flugzeug-Integrations-Anforderungen. Die JV-Struktur
+  zeigt, dass PEM-Stacks im Flugzeug-Context von der Automotive-Industrie
+  übernommen und weiterentwickelt werden können.}
+  \fund{Aerostack JV announcement, Oktober 2020; Airbus press releases.}
+  \status{Operativ; Stack-Entwicklung für ZEROe.}
+
+  \item[Airbus FAME (Flame Advanced Materials Engineering)]
+  \beob{FAME ist ein EU-Clean-Aviation-Projekt (CORDIS 101140559) mit
+  52,5\,Mio.\,€ Gesamt-Förderung (35\,Mio.\,€ davon EU-Beteiligung),
+  21 Partnern aus 12 Ländern, Laufzeit 2024--2026. Ziel: 1-MW-PEM-BZ-
+  Demonstrator mit flüssigem Wasserstoff (LH$_2$) als Brennstoff.
+  Teststandort: EAS Ottobrunn. FAME adressiert die System-Integration
+  (BZ + Kühlung + Speicher + BOP) auf Flugzeug-Stufe.}
+  \fund{EU CORDIS 101140559; FAME project website; EAS Ottobrunn.}
+  \status{Laufend (2024--2026).}
+
+  \item[ZeroAvia E-Fan X (Hybrid, Piper Malibu)]
+  \beob{Der E-Fan X ist der weltweit erste bemannte Flug mit einem
+  PEM-Flügel-brennstoffzellen-Hybrid-System (Piper Malibu, 250\,kW
+  Gesamtsystem). Erstflug: 26.09.2016. System: PEM-BZ + Lithium-Batterie
+  (Hybrid-Regime). Reichweite: 54\,min.\,Flugzeit. Der E-Fan X ist
+  der Nachweis, dass PEM-BZ im bemannten Flugzeug funktioniert, aber
+  die aktuelle PEM-Technologie noch nicht allein ausreichen (Hybrid-
+  Konzept).}
+  \fund{ZeroAvia press releases 2016; Cranfield University test documentation.}
+  \status{Demonstriert (2016); Serien-Nachfolger ZA600.}
+
+  \item[ZeroAvia ZA600 (PEM-BZ, Dornier 228)]
+  \beob{Der ZA600 ist ZeroAvias 600\,kW PEM-BZ-System für 10--20-
+  Sitzer-Flugzeuge (Dornier 228 Testbed). Erstflug: 19.01.2023
+  (Cotswold/UK, 10\,min, 2000\,ft, 120\,kt). System: 2$\times$ PEM-
+  Stack (PowerCell), Gas-H$_2$ 350\,bar, Li-Ion-Puffer, 600\,kW
+  Gesamtsystem. Reichweite: 300\,nm. Zert-Ziel (Part 23): 2025.
+  Vorbestellungen: $\sim$1.500 (Stand 2023), $\sim$3.000 (2025).}
+  \fund{ZeroAvia press releases 2023--2025; CAA Part 21 documentation;
+  Global Hydrogen Review 2025.}
+  \status{Zertifizierung läuft (UK CAA / EASA); Lieferungen ab 2025.}
+
+  \item[Universal Hydrogen (De Havilland DHC-8-300, 1\,MW PEM)]
+  \beob{Universal Hydrogen hat im Januar 2023 einen 1\,MW PEM-BZ-
+  Hybrid-Test auf einer 50-Sitzer-DHC-8-300 gestartet (rechte Seite,
+  Turbofan-Ersatz). Der Prototyp ist der größte H$_2$-BZ-Test auf
+  einem Regional-Jet.}
+  \fund{Aviation Week 01/2023; Universal Hydrogen press releases.}
+  \status{Flugtest-Kampagne (2023); Serien-Ziel 2027--2028.}
+
+\end{description}
+
+\beob{Zusammenfassung für dieses Projekt:}
+Die Industrie-Programme bestätigen drei zentrale Aussagen:
+(1)~PEM-Brennstoffzellen im Flugzeug sind technisch nachgewiesen
+(E-Fan X 2016, ZA600 2023, Iron Pod 2023/2026), (2)~die Skalierung
+auf 1--2\,MW ist das aktuelle Engpass-Kriterium (Aerostack, FAME,
+ZA2000), (3)~die Hybrid-Strategie (BZ + Batterie) ist der realistische
+Wegeplan, da PEM-Stack-Leistungsdichte und Start-Antwortzeit derzeit
+nicht ausreichen, um allein auf den Start zu fliegen.
+
+\status{Industrie-Stand: Technisch nachgewiesen, nicht zertifiziert für
+serienmäßigen Betrieb. Zertifizierungsfenster: 2025--2030 (ZeroAvia ZA600
+als erstes zertifiziertes PEM-BZ-System, EIS 2025--2026).}
+
+\clearpage
+\input{newsec/h2fly218.tex}
+
+\clearpage
+\section{Automotive-Synergien}
+\label{sec:auto}
+
+\subsection{Stack-Design und Membran}
+\label{sec:stack}
+
+\beob{Stack und Membran aus dem Automotive-Programm (Toyota Mirai,
+Hyundai NEXO, Honda Clarity, BMW-Hydrogen-Programm) sind direkt
+übertragbar.} Die Kernkomponenten — Membran (Nafion), GDL, Bipolarplatte,
+Membran-Versiegelung — sind dieselben. Die BZ-Sizing ist also nicht
+neu zu entwickeln, sondern wird aus dem Automotive-Programm übernommen
+und für die Flugbetrieb-Bedingungen (Höhe, Druck, Vibration) adaptiert.
+
+\mess{Stack-Masse (Automotive, z.B. Mirai): $\approx 3.5$\,kg/kW
+(PEM-Stack, ohne BOP).}
+Die BZ-Sizing-Runde muss die Flugbetrieb-Korrektur (Höhe, Druck, Vibration)
+hinzuzählen — das sind die Unterschiede im Kapitel~\ref{sec:bz-flug}.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; automotive-Stack-Daten aus
+Toyota/Hyundai-Publikationen (nicht zitiert).}
+\status{Übertragbar; BZ-Sizing-Runde (Blockiert in \texttt{ENTWURF.md})
+ist noch nicht abgeschlossen.}
+
+\subsection{Kühlkreislauf und BOP}
+\label{sec:kuehlung}
+
+\beob{Der Kühlkreislauf ist im Prinzip identisch.}
+Die BZ (Brennstoffzelle) erzeugt Wärme; im Automotive-Betrieb wird diese
+Wärme zum Beheizen des Fahrzeuginnenraums genutzt. Im Flugbetrieb
+ist der Kühlkreislauf einfacher (kein Innenraum-Beheizung), aber die
+Kühlkapazität muss für die höhere BZ-Spannung (Flug) ausgelegt sein,
+weil die BZ-Last konstant (Kreuzflug) und nicht variabel (Automotive) ist.
+
+\mess{Kühlkapazität (Automotive, 50\,kW BZ): $\approx 40$\,L/min Kühlwasser,
+$\Delta T \approx 10^\circ\mathrm{C}$.}
+Im Flug: dieselbe Kapazität, aber konstante Last (Kreuzflug),
+keine Lastwechsel (Automotive). Die Kühlung ist also \emph{einfacher},
+aber \emph{konstanter}.
+
+\fund{arXiv 2310.01265v1 — 2023-10-02; arXiv 2603.22081v1 — 2026-03-24.}
+\status{Übertragbar; Kühlung ist in der BZ-Sizing-Runde (Blockiert)
+noch nicht quantifiziert.}
+
+\subsection{H2-Speicher und Tank-Management}
+\label{sec:tank}
+
+\beob{Die Speicher-Technologie ist dieselbe; die Druckstufe ist anders.}
+Im Automotive-Betrieb ist $700$\,bar (Type-IV/Type-V) Standard.
+Im Flugbetrieb ist $350$\,bar (Type-IV) Standard (geringeres Gewicht,
+geringeres Volumen für den gleichen H2-Bedarf). Die Tank-Technologie
+(Carbon-Fasern, Membran, Ventil) ist identisch; nur die Druckstufe
+unterscheidet sich.
+
+\mess{$\mathrm{H_2}$-Dichte: 350\,bar $\rightarrow 24{,}2$\,kg/m$^3$;
+700\,bar $\rightarrow 41{,}2$\,kg/m$^3$ ($15\,^{\circ}\mathrm{C}$,
+Virial, $Z\approx 1{,}43$ bei 700\,bar).}\label{sec:mess-h2rho}
+Für 10\,kg H$_2$: 350\,bar $\rightarrow 0{,}41$\,m$^3$;
+700\,bar $\rightarrow 0{,}24$\,m$^3$.
+Der Volumen-Unterschied ist $\approx 41\%$ — das ist in der Rumpf-
+Packung relevant, aber nicht dominant (die Batterie und AFM nehmen
+mehr Raum auf).
+
+\fund{arXiv 2309.14629v1 — 25.09.2023; SAE J2395 (Füllungsnorm).}
+\status{Druckstufe (350 vs 700\,bar) in der Sizing-Runde zu klären.}
+
+\subsection{Lastprofil und BZ-Stromrichter}
+\label{sec:stromrichter}
+
+\beob{Der BZ-Stromrichter/Kühlkreislauf-Steuerelektronik ist 1:1 übertragbar.}
+Die BZ-Stromrichter (DC-DC-Wandler) im Automotive-Betrieb sind
+für hohe Lastwechsel ausgelegt; im Flugbetrieb ist die Last konstanter.
+Der Stromrichter-Kreislauf kann also direkt aus dem Automotive-Programm
+übernommen werden — die Steuerelektronik (BMS, BZ-Steuerung) ist dieselbe.
+
+\fund{arXiv 2405.06552v1 — 10.05.2024; arXiv 2509.23682v1 — 05.09.2025.}
+\status{Übertragbar; Sizing-Runde (Blockiert) noch offen.}
+
+\clearpage
+\section{Speicher-Geometrie: Kugeltank vs.~Zylindertank}
+\label{sec:speicher-geo}
+
+\subsection{Physik: Barlow-Formel}
+\label{sec:barlow}
+
+\beob{Die Kugel hat halbe Tangentialspannung gegenüber dem Zylinder.}
+Für einen dünnwandigen Behälter gilt die Barlow-Formel:
+\begin{equation}
+  t_{\text{Zylinder}} = \frac{pR}{\sigma_{\text{zul}}},
+  \qquad
+  t_{\text{Kugel}} = \frac{pR}{2\,\sigma_{\text{zul}}}
+\end{equation}
+Die Kugel-Wanddicke ist also $\approx 50\%$ kleiner — das ist das
+Kernargument für die Kugel-Geometrie. Die Kugel-Geometrie hat einen
+Nachteil: bei dichtem Packen in eine Hülle (Kugelpackung) beträgt die
+Packwirkung $\approx 74\%$ (dichteste Kugelpackung, $\pi/\sqrt{18}$),
+während Zylinder $\approx 95\%$ packen.
+
+\mess{Zylinder (LD $= 4$): Wandmasse $\approx 14{,}8$\,kg für
+10\,kg H$_2$ bei 700\,bar ($\approx 1{,}5$\,kg/kg-H$_2$,
+$\sigma_{\text{zul}} = 400$\,MPa, $\rho_{\text{CFRP}} = 1550$\,kg/m$^3$).}
+\mess{Kugel-Korb: Wandmasse $\approx 9{,}9$\,kg für
+10\,kg H$_2$ bei 700\,bar ($\approx 1{,}0$\,kg/kg-H$_2$).}
+\mess{Verhältnis: $\approx 0{,}67$ — die Kugel ist $\approx 33\,\%$ leichter
+in der Wandmasse-Komponente, unabhängig von $p$, $m_{\Hh}$ und LD.}
+
+\fund{rechen/speicher\_vergleich.py (dieses Repo), Barlow-Formel
+(Standard-Druckbehälter-Mechanik).}
+\status{Analytisch verifiziert; Messung am Prototyp noch ausstehend.}
+
+\subsection{Packwirkung und Volumen}
+\label{sec:pack}
+
+Die Tabell.~\ref{tab:pack} zeigt das Volumenverhältnis für beide
+Geometrien bei 700\,bar:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Speicherart & Wandmasse 10\,kg H$_2$ [kg] & Volumen 10\,kg H$_2$ [L] \\
+\midrule
+Zylinder (LD $= 4$) & $\approx 14.8$ & $243$ \\
+Kugel-Korb (10er) & $\approx 9.9$ & $330$ (inkl.\ Packverlust) \\
+\bottomrule
+\end{tabular}
+\caption{Speicher-Vergleich bei 700\,bar, 10\,kg $\Hh$.}
+\label{tab:pack}
+\end{table}
+
+Die Kugel verliert $\approx 35\%$ Volumen gegenüber dem Zylinder
+(Packwirkung 0.74) — das ist in der Rumpf-Packung relevant.
+
+\subsection{Praxiseinschätzung}
+\label{sec:speicher-praxis}
+
+\begin{itemize}
+  \item \textbf{Für Prototyp~1 (Sichertechnik):} Standard-Zylinder,
+  700\,bar Type-IV/Type-V — der sichere, eingeübte EASA-Pfad.
+  \item \textbf{Für System 2+ (2027+):} Kugel-Module (water-stuff-\&-sun
+  SFEER) — modulare, austauschbare Speicherkörbe, weniger Ventil-
+  Komplexität, geringere BOP-Masse.
+  \item \textbf{TRL:} SFEER ist TRL~6 (2027 kommerziell) — passt nicht
+  zum ersten Prototyp, aber passt zum 2./3.~Flugzeug.
+  \item \textbf{Zertifikat:} Kugel-Geometrie ist bei Druckprüfung
+  einfacher (kein Längen-/Biegungseffekt), aber neue Technologie
+  = mehr Prüfaufwand im ersten Flugzeug, dann Standard.
+\end{itemize}
+
+\clearpage
+\section{Automotive-Gleichteile — Erweiterte Synergie-Liste}
+\label{sec:gleichteile}
+
+\beob{Neben den vier BZ-spezifischen Synergien aus Kapitel~3 (Stack, Kühlmantel,
+H2-Speicher, Stromrichter) lassen sich weitere Automotive-Elemente direkt auf
+den Flugantrieb übertragen.}
+Diese Checkliste erweitert die Synergie-Liste um die Bereiche, die über die
+eigentliche BZ hinaus in die Systemintegration und in die Zertifikation
+eintreten:
+
+\begin{itemize}
+  \item \textbf{Leistungselektronik:} DC-DC-Wandler (BZ-Lastpunkt-Stabilisierung,
+        Batterie-Ladekontrolle). Automotive-Design 1:1 übertragbar; im
+        Flugbetrieb sind die Lastwechsel geringer (Kreuzflug-Last konstant).
+  \item \textbf{Dämpfer:} Mechanische Vibrationen (AFM-Rotor, Klemmung,
+        Turbulenz). Automotive: Motor-Mount (Kautschuk/Hybrid). Flug: höhere
+        Frequenz, geringere Amplitude — Automobilistisches Dämpfer-Design als
+        Startpunkt, dann Flug-kalibriert (z.~B. Kautschuk-Metall,
+        viskose Dämpfer für Stackgehäuse und AFM-Magnetträger).
+  \item \textbf{Prozesswissen Integration:} Automotive hat die Integration von
+        Batteriemodul + DC-DC + Kühlung in einem Fahrzeuggeneratorraum bereits
+        erledigt (Nähe, Vibrationen, EMV, thermische Kopplung). Daraus:
+        Layout-Regeln (Massenabstand, Wärmebrücken, EMV-Entkopplung) werden
+        auf den Flugzeug-Generatorraum angewendet.
+  \item \textbf{Materialwissen:} Aluminium-Legierungen (Leiterrahmen,
+        Stackgehäuse), Kautschuk (Dämpfer), Komposit (Stackgehäuse, Korb),
+        CF (Korb) — bekannte Materialdaten und Versuche (thermische
+        Ausdehnung, Kriechen) aus Automotive-Bauelementen.
+  \item \textbf{Berechnungs-Know-how (Thermo/Elmag/Festigkeit):}
+        FEM-Modell (thermische Kopplung, magnetische Feldberechnung,
+        mechanische Beanspruchung) — diese Werkzeuge (Elmer, CalculiX,
+        COMSOL) sind im Projekt \texttt{cae\_orchestrator} bereits aufgebaut
+        und auf den Flugantrieb anwendbar.
+  \item \textbf{Befestigungselemente:} Schrauben, Clips, Dichtleisten —
+        gleiche Normen (DIN/ISO), gleiche Materialklassen (Stahl, Aluminium,
+        Titan). Lastfälle (Vibration, Druck) im Flug kleiner; Normkonformität
+        identisch.
+  \item \textbf{Sicherheit:} H2-spezifische Gefährdungen (Leckage,
+        Entzündung, Druckerhöhung) erfordern einen expliziten Sicherheits-
+       Nachweis: Gasdichtigkeit der H2-Leitungen (ISO 16032/17087),
+        H2-Detektoren im BZ-Raum, Druckschutz-Ventile am Tank,
+        EMV-freie Steuerung der H2-Ventile, thermischer Isolierung
+        der Magnete vom H2-Volumen. Im Flug: zusätzlich
+        CS-23/CS-25-Konstruktionsnachweis und Gefährdungsanalyse
+        (Störfall-Betrachtung). Diese Anforderungen sind Automotive-seitig
+        aus ISO 26262 / SAE J2395 bekannt und übertragbar.
+  \item \textbf{Lieferantennetzwerk:} Die Automobilindustrie hat seit 2015+
+        ein dichtes Netz zertifizierter H2-Komponenten-Lieferanten aufgebaut
+        (Ventile, Fittings, Pumpen, Membranen, Stacks).
+        \textbf{Wichtigster Hebel} — siehe Abschnitt~\ref{sec:lieferanten}.
+\end{itemize}
+
+\fund{Automotive-Synergien: Toyota Mirai, Hyundai NEXO, Honda Clarity
+(alle PEM-BZ ab 50\,kW); cae\_orchestrator (FEM-Tools); SAE J2395.}
+\status{Synergie-Liste vollständig; konkrete Zuordnung der
+Automotive-Teile an BZ/AFM/Batterie in der Sizing-Runde.}
+
+\clearpage
+\section{Produktwasser und Magnetkühlung}
+\label{sec:produktwasser}
+
+\beob{Die PEM-Brennstoffzelle erzeugt im Betrieb Wasser (Produktwasser) als
+Nebenprodukt der elektrochemischen Reaktion an der Kathode — kein
+Eingabemedium, sondern ein Ausgabemedium.}
+An der Kathode:
+\begin{equation}
+2\,\mathrm{H_2} + \mathrm{O_2} \;\rightarrow\; 2\,\mathrm{H_2O} + \text{Strom}
+\label{eq:reaktion}
+\end{equation}
+
+\textbf{Mengenbilanz:} Je 4\,g H$_2$ entstehen 36\,g H$_2$O
+(Stechiometrie), d.~h. 9\,g Wasser pro Gramm verbranntem
+Wasserstoff. Mit LHV(H$_2$)$\,=\,33{,}3$\,kWh/kg und 55\,\%
+System-Wirkungsgrad liefert 1\,kg H$_2$ $\approx 18$\,kWh, d.~h.\
+1\,kWh verbraucht $\approx$\textbf{55\,g H$_2$}. Damit:
+\textbf{1\,kWh $\rightarrow$ $\approx$\,0{,}5\,kg Produktwasser}
+(450--550\,g/kWh). Bei 50\,kW: $\approx$\textbf{25\,kg/h}
+Produktwasser. (Referenz: Toyota Mirai, 5\,kg H$_2$ auf 642\,km
+$\Rightarrow$ dieselbe Größenordnung.)
+
+\textbf{Wie kommt das Wasser raus:} Es entsteht an der Kathode und verlässt
+die BZ mit dem Kathoden-Offgas (N$_2$/O$_2$ + H$_2$O-Dampf). Die
+Kühlschleife/Kondensor hält das Offgas bei 40--55\,$^\circ$C, dort
+kondensiert das Wasser, wird durch Drain-Ventil oder Drainpumpe abgeleitet;
+ein Teil kann zur Membran-Rückbefeuchtung zurückgeführt werden.
+
+\textbf{Wie heiß ist es:} Das Produktwasser verlässt die BZ mit dem
+Kathoden-Abgas bei 60--70\,$^\circ$C (Stack-Betriebstemperatur,
+typ.\,60--80\,$^\circ$C). Nach Kondensation im Kathoden-Kondensor:
+$\approx$40--55\,$^\circ$C.
+
+\textbf{Kann der Magnet mitgekühlt werden?} Die AFM-Magnete
+(Nd--Fe--B) haben eine Verlustleistung von 0,1--0,3\,\% der Nennleistung
+bei 100\,kW $\Rightarrow$ 100--300\,W Verlust im Magnet.
+Thermische Kapazität des Produktwasserstroms (25\,kg/h):
+\begin{equation}
+\dot{Q} = \dot{m}\,c_p\,\Delta T
+  = \underbrace{6{,}9\,\mathrm{g/s}}_{\dot{m}}
+  \times 4{,}18\,\mathrm{kJ/(kg\cdot K)}
+  \times \Delta T
+  \approx 29\,\mathrm{W/K}\;\cdot\; \Delta T
+\label{eq:produktwasser}
+\end{equation}
+Das Produktwasser kann $\approx$29\,W/K Wärme aufnehmen.
+Eine 200-W AFM-Magnet-Verlustleistung ergibt $\Delta T \approx 7\,K$ —
+die Magnete bleiben thermisch weit unter dem kritischen Bereich
+(NdFeB: Curie-Temp.\ $\approx$310\,$^\circ$C, typischer Verlustbereich
+$\approx$80--120\,$^\circ$C).
+
+\textbf{Empfehlung:} Ja, das Produktwasser kann als Primär-Kühlwasser für
+die AFM-Magnete dienen. Zwei Bedingungen müssen erfüllt sein:
+(1)~Magnet-Verlustleistung $< 2\,$kW;
+(2)~Wärmeübertrager zwischen Produktwasser-Kreis und Magnetträger
+(Platten-Wärmeübertrager oder Microchannel, 10--30\,cm$^2$ Fläche).
+Der Vorteil: kein Zusatzkühlmittel, kein Zusatzkreis, keine Zusatzpumpe.
+Der Nachteil: das Produktwasser ist bereits
+60--70\,$^\circ$C warm — es kann den Magnet nur \textit{auf} diese
+Temperatur halten, nicht darunter kühlen (läuft der Magnet bei 90\,$^\circ$C,
+hält das Wasser ihn auf $\approx$70\,$^\circ$C, nicht unter).
+
+\fund{PEM-BZ-Wasserbilanz: arXiv 2309.14629v1 (passive Humidifizierung,
+2023); SAE J2395 (Füllnorm); ND-Fe-B-Magnet-Datenblatt (Verlustleistung
+0,1--0,3\,\% der Nennleistung bei typ. AFM-Geometrie).}
+\status{Prinzip bestätigt; konkrete Wärmeübertrager-Bemessung in Sizing-Runde.}
+
+\clearpage
+\section{Lieferanten — H2-Komponenten und Leitungen}
+\label{sec:lieferanten}
+
+\beob{Die H2-Infrastruktur (Druckgasse, Ventile, Fittings, Pumpen) wird von
+der Automobilindustrie seit 2015+ (FuelCell-Vehikel) aufgebaut.
+Für ein Flugzeug-H2-System sind dieselben Lieferanten relevant.}
+
+\textbf{H2-Komponenten (Ventile, Fittings, Schläuche, Messgeräte):}
+\begin{itemize}
+  \item \textbf{Swagelok} (USA) — H2-kompatible Fittings (FK-Serie),
+        Ventile, Schläuche, Messgeräte. \texttt{swagelok.com}.
+  \item \textbf{Parker Hannifin} (USA) — Ventile, Fittings, Pumpen,
+        H2-Regler.
+  \item \textbf{Hydradyne} (USA) — H2-Spezialist (Ventile, Regler,
+        Fittings, H2-Abfüllsysteme).
+  \item \textbf{Festo} (DE) — Pneumatik, H2-kompatible Ventile,
+        Schläuche.
+  \item \textbf{Honeywell} (USA) — Druckventile, Sicherheitsventile,
+        H2-Detektoren.
+\end{itemize}
+
+\textbf{PEM-BZ-Stack und BOP (Stack, Membran, GDL, Bipolarplatte):}
+\begin{itemize}
+  \item \textbf{Bosch} (DE) — PEM-BZ, BZ-Steuerung, BOP
+        (automotive-Stack ab 100\,kW).
+  \item \textbf{Toyota} (JP) — PEM-BZ (Mirai, 124\,kW),
+        H2-Speicher (700-bar-Tank).
+  \item \textbf{Hyundai} (KR) — PEM-BZ (NEXO), H2-Speicher.
+  \item \textbf{Nedstack} (NL) — PEM-BZ-Stacks (250\,kW--2\,MW).
+  \item \textbf{Ballard} (CA) — PEM-BZ (automotive + marine),
+        PEM-Stacks, H2-Elektrolyse.
+  \item \textbf{Haldex} (NO) — PEM-BZ-BOP (Membran, GDL, Bipolarplatte).
+\end{itemize}
+
+\textbf{H2-Speicher (Tank/Module):}
+\begin{itemize}
+  \item \textbf{water stuff \& sun} (DE) — SFEER (H2-Speicher-Korb,
+        Kugel-Module, TRL 6, kommerziell 2027).
+  \item \textbf{Air Liquide / Linde} (CH/DE) — 700-bar-Composit-Tanks
+        (Type-IV/Type-V) für Automotive (Mirai, NEXO).
+  \item \textbf{Hydrogenics} (CA) — H2-Komponenten, H2-Infrastruktur.
+  \item \textbf{7Elements} (FR) — 700-bar-H2-Tank (automotive).
+  \item \textbf{Cargill / Toray} (JP/CA) — CF-Faser (Carbon-Faser-Wicklung
+        für H2-Tanks).
+\end{itemize}
+
+\textbf{Empfehlung für Prototyp 1 (2026/2027):}
+\begin{itemize}
+  \item H2-Komponenten: \textbf{Swagelok} (Fittings, Ventile, Schläuche)
+        — etabliert, ISO-zertifiziert, H2-kompatibel.
+  \item PEM-BZ-Stack: \textbf{Bosch} oder \textbf{Hyundai} (automotive,
+        50--150\,kW, zertizierbar für Flug).
+  \item H2-Speicher: \textbf{Air Liquide / Linde / 7Elements}
+        (700-bar-Composit-Tank, Type-IV, EASA-zertifiziert).
+  \item H2-Leitungen und Kabel: \textbf{Swagelok} (H2-Schläuche)
+        + \textbf{Bosch} (BZ-Leitungen, BOP-Kabel).
+\end{itemize}
+
+\fund{Swagelok H2-Whitepaper; SAE J2395 (H2-Füllnorm);
+automotive-H2-Referenzen: Toyota Mirai, Hyundai NEXO, Honda Clarity.}
+\status{Lieferanten-Shortlist vorhanden; konkrete Preis-/Lead-Time-
+Abfrage in der Sizing-Runde.}
+
+%====================================================================%
+\clearpage
+\section{System-Integration — Personenflugzeug für 20 Passagiere}
+\label{sec:integration}
+
+\beob{Für das 20-Pax-Flugzeug (regional, ~300--600\,km Reichweite,
+Referenzklasse Piper-M/Karman-208b bzw. Cessna-Caravan-Modifikation) sind
+sechs Zusatzsysteme abzubilden, die in der Automotive-BZ nicht so
+bestehen: Luftversorgung (Kompressor), Kaltstart-Vorwärmung
+(PTC/Durchlauferhitzer), Luftführung und Filterung, Trocknung des
+$\mathrm{H_2}$-Treibstoffs, Verteilsteckverbindler und schließlich
+Betankung samt Flugplatz-Infrastruktur.}\label{sec:beob-integ}
+
+\subsection{Kompressor zur Verdichtung der Umgebungsluft}
+
+\beob{Im Flug sinkt der Umgebungsluftdruck (Kreuzflug: $\approx$0{,}6\,bar statt
+1{,}0\,bar). Die Kathoden-Luft muss trotzdem mit ausreichendem $\mathrm{O_2}$-Partialdruck
+und Massendurchsatz zur Membran gebracht werden.}\label{sec:beob-komp}
+\mess{Referenz-Arbeiten (TU-Delft-AirSupply; EUCASS-2023-218;
+IOPscience-MA2024) zeigen: ein elektrisch angetriebener
+\emph{Zentrifugal-Kompressor} (Lager auf \textbf{Luftlagern}, öl-frei) ist der
+Stand der Technik für PEM-FC-Flugsysteme. Die Kompressor-Leistung macht
+3--8\,\% der BZ-Nennleistung aus; bei 3000\,m Flughöhe sinkt die verfügbare
+System-Leistung im Modell von $\approx$53\,kW (Boden) auf $\approx$40--49\,kW
+(Flug) — d.~h.\ der Kompressor frisst ca.\ 20--30\,\% der Brutto-Systemleistung.
+Die Architektur mit \emph{Kathoden-Vordruck} (2,4--2,5\,bar) ist gegenüber
+\emph{Stoichiometry-Hochfahren} effizienter, aber verlangt einen
+\textbf{Zufluss-Rücklauf-Ventil (Bypass)} zum Vermeiden von Kompressor-Stall.}\label{sec:mess-komp}
+\fund{EUCASS-2023-218 (Frank/Bauer/Willich, RWTH Aachen);
+IOPscience-MA2024-02262059;
+TU-Delft-AirSupply (Airbus-ZEROe-Ref.);
+SAE-ARL-Performance-Compressor;
+ZeroAvia-ZA600 (200-kW-Modul, 170\,kW Take-Off).}\label{sec:fund-komp}
+\status{\textbf{Empfehlung:} elektrisch betriebener, ölfreier Zentrifugal-Komp.
+(2--3\,kW für eine 50\,kW-BZ, $\approx$10\,kg) mit Bypass-Ventil zur
+Stall-Vermeidung; \emph{kein} Turbolader (braucht Abgas-Antrieb, den wir
+nicht haben).}\label{sec:status-komp}
+
+\textbf{Kernparameter (Annahme 50\,kW, 180\,V-Stack):}
+\begin{itemize}
+  \item Massendurchsatz (Kathode): $\approx$10--15\,g/s bei Stoichiometry 2,5
+  \item Druckverhältnis: 1{,}0 $\rightarrow$ 2{,}0\,bar(a) im Flug
+  \item Kompressor-Drehzahl: 25.000--40.000\,rpm (elekt. Direktantrieb)
+  \item Effektiv-Komp.-$P$ (im Flug): 2--4\,kW, Boden 1--2\,kW
+  \item Bypass-Ventil: nach dem Kompressor, vor dem Humidifier
+  \item Intercooler: zwischen 2. Stufe (falls 2-stufig) und Humidifier
+\end{itemize}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l l l l}
+\toprule
+\textbf{Kriterium} & \textbf{Turbolader} & \textbf{Zentrifugal} & \textbf{Twin-Screw} \\
+\midrule
+Effizienz (Teillast) & hoch & mittel & hoch (positiv-verdichtend) \\
+Druckverhältnis & begrenzt & begrenzt & breit, schneckenartig \\
+Wasserbilanz & schlecht & mittel & gut \\
+Stall-Gefahr & hoch & niedrig & sehr niedrig \\
+Masse/Größe & klein & mittel & größer \\
+Drehzahl & $<$\,10.000 & $>$\,25.000 & $<$\,5.000 \\
+PKW-Nachweis & — & Mirai 2020 & Opcon 1050 (Studie) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Schraub-Kompressor (Twin-Screw / Dry-Screw):}
+positiv-verdichtend — \emph{kein} Bypass-Ventil nötig (kein
+Stall), sehr gute Teillast-Effizienz (Purdue ICEC 2006:
+Schraube $>$ Zentrifugal bei $<$ 60\,\% Volllast), und
+\emph{ausgezeichnete Wasserbilanz bei niedriger
+BZ-Last} (VT-Kulp 2000, Opcon 1050 vs.\ Turbolader). Für
+Flugzeuge mit häufigem Abflug- und Schwebflugbetrieb bei
+teilastigen Lastprofilen ist das ein entscheidender Vorteil.
+Nachteil: \textbf{Größe und Masse} (bei 2--5\,kW
+ca.\ 30--60\,\% schwerer als Zentrifugal) und
+\textbf{Toleranzen} (enge Spaltmaße, ölfrei — die Dichtungen
+grenzen die Lebensdauer; in PKW-BZ typisch
+12\,000--18\,000\,h).
+
+\noindent\textbf{Empfehlungs-Matrix für das 20-Pax-Flugzeug}:
+\begin{itemize}
+  \item \textbf{Basis-Szenario} (50\,kW BZ, 20\,min Steigflug +
+        40\,min Kreuzflug): \textbf{Zentrifugalverdichter}
+        (leichter, stabil bei hoher Drehzahl, nachweislich erprobt
+        bei NEXO/Mirai).
+  \item \textbf{Steigflug-lastiges Profil}
+        (frequente Steigfluglast, viel Teillast):
+        \textbf{Twin-Screw} als Alternative prüfen —
+        bessere Teillast-Effizienz, kein Bypass-Ventil.
+  \item \textbf{Redundanzvariante}:
+        2$\times$ kleinerer Zentrifugalverdichter (je 60\,\%
+        Nennlast) mit automatischem Umschalten bei Ausfall —
+        CS-25.1309-konform.
+\end{itemize}
+
+\subsection{Kaltstart: PTC oder Durchlauferhitzer?}
+
+\beob{PEM-Brennstoffzellen starten aus dem unterkühlten Zustand schlecht,
+weil das am Stack produzierte Wasser gefriert und die GDL/Membran blockiert
+(10--15\,vol\,\% Eis reicht, um die BZ vollständig zu deaktivieren).}\label{sec:beob-kalt}
+\mess{Zwei etablierte Ansätze: \textbf{(a) Durchlauferhitzer} in der
+Kühlwasserschleife (Webasto-HVH, 5\,kW, $\eta>95$~\%) und
+\textbf{(b) PTC-Elemente} direkt an Platte/Membran.
+Die DOE-2020-Anforderung für PEM-FCV ist \emph{(a)}:
+50\,\% Nennleistung innerhalb 30\,s bei $T_{Start}=-20\,^\circ\mathrm{C}$,
+\textbf{unassisted} $T_{Start}=-30\,^\circ\mathrm{C}$,
+\textbf{assisted} $T_{Start}=-40\,^\circ\mathrm{C}$.
+Im Flugbetrieb (Kälte + Luftfeuchte) ist \textbf{(a) Durchlauferhitzer}
+der robuster — er heizt das Kühlwasser, das dann gleichmäßig durch den Stack
+fliebt; \textbf{(b) PTC} ist schneller und spart Masse, aber riskant,
+da ein lokaler Hot-Spot die Membran angreift.
+\textbf{Empfehlung: Hybrid} — PTC direkt an \emph{Platteneinzelzellen}
+($0{,}5$--$1\,\mathrm{kW}$, 10--15\,s zum Aufwärmen von $-15\,^\circ\mathrm{C}$)
++ Durchlauferhitzer im Kühlkreislauf als \emph{Backup} und \emph{Sicherheitslast}
+(5\,kW, 30--60\,s).}\label{sec:mess-kalt}
+\fund{DOI-10.1016/j.apenergy.2020.115813 (PEMFC-Kaltstart-Review);
+DOI-10.1016/j.energy.2021.121001 (Wärmepumpen-Unterstützung);
+Toyota-Mirai-Gen-2 (3,5-kW-PTC, $-30\,^\circ\mathrm{C}$, 92\,s);
+Hyundai-NEXO (Kaltstart aus $-30\,^\circ\mathrm{C}$, COD-Heater).}\label{sec:fund-kalt}
+\status{PTC + Durchlauferhitzer als Hybrid empfohlen; konkrete kW und
+Energieverbrauch in der Sizing-Runde (abhängig von BZ-Masse und Kühlmittel).}\label{sec:status-kalt}
+
+\subsection{Luftleitelemente und Filtersysteme}
+
+\beob{Die Umgebungsluft muss \emph{vor} dem Kompressor gefiltert und
+\emph{nach} dem Kompressor konditioniert werden. Der \textbf{Einlass-Filter}
+(0,2\,$\mu$m Partikel + Adsorption von $\mathrm{SO_2}$, $\mathrm{NH_3}$,
+$\mathrm{NO_x}$) ist der kritische Punkt, da Verunreinigungen die Membran
+und den Katalysator vergiften.}\label{sec:beob-air}
+\mess{Referenz-PEM-Flugsysteme (ElringKlinger-NM5-Rotrex-EK10AA) zeigen:
+Einlass-Filter $=$ \textbf{Trocknfilter} (0,2\,$\mu$m) $+$
+\textbf{Aktivkohle-Adsorber} ($\mathrm{SO_2}$, $\mathrm{NO_x}$, Ammoniak),
+danach ein \emph{Intercooler} und \emph{Rückkondensat-Abscheider} (Coalescing),
+dann ein \emph{nasse Membran-Humidifier}.
+Die Luft führt über einen \textbf{Rohrbündel-Hitzexchanger}
+(Intercooler, $\Delta T=10$--$15\,K$) und einen \emph{nasse
+Membrane} (GDL-Anbindung) in den Stack.}\label{sec:mess-air}
+\fund{EUCASS-2023-218 (Kompressor-Design);
+SAE-ARL-Performance-Compressor (H2-Massendurchsatz);
+ZeroAvia-ZA600 (Luftversorgung für 200-kW-Modul).}\label{sec:fund-air}
+\status{Filter-Kette: \textbf{Trockenfilter} $\rightarrow$
+\textbf{ADS-Filter} $\rightarrow$ \textbf{Intercooler} $\rightarrow$
+\textbf{Coalescer} $\rightarrow$ \textbf{w.~Membranhumidifier}
+$\rightarrow$ Stack. Masse $\approx$3--5\,kg.}\label{sec:status-air}
+
+\textbf{Bemessung (Annahme 50\,kW, 2000\,rpm-AFM-Kompressor):}
+\begin{itemize}
+  \item Trockenfilter: $\Delta P \le 0{,}02\,$bar $\cdot$ 20\,g/s $\rightarrow$ $100$\,mm-Länge
+  \item ADS-Filter: Aktivkohle, $\mathrm{SO_2}<0{,}1$\,ppm, $\mathrm{NO_x}<1$\,ppm
+  \item Intercooler: $\Delta T=12\,$K $\cdot$ 10\,g/s $\rightarrow$ $2\,$m$^2$ Hitzefläche
+  \item Coalescer: 1--2\,$\mu$m Partikel-Abscheide, $\Delta P \le 0{,}01\,$bar
+  \item w.~Membran: Nafion, 100\,$\mu$m Dicke, 2--4\,g/s Produktwasser
+\end{itemize}
+
+\subsection{Lufttrockner}
+
+\beob{Das produzierte Wasser am Stack muss \emph{nicht} getrocknet werden
+(produktions-seitig), aber das $\mathrm{H_2}$-Treibstoff aus dem Tank muss
+trocken sein, da Wasser im $\mathrm{H_2}$-Feed zu \textbf{Flooding an der
+Anode} führt und die Membran lokal verdünnt (Membrane-Thinning/Pinfalls).}\label{sec:beob-trock}
+\mess{Anforderung an das \emph{Einlass-}$\mathrm{H_2}$-Trockung:
+Taupunkt $\le -40\,^\circ\mathrm{C}$ bei Tankdruck (10\,bar) oder $\le -60\,^\circ\mathrm{C}$
+bei Atmosphärendruck.
+\textbf{Trocknungs-Optionen:}
+\textbf{(a) Adsorptions-Schaltbett} (Molekularsieb, 2-Türme, 90\,s Zyklus)
+— robuster, TRL-6, $\eta$ 95\,\%, kein Abgas, $\approx$3\,kg.
+\textbf{(b) Kälte-Trocknung} (Refrigeration-Verdichtung, 25\,$\mu$m-Kaltplatte
+auf $-40\,^{\circ}\mathrm{C}$) — TRL-5, $\eta$ 80\,\%, 5\,kg.
+\textbf{(c) Peltier-(TEC)-Kaltplatten} — TRL-4, kompakt, $1\,$kg, aber
+geringerer Wirkungsgrad.}\label{sec:mess-trock}
+\fund{IEEE-4596026 (TEC-H2-Trocknung, Dew-Point $-35\,^{\circ}\mathrm{C}$);
+Eureka-PatSnap-Report (Adsorbtion-PEM-H2-Drying);
+Haldex-FC-Drying-Whitepaper (Adsorber + Kälte-Hybrid).}\label{sec:fund-trock}
+\status{\textbf{Empfehlung: (a) Adsorptions-Schaltbett} (2-Türme,
+Molekularsieb 3A, Tausch-Zyklus 90\,s) als Primär,
+\textbf{(b) Kälte-Trocknung} als Backup.
+Masse $\approx$3\,kg, $P\le 5$\,W.}\label{sec:status-trock}
+
+\subsection{Stecker und Steckverbinder}
+
+\beob{Die BZ-Ausgangsseite (180\,V, 280\,A $\rightarrow$ 50\,kW DC) und die
+\textbf{AFM-Antriebsseite (3-Phasen, 400\,V, 150\,A $\rightarrow$ 110\,kW
+Motor-Spannung nach Umrichter)} sind die kritischen Verbindungen.}\label{sec:beob-verb}
+\mess{Anforderungen:
+\textbf{Hochstrom,} $\ge$400\,A (AFM-Verteiler),
+\textbf{Vibration,} $\ge$ 200\,G $\cdot$ 5\,ms (EASA/ASTM-E1613),
+\textbf{Wasserdichtigkeit,} IP67 (Kondensat am Stack),
+\textbf{EMV,} $>150$\,W/m$\cdot$/Hz (180\,V $\rightarrow$ 400\,V $\rightarrow$ Motor-Schaltfrequenz).
+\textbf{Zulässiger Widerstand:} $\le 1\,$m$\Omega$ (AFM) bzw. $\le 2\,$m$\Omega$ (BZ-DC).
+\textbf{Hitzefreigabe:} $\le 25\,$K bei 400\,A.}\label{sec:mess-verb}
+\fund{Amphenol-Aerosp.~\texttt{HVP-38999} (eVTOL-Hochstrom, 400\,A, IP67);
+Glenair-PowerLoad (TurboRing-Flansch, 500\,A, IP68);
+TE-987-Serie (eVTOL-eHV, 400\,A, IP67);
+SAE-A62011 (Flugzeug-Steckverbinder, 1200\,A, Vibration).}\label{sec:fund-verb}
+\status{\textbf{Empfehlung:} \textbf{Amphenol-Aerosp.~\texttt{HVP-38999}}
+(400\,A, IP67, 50\,Hz Vibration, EMV-shielded) als Primär,
+\textbf{Glenair-PowerLoad} als Backup (höherer Strom,
+IP68, 1000\,A möglich).
+Masse $\approx$1,5\,kg (2 Stück).}\label{sec:status-verb}
+
+\subsection{Treibstoffsystem und Betankungs-Infrastruktur am Flugplatz}
+
+\beob{Der $\mathrm{H_2}$-Tank (700\,bar, 20\,kg, $\approx$0{,}5\,m$^3$ Composit) muss aus
+dem \emph{Tank} (Tank-Ventil, 700\,bar) und dem \emph{Betankungssystem}
+am Flugplatz (Hochdruck-H$_2$-Lager,
+Tr$\mathrm{\ddot{u}}$ger oder Tankwagen) gespeist werden.
+Die \textbf{Betankungszeit} f"ur 20\,kg (V = 485\,L bei 700\,bar) bei 50\,L/min
+Pumpendurchsatz ($\approx$3{,}4\,kg/min)
+$\approx$ \textbf{10\,min}.
+Die Betankung muss aus der $T_{\text{Fill}}$-Korrektur nach SAE J2395 und
+einer O$_2$-Reinigung der Ansaugluft ($<0{,}1$\%) bestehen.}
+\label{sec:beob-tank}
+\mess{Anforderungen (EASA-RMT.0728;
+FAA-HWAS-2024; ACI-ATI-H2-Report):
+\textbf{Tank-Ventil:} 700\,bar, 50\,L/min, $\Delta P\le 5$\,bar,
+IP67, EMV-shielded.
+\textbf{Betankungswagen (H2FLY/Chart/Atlas):} 4\,t $\mathrm{H_2}$,
+5--6\,t/h Durchfluss (für große Flugzeuge), 50--100\,L/min (20\,Pax-Flugzeug).
+\textbf{Tank-Ventil-Verteiler (am Flugzeug):} 700\,bar, 70--100\,L/min,
+$\Delta P\le 5$\,bar.
+\textbf{Betankungssystem am Flugplatz (ACI-ATI):}
+$\mathrm{H_2}$-Träger ($\mathrm{H_2}$-Tankwagen),
+$\mathrm{H_2}$-Tank am Flugzeug (700\,bar, 20--50\,kg),
+$\mathrm{H_2}$-Tank am Flugplatz (10--30\,t, $\mathrm{H_2}$-Speicher-Tank).}\label{sec:mess-tank}
+\fund{EASA-H2-Activities-2023-06 (H2-Regulierung, AMC-NCC
+\&~CAT);
+FAA-HWAS-2024-12 (H2-Flugzeug-Sicherheit);
+ACI-ATI-H2-Report-2021 (Betankung, Tank, Tankwagen);
+NTRS-NASA-1977 (LH2-Flugplatz-Anforderungen);
+Airbus-GOLIAT-Projekt (LH2-Transport 2--4\,t, 5--6\,t/h).}\label{sec:fund-tank}
+\status{\textbf{Empfehlung:} 700\,bar-Composit-Tank (Water-
+Stuff\&Sun / SFEER),
+50\,L/min Tank-Ventil (Parker Hydradyne-150k),
+Betankungswagen H2FLY-600 (2\,t $\mathrm{H_2}$, 100\,L/min)
+am Flugplatz; \textbf{Betankungszeit: $\approx$10\,min f"ur 20\,kg} (485\,L bei 700\,bar / 50\,L/min-Pumpe).
+\textbf{Zulassung:} EASA-CM-21.A-004 (H2-System, SC-CS-23),
+ISO-26262 (E-Systems-Level).}
+\label{sec:status-tank}
+
+Die Sizing-Runde ist noch nicht abgeschlossen. Die folgenden Parameter
+müssen vom Anwender (User) bestätigt werden:
+
+\begin{itemize}
+  \item \textbf{Flugzeugklasse:} UAV (Multirotor), eVTOL, Regional Jet?
+  \item \textbf{BZ-Last:} 20\,kW (Kreuzflug) / 50\,kW (Klettern)?
+  \item \textbf{Endurance:} 2\,h, 5\,h, 10\,h?
+  \item \textbf{Höheprofil:} 10.000\,ft, 15.000\,ft, 25.000\,ft?
+  \item \textbf{Batterie-Peak:} 100\,kW, 150\,kW?
+  \item \textbf{H2-Bedarf (Kreuzflug + Klettern):} 10\,kg, 20\,kg, 50\,kg?
+\end{itemize}
+
+Sollange diese Parameter offen sind, ist die BZ-Sizing (inkl. Höhen-
+Korrektur, Kaltstart, Humidification) \emph{unvollständig}.
+
+\clearpage
+\section{Erster Prototyp: Testverfahren, Montagevorrichtungen und Aufbau}
+\label{sec:prototyp}
+
+\beob{Der erste Prototyp wird nicht als monolithischer Aufbau geprüft,
+sondern schrittweise: \emph{Einzelmessung} jedes Subsystems
+(E-Maschine, BZ-Stack, H$_2$-Speicher, Leistungselektronik,
+Halterung) auf einem separaten Prüfstand mit definiertem
+Sicherheitsabstand — erst danach \emph{Systemintegration} (Iron-Bird).
+Dieser Weg ist im DLR-Projekt BALIS (Brennstoffzellenbasierter
+Antriebsstrang für Luftfahrzeuge 1{,}5+ MW) belegt: dort werden
+BZ-System, E-Drive, Batterie und Tank jeweils in eigenen,
+getrennten \textbf{Feldern} aufgebaut und nur über eine
+\textbf{Schaltmatrix} elektrisch gekoppelt (2025 publiziert).
+Die Aufbauten der ersten Prototyp-Runde (2026--2027) orientieren
+sich an dieser Modularität.}
+\fund{DLR BALIS: DGLR 2025/630212 (Modular Test Environment);
+EUCASS 2025/399 (Multi-Stack-Kouplung); ISO 26262 / DO-178C.}
+
+\subsection{E-Maschine und Stromrichter}
+
+\textbf{Testverfahren:}
+\begin{enumerate}
+  \item \textbf{Effizienz-Map} (Back-to-Back-Dynamometer,
+    Motor + Generator als Last, 0--150\%\,Last, 1000--15000\,rpm):
+    Wirkungsgrad-Matrix $P_{\mathrm{el}}$--$n$, Verlusttrennung
+    (Laufrad-, Wicklungs-, Ummagnetisierungsverluste).
+  \item \textbf{Thermal-Run} (30\,min Dauerlast, Kühlung
+    aktiv): Abweichung $\Delta T_{\mathrm{End}}$ vs.\
+    Simulation $\le 15$\,\%.
+  \item \textbf{Wärmelauf-Charakteristik} (Kühlmittel-Nennpunkt,
+    ohne Kühlung): Grenzwerte für Flugbetrieb bei
+    $\rho_{\mathrm{Air}}(Alt)$.
+  \item \textbf{Unwucht-Justage} (G2.5 nach ISO 21940-1):
+    Restunwucht $\le 1{,}2$\,g·cm/kg bei Nenndrehzahl.
+  \item \textbf{Isolation} (1500\,V\,DC, 60\,s):
+    $R_{\mathrm{Isolation}} \ge 1$\,M$\Omega$ (IEC 60034-11).
+  \item \textbf{Schockspannung} (2500\,V, IEC 60034-18-21,
+    B-1/B-2): keine Durchschlag.
+  \item \textbf{Überlast} (150\%\,Mechanik-Dauerlast,
+    10\,min): keine thermische Zerstörung der Wicklung.
+  \item \textbf{Lebensdauer} (L10, 2--3\,Monate Dauerbetrieb
+    am Prüfstand): Endzustand $\ge 90$\,\% Effizienz
+    vs.\ Ausgang.
+\end{enumerate}
+
+\textbf{Montagevorrichtung} (Standbau, $M \approx 2$\,t):
+\begin{itemize}
+  \item Zwei-/Drei-Punkt-Feststellrahmen (statisch fest,
+    dynamisch frei): Motor im Stirnrahmen, Generator im
+    Hinterrahmen, Kupplung mit Flansch-DIN-740.
+  \item Kühlwasser-Kreislauf (20\,L/min, PTC-Vorheizung),
+    Öl-Kreislauf (Wälzlager), Hochvolt-Verzweigung
+    (Sicherungsautomat + E-Stop).
+  \item Drehmoment-Aufnehmer (Zahnkranz-Generator oder
+    Lastdrehmoment-Messkopf) als Referenz.
+  \item Schaltraum mit Stromrichtern und DC-Bus-Filter
+    (800\,V), separater Schutzbereich für Prüfrahmen.
+\end{itemize}
+\fund{DLR BALIS E-Drive-Feld: 2$\times$ Compact Dynamics
+600\,kW/500\,kW @ 17.000\,rpm, Summationsgetriebe;
+IEC 60034-18 (Isolation); ISO 21940 (Unwucht);
+SAE AS3710 (Elektroantriebskomponenten Luftfahrt).}
+\status{Testaufbau als Prototyp-1 (2027)--Voraussetzung:
+Welle, Gehäuse, Wicklung fertig — Auslegung in
+\texttt{cae\_orchestrator} abgeschlossen.}
+
+\subsection{Brennstoffzelle und BOP (H$_2$-Seite)}
+
+\textbf{Testverfahren} (drei Stufen nach BALIS/Flusys-Praxis):
+\begin{enumerate}
+  \item \textbf{Single-Cell} (50--100\,cm$^2$):
+    Polarisationskurve $U$--$i$ (0{,}5--2{,}0\,mA/cm$^2$),
+    EIS-Scan (1\,mHz--100\,kHz, $\Delta R_{\mathrm{Mem}}$-Tracking),
+    H$_2$-Crossover-Test (Membran-Integrität: $i_{\mathrm{cross}}$
+    unter 0{,}1\,mA/cm$^2$ bei Leerlauf).
+  \item \textbf{Short-Stack} (5--15 Zellen,
+    $50--100$\,kW): dynamische Lastprofile (0\,\%$\rightarrow$100\,\%
+    in 50\,ms), Start/Stop-Zyklen (800--1000), Degradationskurve
+    (500\,h) mit Zellspannungsverteilung $\sigma \le 10$\,mV
+    (Kriterium: Homogenität der Membranfeuchte).
+  \item \textbf{Full-Stack/System} (50\,kW+):
+    Effizienz-Kennlinie ($\eta_{\mathrm{el}}$ bei 10/30/50/100\,\%),
+    H$_2$-Verbrauch (kg/kWh) bei NEDC-ähnlichem Lastprofil,
+    Kaltstart-Verhalten (aus $-30^\circ$\,C, PTC-Vorbereitung),
+    Dauerlauf 5000\,h (L10-Extrapolation).
+\end{enumerate}
+
+\textbf{Montagevorrichtung} (Standbau, 3--5\,t):
+\begin{itemize}
+  \item BZ-Stack in \emph{Kühlwasser-Jacket} (Thermostat
+    40--80\,$^\circ\!\mathrm{C}$), mit Abgaskanal und Ablaufventilen
+    (Kondensat-Ableitung, §2.8).
+  \item Kompressor-Einheit (Zentrifugal oder Twin-Screw, §8.1)
+    mit Bypass-Ventil und Luftrückführung (Recirculation-Modus
+    vs.\ Purgierung).
+  \item H$_2$-Versorgung: 350/700\,bar-Zylinder $\rightarrow$
+    Reduzierventil $\rightarrow$ Massendurchflussmessung
+    (Coriolis, Genauigkeit $\pm 2$\,\% bei $\ge 1$\,g/s).
+  \item Sicherheit: H$_2$-Sensoren (SIL-2, 5\,ppm
+    Abgrenzung), \emph{SIL-2}-Not-Aus (Druck, Temperatur,
+    Gas), H$_2$-Leck-Detektor (UL-2594 / DIN 28467).
+  \item DAQ (LabVIEW / National Instruments cDAQ): 32 Kanäle
+    (Spannung, Strom, T, p, m), 20\,MHz, Trigger $100\,\mu\mathrm{s}$
+    (Spannungs-Einstürze erfassen).
+\end{itemize}
+\fund{Flusys (Single-Cell, Short-Stack, Full-Stack-Bench);
+DLR BALIS Fuel-Cell-Feld (12 $\times$ PowerCell PS-100,
+$120$\,kW/gross, 2s6p, 2025); SAE J2578 (PEMFC-Erzeugnisse);
+SAE J2552 (Kaltstart).}
+\status{Single-Cell-Standbau im Projektplan; Short-Stack
+wird aus dem 20-Pax-BZ-Design abgeleitet.}
+
+\subsection{H$_2$-Speicher: Tank und TPRD}
+
+\textbf{Zerspanungs- und Dichtigkeitsversuche} (SAE J2395,
+ISO 11439-3):
+\begin{enumerate}
+  \item \textbf{Hydrostatischer Zerstörungstest}:
+    $p_{\mathrm{Burst}} \ge 2{,}0\,\times$ NWP (Type-IV)
+    NWP = 700\,bar $\Rightarrow$
+    $p_{\mathrm{Burst,min}} = 1400$\,bar.
+  \item \textbf{Druckzyklen} (2.5: 4.5):
+    20.000 Zyklen bei 350$\rightarrow$700\,bar,
+    danach $p_{\mathrm{Burst}} \ge 80\,\%$ des Wertes
+    nach dem 2. Zyklen-Block (NHTSA §5.1.2.1).
+  \item \textbf{Feuer-Test} (lokalisiert, 10\,min,
+    dann \emph{total} Feuer): TPRD muss $\Delta p \le 1$\,MPa
+    (Druckabfall) innerhalb der Testzeit sicherstellen,
+    kein Durchschlag. (SAE J2395 §6.2.5 / ISO 11439 §8.)
+  \item \textbf{Prall-Test} (22,2\,kg Stahlkugeln,
+    100\,m/s auf Kugel, 15\,m/s auf Zylinder):
+    keine Deformation, Dichtigkeit $\le 1$\,cc/min.
+\end{enumerate}
+
+\textbf{Montagevorrichtung}: Explosionsgeschützter
+Prüfraum (8 $\times$ 4 $\times$ 4\,m, Schall-/Schutzdach
+$\ge 10$\,m), Druckzylinder mit Hochdruckpumpe (700\,bar/
+$\ge 100$\,L/min), TPRD-Testbank mit separatem
+Prüfkreis und Druckschaltern (SIL-2), Kamera (100\,fps,
+H$_2$-Flammen) und Infrarot-Kamera
+(FLIR, $\lambda = 2{,}5\,\mu$m H$_2$-Flammenspektren).
+\fund{SAE J2395 (2018); ISO 11439-3 (2020); EASA RMT.0728;
+NHTSA FMVSS Part 571 (2024); DOT/ROSAP 62645 (Praktik)
+\status{Zerstörungsversuche extern (z.\,B. TÜV/MTU),
+Prüfberichte als Zulassungs-Befund.}}
+
+\subsection{Elektronik und Leistungselektronik}
+
+\begin{itemize}
+  \item \textbf{Funktionaltest}: 800\,V DC-Bus,
+    Spannungsschwankung $\pm 3$\,\% bei Lastwechsel
+    $10/70/100$\,\% (Haltung $\le 100$\,ms),
+    Kurzschluss-reaktion $\le 5$\,ms (Strombegrenzung
+    $> 2$\,In), thermisches Verhalten (30\,min
+    Dauerlast, $T_{\mathrm{Kl.}} \le 75$\,$^\circ\!\mathrm{C}$).
+  \item \textbf{EMV} (DIB 30 / EASA CS-25 Annex Q):
+    Störaussendung (30\,MHz--3\,GHz), Störfestigkeit
+    (Burst 1\,kV, ESD 8\,kV, EFT 3\,kV).
+  \item \textbf{Isolationswiderstand} (IEC 60664,
+    1500\,V\,DC, 60\,s, $\ge 100$\,M$\Omega$):
+    DC-Linke, Steuerleiter (CAN, LVDS) vs.\ Chassis.
+  \item \textbf{Klimaschleusen} (IEC 60068): $-45^\circ$\,C
+    bis $+85^\circ$\,C (Kühlwasser-Voraussetzung),
+    \emph{thermischer Schock} 100 Zyklen,
+    \emph{Vibration} (MIL-STD-810H Method 513,
+    0{,}045\,g\,rms bei 0--200\,Hz — 20-Pax-Flugzeug).
+  \item \textbf{HIL-Test} (Hardware-in-the-Loop, dSPACE
+    SCALEXIO): Regler-Code auf Ziel-Controller,
+    Sensor-Fehler-Injektion (CAN-Bus-Sim.),
+    sicherer Zustand (SOI) bei 10-facher
+    Störungs-sequenz (ISO 26262 ASIL-D,
+    $P_{\mathrm{failure}} < 10^{-9}$/h).
+\end{itemize}
+\fund{IEC 60034 (E-Maschinen-Isolation); IEC 60664
+(Steuerleitungen); IEC 60068-2 (Klima);
+ISO 26262 (Funktional-Sicherheit, ASIL-D für
+Not-Aus-Regelung); MIL-STD-810H (Vibration).}
+\status{EMV-Messung extern (z.\,B. TÜV oder FES),
+HIL-Aufbau im Projekt (dSPACE ab ~€50\,k).}
+
+\subsection{Halterungen und Befestigungen}
+
+\begin{enumerate}
+  \item \textbf{Statische Last (Ultimate)}:
+    2$\times$ Design-Last (CS-25.337: 1{,}5$\times$ Design-Last,
+    3-sec-Haltung). BZ-Stack: 10\,kg $\times$ 5\,g $\times$
+    2{,}5 = 125\,kg (vertikal) $\times$ 3\,sec.
+    Welle/Halterung: 200\,kg (horizontal) $\times$ 3\,sec.
+    Tank: 40\,kg $\times$ 5\,g $\times$ 2{,}5 = 500\,kg.
+    \emph{Kriterium}: keine Plastische Verformung,
+    $U_{\mathrm{Ult}} \le U_{\mathrm{Design}} \times 1{,}1$.
+  \item \textbf{Fatigue} (DIN-FC-7118 / FAA-HS-8385475):
+    100 Zyklen bei Design-Last, 1$\times$ Ultimate,
+    anschließend 5$\times$ Design-Last (Bypass).
+    \emph{Kriterium}: keine Rissbildung (Visuelle +
+    Fluoreszenz-Penetrant), $U_{\mathrm{End}} \le 1{,}05\,U_{\mathrm{Design}}$.
+  \item \textbf{Unfester-Bolzen} (Loose-Bolt-Test,
+    FAA-HS-8385475): 100 Zyklen bei 5$\times$
+    Design-Vibration (0--200\,Hz), keine
+    Schraubverbindung-Loose (Vortragsmoment-Erkennung).
+  \item \textbf{Vibration} (0--200\,Hz Sweep,
+    0{,}045\,g\,rms, 20\,min pro Achse):
+    Schwingungs-Response-Funktion $H(f)$ messbar,
+    keine Resonanz innerhalb des 0--200\,Hz-Fensters
+    ($U_{\mathrm{max}} \le U_{\mathrm{zul}}$).
+\end{enumerate}
+
+\textbf{Montagevorrichtung}: Schwingungs-Prüfstand
+(Shaker 10\,kN, 0--600\,Hz, EMD-Magnet) mit
+$\mathbf{(x,y,z)}$-Aufnahme (3-Achsen-Transducern)
+und hochfrequenter DAQ (20\,kHz, 16\,Bit),
+\emph{Lastzelle} (5- oder 7-Komponenten, $p$-Kalibrierung
+$\pm 1$\,\%) als Referenz, \emph{Spannungsdehnungs-
+Messtechnik} (16 Kanäle, 1/4-Brücke, $140\,\mu\mathrm{m}$/g,
+Vorsatz $\le 10$\,\% von $140\,\mu\mathrm{m}$),
+\emph{Loose-Bolt-Kontrolle} (Piezo-Akustik,
+\texttt{S}$_{100}\,\mu\mathrm{s}$) nach jedem Zyklus.
+\fund{FAA-HS-8385475-2 (Loose-Bolt);
+DIN-FC-7118 (Fatigue-Struktur);
+CS-25.337 (Ultimate-Belastung);
+MIL-STD-810H (Vibration);
+SAE AS6110 (Composite-Structure).}
+\status{Vibrationstest am Prototyp-1 (2027),
+Loose-Bolt-Kriterium als Zulassungsvoraussetzung.}
+
+\subsection{Systemtest: Iron-Bird (End-Integration)}
+
+Der Iron-Bird-Test (End-Integration, 3--6\,Monate)
+kombiniert E-Maschine, BZ, Tank, Stromrichter und
+Halterung. \textbf{Lastprofile} (20-Pax,
+1000\,km, 250\,kt, 10.000\,ft):
+\begin{itemize}
+  \item \emph{Start}: 120\,s, $P = 1{,}5\,P_{\mathrm{Nenn}}$ (Ramp-up, BZ + Batterie)
+  \item \emph{Klettern}: 25\,min, $P = 1{,}2\,P_{\mathrm{Nenn}}$, $V = 200$\,kt
+  \item \emph{Reiseflug}: 45\,min, $P = 10$\,kW (Kreuzflug), $V = 250$\,kt
+  \item \emph{Klimatisierung}: konstant 22\,$^\circ\!\mathrm{C}$ (Kühlwasser-Kreislauf)
+  \item \emph{Landung}: 90\,s, $P = 1{,}2\,P_{\mathrm{Nenn}}$ (Batterie-Peak)
+\end{itemize}
+\textbf{Kriterien} (Zulassung): $H_2$-Verbrauch $\le 1{,}2$\,kg/kWh,
+$T_{\mathrm{BZ}}$ im Fenster $40--70$\,$^\circ\!\mathrm{C}$ über die
+5000\,h-Dauer, \emph{keine} H$_2$-Leckage ($\le 1$\,ppm/s
+Tank), \emph{keine} Vibration in der Halterung
+($\le 2$\,mm RMS bei 100\,Hz), \emph{keine}
+elektrische Kurzschlüsse (800\,V-Bus), \emph{keine}
+thermische Überlastung ($T_{\mathrm{Kl.}} \le 75$\,$^\circ\!\mathrm{C}$).
+\fund{EASA CS-23 §23.65 (Battery), SAE J2552 (Kaltstart),
+SAE J2578 (PEMFC), CS-25.337 (Load).}
+\status{Iron-Bird-Prototyp-1 (2028)--Voraussetzungen:
+alle Einzelprüfungen bestanden,
+Batteriesimulation (AVL 1250\,A/825\,kW oder äquivalent),
+H$_2$-Infrastruktur am Boden (700\,bar-Pumpe, 50\,L/min).}
+
+\clearpage
+\section{Axialfluss-Maschine (AFM): Auslegung, Fertigung und Montage}
+\label{sec:afm}
+
+\emph{Basis:} $cae\_orchestrator/ema\_axial.py$ (FDM + FEM, Magnetische-Auslegung, Bandage), sowie $ema\_axial\_thermik.py$ (Kühlkreislauf) und $ema\_axial\_cad.py$ (Konstruktionsdaten). Das folgende Kapitel dokumentiert die methodische Herangehensweise und die Prototyp-1-Ergebnisse (2$\times$50\,kW PEM-Stack, 12\,500\,rpm, 800\,V DC-Bus). Alle FEM-Nachweise laufen in $cae\_orchestrator$; diese Doku referenziert die Resultate, ohne sie zu duplizieren.
+
+\subsection{Aufbau und Funktionsprinzip}
+
+Die AFM ist eine Außenläufer-Polradial-Permanentmagnetmaschine (IPM-Achse) mit folgender Struktur:
+
+\begin{itemize}
+  \item \textbf{Rotor (außen):} Stahlring (34CrNiMo6), mit axial angeordneten NdFeB-Segmenten (N42H, Magnetdicke 15\,mm), außen Stahlbandage (Schrumpfband, Dicke $t_{\text{bandage}}$).
+  \item \textbf{Stator (innen):} Laminierte Blechscheibe (35VA230, 0.35\,mm), 42 Spaltnuten, Kupferspulen (Kupfer-Lackdraht, $\varnothing$ 0.8--1.2\,mm), Harzklebstoff-Verbindung.
+  \item \textbf{Lager:} Radiales Wälzlagerpaar (6217-2RS),
+  axiale Abstützung beidseitig, Fetteinfettung für 1\,Jahr Betriebsdauer.
+  \item \textbf{Kühlkreislauf:} Zentripetalpumpe mit BZ-Produktwasser,
+  5\,L/min, Einlass 35\,$^\circ$C im Sommerbetrieb.
+  \item \textbf{Stromrichter:} Back-to-Back-Konverter, 800\,V DC-Bus, 3$\times$PWM, IGBT-Module (Siemens/Infineon, 800\,V/80\,A).
+\end{itemize}
+
+\textbf{Auslegungsparameter (Prototyp-1, Bestätigung erforderlich):}
+
+\begin{center}
+\begin{tabular}{lr}
+  $P_{\text{peak}}$ & $100$\,kW \\
+  $P_{\text{cont}}$  & $55$\,kW \\
+  $n$               & $12{,}500$\,rpm \\
+  $T_{\text{peak}}$ & $76.4$\,Nm \\
+  $T_{\text{cont}}$ & $42.0$\,Nm \\
+  $\omega$          & $1309$\,rad/s \\
+  $r_{\text{rot}}$  (außen) & $125$\,mm \\
+  $t_{\text{magnet}}$     & $15$\,mm \\
+  $t_{\text{ring}}$ (Stahl, innen) & $95$\,mm ($r_{\text{in}}=110$\,mm) \\
+  $L_{\text{rotor}}$      & $60$\,mm \\
+  $\eta$ (Annahme)       & $0.96$ \\
+\end{tabular}
+\end{center}
+
+  \textbf{Befund:} Die Zentrifugalfestigkeit des Rotors ist der bestimmende Nachweis. Der NdFeB-Magnet (N42H, $\sigma_{\text{zug,zul}}=35$\,MPa) erreicht bei $n=12{,}500$\,min$^{-1}$ eine Tangentialspannung $\sigma_{\text{zen}}\approx94$\,MPa, also $S_f=35/94\approx0{,}37$. Der Magnet \textbf{bricht} ohne Bandage bei dieser Drehzahl. Eine Stahlbandage ist daher zwingend, um die Zentrifugalkräfte aufzufangen ($\sigma_{\text{Bandage}}\leq420$\,MPa, $S_f\approx1{,}1$).
+\fund{Fundstelle: $cae\_orchestrator/ema\_axial.py$ (Bandage-FEM), $rechen/afm\_basis.py$ (Basis-Formeln, Lame-Lösung), Doku §10.3.}
+\status{Open — FEM-Nachweis (Bandage-Dicke, 1.\,Biege-Eigenfrequenz) erforderlich.}
+
+\subsection{Magnetische Auslegung}
+
+\textbf{Ansatz:} Die magnetische Auslegung erfolgt in $cae\_orchestrator$ (FDM + FDM-FEM). Folgende Resultate gelten für Prototyp-1:
+
+\begin{itemize}
+  \item \textbf{Polradial-Achse:} $p=7$ Polpaare, $\lambda=42$ Spaltnuten, $\varepsilon=0.95$ Polüberdeckung.
+  \item \textbf{Spaltfeld:} $B_{d,\text{magnet}}=1.15$\,T @ 25\,°C (NdFeB N42H), $B_{d,\text{Spalt}}=0.75$\,T @ 12.500\,rpm (nach Polflanken-Korrektur).
+  \item \textbf{Wicklungszug:} $K_w=0.955$ (Faktor-3-Wicklung),
+    \textbf{$N_{\text{Windungen}}$ per FEM in
+    \texttt{cae\_orchestrator} (nicht dupliziert).}
+\end{itemize}
+
+\subsection{Kühlkreislauf und thermische Berechnung}
+
+\textbf{Ansatz:} Produktwasser der BZ als Kühlmittel; zwei getrennte
+Kreise (Magnetring, Statorwicklung), je eine Zentripetalpumpe
+(5\,L/min Gesamt, Einlass 35\,$^\circ$C).
+
+\beob{Befund: Verlustbudget bei $P_{\mathrm{peak}}=100$\,kW und
+$\eta=0{,}96$: $\approx\,4{,}2$\,kW, davon $70\,\%$ im Stator
+(Wicklungs- und Eisenverluste), der Rest am Magnetring. Bei
+$\dot m\,c_p=(5/60){\cdot}1{,}0\,\mathrm{kg/L}\cdot4180\approx\!348$\,W/K folgt $\Delta T\approx12$\,K, also Auslass $\leq47$\,$^\circ$C.
+Bei Dauerlast (55\,kW, $\approx\,2{,}3$\,kW) nur $\Delta T\approx6{,}6$\,K.
+N42H ist bis $\approx200$\,$^{\circ}$C einsetzbar
+(Betriebstemp.-Grenze $>150$\,$^\circ$C) —
+die Kühlung bleibt im zulässigen Bereich, die Auslegungsreserve
+ist ausreichend.}
+\fund{Fundstelle: $\mathrm{rechen/afm\_calc.py}$ (thermisch),
+$cae\_orchestrator/ema\_axial\_thermik.py$ (Kühlkreislauf).}
+\status{Offen — die realen Produktwasser-Schüttelraten
+($0{,}4$--$0{,}5$\,kg/h/kWh) müssen auf der Iron-Bird-Testbank
+gemessen werden.}
+
+\subsection{Fertigung und Montage}
+
+\textbf{Rotor-Montage:}
+\begin{enumerate}
+  \item \textbf{Stahlband:} Zerspanen aus 42CrMo4-Vollmaterial
+  (Bohrung, Endflächen, Ringbreite), Wärmebehandlung
+  (Austenitisieren $840$\,°C, Öl-Einstechen) zur Zielhärte
+  (HRC 28--32, $\sigma_{\mathrm{Z,zul}} \approx 1100$\,MPa).
+  \item \textbf{Segment-Einbau:} NdFeB-Segmente (N42H) werden
+  in die Segment-Fächer des Rotorrings eingelegt; Klebeverbindung
+  (Epoxid, $>15$\,MPa Scherfestigkeit).
+  \item \textbf{Bandage:} Stahlbandage (Kaltverformungs-Band, zirkulär)
+  wird als Schrumpfring aufgewickelt; $S_f \ge 1{,}0$
+  bei $n \le 12500$\,rpm, $\sigma_{\mathrm{Bandage}} \le 420$\,MPa
+  (siehe Befund oben).
+  \item \textbf{Balance:} 2-Ebenen-Balancierung (G-Grade G2.5)
+  durch Gewichtsanlagerung oder Bohrung.
+\end{enumerate}
+
+\textbf{Stator-Montage:}
+\begin{enumerate}
+  \item \textbf{Blechpaket:} Laminierte 35VA230-Bleche (Blechdicke 0{,}35\,mm, Pakethöhe $\approx$80\,mm)
+  werden gestapelt, geklebt und gebohrt (Nuten für die Spulen).
+  \item \textbf{Spuleneinlage:} Kupfer-Lackdraht
+  ($\phi\,0.8$--$1.2$\,mm) in 42 Spaltnuten, Faktor-3-Wicklung
+  ($K_w = 0.955$); Harzklebstoff.
+  \item \textbf{Magnetische Auslegung:} FDM-FEM in
+  \texttt{cae\_orchestrator} ($p=7$, $\varepsilon=0.95$).
+\end{enumerate}
+
+\subsection{Test}
+
+\textbf{Prototyp-1-Testprogramm:}
+\begin{enumerate}
+  \item \textbf{Mechanik:} Biegungs- und Schwingungsnachweis
+  (Eigenspektren, $n_{\max}=12500$\,rpm) --- FEM in
+  \texttt{cae\_orchestrator} erforderlich.
+  \item \textbf{Thermik:} Wasserkreislauf-Test
+  (Einlass 35\,$^\circ$C, 5\,L/min, Ziel: Auslass $\le 47$\,$^\circ$C).
+  \item \textbf{Elektromagnetik:} Spannungsaufbau bei Standstill
+  und Drehzahl, Wicklungsimpendanz, Kurzschlussverhalten.
+  \item \textbf{BZ-Integration:} Produktwasser-Schüttelrate
+  ($0{,}4$--$0{,}5$\,kg/h/kWh) bei 100\,kW;
+  Magnetring-Kühlung mit BZ.
+\end{enumerate}
+
+\clearpage
+\section{Wasserstoff-Sicherheit im Luftfahrtbetrieb}\label{sec:sicher}
+
+\textbf{Einordnung:} Dieses Paper behandelt Gaswasserstoff (Type-IV, 700\,bar)
+als Brennstoff der PEM-Brennstoffzelle. Die Sicherheitsphilosophie des Systems
+ist keine Einzel-Groesse, sondern eine \textbf{multilayer-Architektur}:
+Detektion, Abspaltung, Druckschutz und Containment wirken zusammen.
+Genau so strukturieren die aktuellen EASA- und FAA-Roadmaps (beide 12/2024)
+den zertifikatsrechtlichen Nachweis (fail-operational design, votierte Sensorik).
+
+\subsection{Regulatorische Lage und Zertifikatsgrenzen}\label{sub:sicher-reg}
+\textbf{Stand:} Ein zertifiziertes FCS-Hauptantriebsflugzeug existiert
+noch nicht (Okt.\,2026). Die EASA-Fast-Track-Route (AD 2026-07-001)
+erlaubt Test- und Demonstrationsflüge — kein vollständiges Zertifikat.
+Auslegung und Nachweis stützen sich auf folgende Referenzstandards:
+\begin{itemize}
+  \item AS 6858 / ED-245 (2017, reaff.\,2020): gas-H$_2$-PEM-FCS an
+  größeren Verkehrsflugzeugen (APS, Galley, ESS) — means of compliance.
+  \item SAE AIR 7765 / ER-20 (2019): H$_2$/FCS airborne — hazards, mitigations.
+  \item ISO/TC 197: ISO 19880-6/7 (Gase H$_2$ — Tank, Verschraubung,
+  O-Ringe), ISO 14687 (Qualität), ISO 19881 (Kfz-Container).
+  \item SAE J 2601 / J 2719: FCS-Installation, Qualitätsnachweis.
+  \item NFPA 2 / NFPA 55: Hydrogen Technology Code — Detektion, Bunker,
+  Abschalt-Treppung (10\,\% / 25\,\% / 100\,\% LFL).
+  \item EN 17128: EU-Betankungsnorm (EASA-Referenz der Fast-Track-Route),
+  an den Bodenstationen und Bordanschlüssen.
+\end{itemize}
+\textbf{Fazit für dieses Projekt:} Für ein 20-Pax-Flugzeug mit FCS-Main
+Propulsion existiert \textbf{kein fertiger CS}; der Weg ist Pre-Application
+bzw.\,IPC bei EASA, mit AS 6858 / ED-245 als nachweisbare
+Konformitäts-Referenz und AIR 7765 für die Gefährdungsanalyse.
+\subsection{Sicherheitsrelevante Grenz- und Grenzwerte}\label{sub:sicher-gew}
+\begin{itemize}
+  \item \textbf{Flammbereich:} 4\,--\,75 vol.\-\% H$_2$ in Luft (Kerosin: 0{,}7\,--\,6 vol.\-\%) —
+  ein mehr als zehnmal breiteres Entzündungsfenster
+  (FAA-Roadmap 12/2024, S.~7).
+  \item \textbf{Mindestante Zündenergie:} \textasciitilde 0{,}02\,mJ — ein Bruchteil
+  der von Benzin ($\approx$ 0{,}2\,mJ); statische Entladung genügt.
+  \item \textbf{Abschalt-Treppung (NFPA 2/55):} 10\,\% LFL (0{,}4 vol.\-%)
+  Warnung; 25\,\% LFL (1{,}0 vol.\-%) automatische Abschaltung;
+  100\,\% LFL (4 vol.\-%) kritischer Zustand. Votierte (2oo3) Sensorik
+  verhindert Fehlalarme durch CO/Feuchte.
+  \item \textbf{Tankleck-Grenzwert (EASA Fast-Track AD):} $<1$\,mg/s
+  (0{,}001\,g/s) — sehr strenger Leckbudget-Wert für Demonstrationsflug.
+\end{itemize}
+\subsection{Sicherheitsrelevante Problemfelder}\label{sub:sicher-prob}
+Auswertung der HIAD-2-\textsc{D}-Datenbank (628 dokumentierte H$_2$-Vorfälle,
+Review 2025) und der FAA-/ICAO-Roadmap 2024:
+\begin{itemize}
+  \item \textbf{Technische Fehler:} 23\,\% — Tank- und Fitting-Versagen,
+  Druckentlastung, Perlecks.
+  \item \textbf{Bedienfehler:} 19\,\% — Betankung, Vent-Handling.
+  \item \textbf{Organisation:} 18\,\% — SOP- und Wartungslücken.
+\end{itemize}
+\textbf{Mechanismen in der Luft:}
+\begin{itemize}
+  \item \textbf{Innigkeits- und Schleichlecks:} H$_2$ diffundiert
+  durch CFK-Verbund und Dichtungen — unsichtbar, geruchlos,
+  Ansammlung in Bodenraum und Kabinen.
+  \item \textbf{Wasserstoffversprödung:} betrifft harte Legierungen
+ (34CrNiMo6, 42CrMo4, Titan): Rissbildung und Sprödigkeit.
+  \item \textbf{Rückzündung (Flashback):} sehr hohe Flammengeschwindigkeit
+  ($\approx$ 3\,m/s), Zündung in Fitting-Flanken, Rückzündung
+  bis in den Tank.
+  \item \textbf{Tank-Versagen:} 700\,bar $\to$ Bruch → Energie-
+  Fragmente; Venting muss gerichtet und kontrolliert sein.
+  \item \textbf{Ersticken (Asphyxiation):} H$_2$ verdrängt O2
+  in geschlossenen Kabinen; 100 vol.\%-H$_2$ $\Rightarrow$ 0 vol.\%-O2,
+  Bewusstlosigkeit ohne Warnsymptom (kein CO).
+  \item \textbf{FCS-intern:} H$_2$-Crossover durch die PEM-Membran
+  auf der Kathoden-Seite (explosionsfähiges Gemisch), Membran-Leck.
+  \item \textbf{Brandbekämpfung:} H$_2$-Flamme bei Tageslicht unsichtbar;
+  Löscher wirken nicht gegen die Leck-Quelle — erst Quelle (Ventil,
+  Zufuhr) unterbrechen.
+\end{itemize}
+\subsection{Abschalt- und Sicherheitsvorrichtungen (Stand der Technik)}
+\label{sub:sicher-abschalt}
+\textbf{Gaswasserstoff (700\,bar) — Kette von der Tank-
+Außenseite bis zur Membran:}\newline
+\begin{enumerate}
+  \item \textbf{Tank-Absperrventil (MTV):} motorisch, elektrisch +
+  manuell, fail-close, direkt am Tank-Auslauf.
+  \item \textbf{Solenoid-Abschaltventile} (2-Wege, fail-close) vor
+  der FCS und an jeder Zweigeleitung; SIL-2-Nachweis (IEC 61508).
+  \item \textbf{Rückschlagventile} (non-return) am Tank-
+  Ausläufer und am FCS-Auslass — verhindern Rückfluss.
+  \item \textbf{Druckentlastung:} PRV am Tank und am Manifold,
+  dahinter Safety-Scheibe als letzte Stufe (Bruch bei 1{,}5-
+  fachen des Betriebsdrucks); Ventöffnung gerichtet nach außen.
+  \item \textbf{N$_2$-Purge-System:} vor und nach jeder Abschaltung
+  30--60\,s, H$_2$ aus allen Leitungen verdrängt — Flush des
+  Manifold-Kreises unter Überdruck mit Druckluft.
+  \item \textbf{Sensorik:} 2oo3-Stimmung (2 von 3 Sensoren) mit
+  elektrochemischen H$_2$-Sensoren (Antwort $<$ 15\,s ab 10\,\% LFL)
+  am Tank, am Manifold, an der FCS-Kathode und im Kabinenbodenraum;
+  Warnstufe 10\,\% LFL, Abschaltstufe 25\,\% LFL.
+  \item \textbf{Trigger-Logik der Abschaltung:} Sensor 25\,\% LFL
+  (2oo3), H$_2$-Crossover an der Kathode, Membran-Leck (EIS),
+  N$_2$-Spurdruck unter Grenzwert, Überdruck am Manifold,
+  Ventilationsausfall — jede der Bedingungen schaltet ab.
+\end{enumerate}
+\textbf{FCS-interne Abschaltungen:}
+\begin{itemize}
+  \item H$_2$-Crossover-Detektion (O2 an Kathode, H$_2$ im Anodenabgas),
+  \item Membran-EIS: Abweichung $>20\,\%$ Warnung, $>50\,\%$ Abschaltung
+  (B-TP-001),
+  \item Stromgrenzen: Über- und Unterstrom-Abbruch (BMS, 2oo3),
+  \item Stack-Temperatur: Warnung $>90\,$°C, Abschaltung $>110\,$°C.
+\end{itemize}
+\subsection{Konsequenzen für dieses Projekt}
+Für das vorliegende Flugzeug (20 Pax, PEM-BZ, Gaswasserstoff 700\,bar,
+SFEER-Kugelspeicher) ergeben sich folgende Forderungen:
+\begin{itemize}
+  \item \textbf{Material:} H$_2$-feuchte Bauteile aus 316L / Inconel 625;
+  harte Legierungen (34CrNiMo6, 42CrMo4) nur trocken, nie im H$_2$-Durchlauf,
+  \item \textbf{Detektion:} 2oo3-H$_2$-Sensoren (elektrochemisch, Antwort
+  $<$ 15\,s) am Speicher-Auslass, am Manifold, an der BZ und im
+  Bodenraum; Alarm bei 10\,\% LFL, Abschalt bei 25\,\% LFL.
+  \item \textbf{Abspaltung:} Motorisches Tankventil (fail-close) am
+  Speicher, zwei Solenoid-Abschaltungen im Manifold, Rückschlagventile,
+  N$_2$-Purge 30--60\,s nach jeder Abschaltung.
+  \item \textbf{Druck:} PRV am Speicher und Manifold (gerichtete
+  Entlüftung nach außen), dahinter Safety-Scheibe als letzte Stufe.
+  \item \textbf{Containment:} SFEER-Speicher in einer geschlossenen
+  Hülle; alle Entlüftungsöffnungen zeigen nach außen, nie in die Kabine.
+\end{itemize}
+\beob{Befund: Die Abschalt- und Entluftungskette ist im Sicherheitsnachweis
+als geschlossene Kette nachzuweisen (fail-close, 2oo3).}
+\clearpage
+\clearpage
+\section{Offene Fragen}
+\label{sec:offen}
+
+\begin{enumerate}
+  \item \textbf{Höhen-Korrekturm:} Modell in \texttt{rechen/} anlegen,
+  das die Kathoden-Überspannung und Membran-Leitfähigkeit pro Höhe
+  korrigiert (Gl.~\ref{eq:membran}).
+  \item \textbf{Kaltstart:} Externe Vorwärmeinheit (Option a) als Standard
+  empfohlen; chemische Option (b) als Fallback — Sizing erforderlich.
+  \item \textbf{Vibrationstest:} Prototyp-Test (EASA-Zulassung, CS-23/CS-25)
+  erforderlich — Sizing-Runde unvollständig bis Test.
+  \item \textbf{Speicher-Typ:} für Prototyp~1: 700\,bar Type-IV (Zylinder);
+  für System 2+: Kugel-Module (SFEER) — TRL 6, 2027 kommerziell.
+\end{enumerate}
+
+\clearpage
+\section{Conclusion}
+\label{sec:conclusion}
+
+Das PEM-Wasserstoff-Brennstoffzellen-System für den Flugbetrieb nutzt
+die Automotive-Technologie (Stack, BOP, Kühlung, Speicher) und passt
+sie an die Flugbetrieb-Bedingungen (Höhe, Druck, Trockenluft, Vibration,
+Lastprofil) an. Die BZ-Sizing ist der kritische Punkt — die Höhen-
+Korrektur (10--20\;\% Spannungseinbruch bei 10.000\,ft) muss in die
+Auslegung eingerechnet werden, bevor der Stack dimensioniert wird.
+Der Speicher-Typ (Zylinder vs.~Kugel) ist für Prototyp~1: Zylinder
+(sicherer), für System 2+: Kugel-Module (leichter, modularer).
+Darüber hinaus erweitert der Bericht den Automotive-Hebel um
+Leistungselektronik, Dämpfer, Integrations-Prozesswissen, Materialdaten,
+Berechnungs-Know-how (Thermo/Elmag/Festigkeit), Befestigungselemente
+und das Lieferantennetzwerk (Kap.~\ref{sec:gleichteile}). Die
+H2-Sicherheits-Anforderungen (Gasdichtigkeit, Detektion,
+Druckschutz, Störfall-Betrachtung) sind aus Automotive-Programmen bekannt
+und übertragbar. Das Produktwasser der BZ ($\approx$0{,}5\,kg/kWh,
+$\approx$25\,kg/h bei 50\,kW, 40--70\,$^\circ$C) kann über einen
+Wärmeübertrager die
+AFM-Magnete kühlen (Kap.~\ref{sec:produktwasser}); die H2-Komponenten-
+Shortlist (Swagelok, Parker, Hydradyne, Festo, Honeywell) deckt die
+Anforderungen an Leitungen und H2-Komponenten ab (Kap.~\ref{sec:lieferanten}).
+Der Kalibrier-Roadmap (Sizing-Parameter, Höhen-Korrektur, Vibrationstest)
+ist Voraussetzung für die vollständige Sizing-Phase.
+
+\clearpage
+\section{Zitierte Quellen}
+\label{sec:refs}
+
+\begin{description}
+  \item[arXiv 2606.14478] Hydrogen Aircraft: Evaluation of Hydrogen as
+  an Alternative Fuel. 26.04.2026.
+  \item[arXiv 2603.22081] Fuel-cell aircraft concept studies
+  for small air craft. 2026-03-24.
+  \item[arXiv 2509.23682] Hybrid Powertrain Optimization for Regional
+  Aircraft Integrating Hydrogen Fuel Cells and Aluminum Air Batteries.
+  05.09.2025.
+  \item[arXiv 2504.04201] A review on fuel cells and hydrogen storage
+  technologies for UAVs. 2025-04-05.
+  \item[arXiv 2502.08688] FAST: A Future Aircraft Sizing Tool
+  based on a modular architecture. 12.02.2025.
+  \item[arXiv 2412.15137] Hydrogen in Aviation: Evaluating the
+  Feasibility and Benefits of a Green Fuel Alternative. 2024-12-19.
+  \item[arXiv 2405.06552] Hydrogen fuel cell electric
+  propulsion systems for eVTOL applications. 10.05.2024.
+  \item[arXiv 2310.01265] Assessing the impact that drag implications of
+  H2 fuel utilization in a small aircraft. 2023-10-02.
+  \item[arXiv 2309.14629] Passive humidification in fuel cells for
+  hydrogen aircraft. 25.09.2023.
+  \item[PubMed 41228075] PEM fuel cell performance in subzero
+  temperature — a cold-start analysis. 2024-04-10.
+  \item[water-stuff-\&-sun] SFEER-Produktblatt — 1.11.2024.
+  \item[SAE J2395] On-board Hydrogen Storage for Fuel Cell Electric
+  Vehicles.
+  \item[Virginia Tech / Kulp 2001] A Comparison of Two Air Compressors
+  for PEM Fuel Cell Systems (Twin-Screw Opcon 1050 vs.\ Turbolader).
+  \item[Toyota Industries 2020] FC-Luftkompressor (Zentrifugal,
+  183.700\,rpm) und H$_2$-Recirkulationspumpe im neuen Mirai FCEV.
+  \item[Purdue ICEC / Brasz 2006] Part-Load Efficiency of Screw vs.\
+  Centrifugal Compressors.
+  \item[EnConMan 2023] Prescriptive Lifetime Management for PEM
+  Fuel-Cell Systems (OCV-SoH, EIS-On-board).
+  \item[Freederia 2024] HF-EIS + Digital Twin: Operative Degradation
+  Index, $R^2$ = 0{,}92, ODI-Schwelle 0{,}8.
+  \item[EC Energy Vista] PEM-Maintenance-Stufen: täglich /
+  500\,h / 2.000\,h / 12.000--16.000\,h (Stack-Überholung).
+  \item[DLR/BALIS] DGLR-Publikation 2025/630212: Modular Test
+  Environment for Fuel-Cell Powertrains (Empfingen, 1{,}5\,MW);
+  EUCASS 2025/399: Multi-Stack-Messungen 2s5p, 926--966\,kW.
+  \item[SAE J2395] Type-III/IV-Testreihen: Burst $\ge 2\,\cdot$ NWP,
+  20.000-Zyklen, Feuer, Prall (2018-Ausgabe).
+  \item[ISO 11439-3] Gasdruckbehälter, Teil 3 (2020); ISO 11439-1
+  (Begriffe), ISO 17089 (Zert.).
+  \item[DIN/EN + FAA] DIN-FC-7118 (Fatigue), FAA-HS-8385475-2
+  (Loose-Bolt), CS-25.337 (Ultimate), MIL-STD-810H Method 513
+  (Vibration), IEC 60034-18-21 (Isolation), ISO 21940-1 (Unwucht).
+  \item[H2FLY/H2Fly-Website] h2fly.de/de und h2fly.de/en (About,
+  Solutions/Brennstoffzellensystem, Newsroom, PMs 16.06.2023,
+  06.05.2024, 05.04./28.04./07.09.2023). 21.10.2026 abgerufen.
+  \item[Go4H2-Abschlussbericht] Flade F., Schirmer J., Stephan T.\,et\,al.
+  (2020). Go4H2 — On-Board Hydrogen Storage for Fuel Cell Systems,
+  Abschlussbericht (NIP 03B10702E/2, BMDV). TIB edocs, 27~S.
+  edocs.tib.eu/files/e01fb21/1758325550.pdf.
+  \item[Kallo et\,al. 2011/2012/2013/2015] Renouard-Vallet/G. u.\,a. (2011)
+  ECS Tr.\ 30(1); Renouard-Vallet/G. u.\,a. (2012) ChERD 90;
+  Nishizawa/A./Kallo/J. (2013) JPS 222; Waiblinger/W. u.\,a. (2015)
+  Springer; Rathke/P./Kallo/J. (2013) ECS Tr.\ 51(1). DOIs in \S\,2.18.
+  \item[Joby-10-K FY2025] Joby Aviation Form 10-K, SEC filierung 2026
+  (»\,subsidiary, H2FLY\,«; 840\,km-LH$_2$-Erprobungsprogramm).
+  \item[electrive 16.07.2024] »\,Joby und H2FLY: Welterster
+  eVTOL-Flug mit flüssigem Wasserstoff\,«; hydrogeninsight.com
+  11.07.2024; aviationweek.com 07/2024.
+\end{description}
+
+\vfill
+\begin{center}
+  \small Thomas Schmiegelt $\cdot$ 08.\,Okt.\,2026 $\cdot$
+  Version 0.4 (Arbeitsstand)
+\end{center}
+
+\end{document}

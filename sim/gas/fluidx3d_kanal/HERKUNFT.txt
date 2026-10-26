@@ -1,0 +1,10 @@
+Arbeitskopie von FluidX3D (ProjectPhysX) fuer das Projekt wasserstoff (Brennstoffzelle).
+
+Original: https://github.com/ProjectPhysX/FluidX3D
+Kopiert aus: /home/cae/ai-workspace/FluidX3D (git 9f3a995, 2026-09-07), am 2026-10-26.
+
+GEAENDERTE FASSUNG: src/setup.cpp und src/defines.hpp werden von
+sim/gas/lauf_fluidx3d.py erzeugt bzw. gesetzt. Der uebrige Quelltext ist unveraendert.
+Lizenz (LICENSE.md): keine kommerzielle/militaerische Nutzung, kein KI-Training auf dem
+Quelltext, bei Veroeffentlichung von Ergebnissen einer geaenderten Fassung ist die
+geaenderte Quelle mit zu veroeffentlichen, Lizenzhinweis bleibt stehen.

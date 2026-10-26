@@ -1,0 +1,26 @@
+09:19:01 start B_re10
+09:25:43 ende B_re10 rc=0 {"fall": "B_re10", "max_min": 1.172, "std": 0.0505, "lambda_min": 1.861, "fRe_lbm": 63.5, "dp_Pa": 5820, "T_aus": 69.78, "T_10mm": 69.01, "divergiert": false}
+09:25:43 start A_re27
+09:26:37 ende A_re27 rc=0 {"fall": "A_re27", "max_min": 1.0, "std": 0.0, "lambda_min": 2.0, "fRe_lbm": NaN, "dp_Pa": -97, "T_aus": 69.08, "T_10mm": NaN, "divergiert": true}
+09:26:37 start B_re27
+09:27:30 ende B_re27 rc=0 {"fall": "B_re27", "max_min": 1.0, "std": 0.0, "lambda_min": 2.0, "fRe_lbm": NaN, "dp_Pa": -98, "T_aus": 69.14, "T_10mm": NaN, "divergiert": true}
+09:27:30 start C_re10
+09:41:07 ende C_re10 rc=0 {"fall": "C_re10", "max_min": 1.072, "std": 0.021, "lambda_min": 1.945, "fRe_lbm": 64.5, "dp_Pa": 5857, "T_aus": 69.71, "T_10mm": 69.23, "divergiert": false}
+09:41:07 STOPP-Datei gefunden
+09:41:07 WARTESCHLANGE LEER
+09:41:25 start A_re20
+09:44:21 ende A_re20 rc=0 {"fall": "A_re20", "max_min": 2.162, "std": 0.2694, "lambda_min": 1.372, "fRe_lbm": 63.5, "dp_Pa": 6267, "T_aus": 70.47, "T_10mm": 70.44, "divergiert": false}
+09:44:21 start B_re20
+09:47:03 ende B_re20 rc=0 {"fall": "B_re20", "max_min": 1.169, "std": 0.0507, "lambda_min": 1.861, "fRe_lbm": 63.4, "dp_Pa": 6510, "T_aus": 70.51, "T_10mm": 70.4, "divergiert": false}
+09:47:03 start A_re27
+09:49:38 ende A_re27 rc=0 {"fall": "A_re27", "max_min": 2.169, "std": 0.2699, "lambda_min": 1.37, "fRe_lbm": 63.4, "dp_Pa": 6654, "T_aus": 70.48, "T_10mm": 70.42, "divergiert": false}
+09:49:38 start B_re27
+09:52:21 ende B_re27 rc=0 {"fall": "B_re27", "max_min": 1.171, "std": 0.0517, "lambda_min": 1.858, "fRe_lbm": 63.4, "dp_Pa": 6896, "T_aus": 70.53, "T_10mm": 70.38, "divergiert": false}
+09:52:21 start C_re27
+09:55:22 ende C_re27 rc=0 {"fall": "C_re27", "max_min": 1.062, "std": 0.0189, "lambda_min": 1.952, "fRe_lbm": 63.4, "dp_Pa": 6228, "T_aus": 70.49, "T_10mm": 70.41, "divergiert": false}
+09:55:22 WARTESCHLANGE LEER
+09:55:36 start video_A
+10:01:44 ende video_A rc=0 {"fall": "video_A", "max_min": 2.156, "std": 0.2669, "lambda_min": 1.371, "fRe_lbm": 63.4, "dp_Pa": 5569, "T_aus": 70.37, "T_10mm": 69.9, "divergiert": false}
+10:01:44 start video_B
+10:07:09 ende video_B rc=0 {"fall": "video_B", "max_min": 1.164, "std": 0.0491, "lambda_min": 1.863, "fRe_lbm": 63.4, "dp_Pa": 5802, "T_aus": 70.43, "T_10mm": 70.02, "divergiert": false}
+10:07:09 WARTESCHLANGE LEER

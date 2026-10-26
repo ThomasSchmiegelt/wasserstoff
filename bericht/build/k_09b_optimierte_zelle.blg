@@ -1,0 +1,9 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'build/k_09b_optimierte_zelle.blg'
+[68] biber:340> INFO - === Mo Okt 26, 2026, 11:56:46
+[81] Biber.pm:419> INFO - Reading 'build/k_09b_optimierte_zelle.bcf'
+[143] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
+[154] bbl.pm:660> INFO - Writing 'build/k_09b_optimierte_zelle.bbl' with encoding 'UTF-8'
+[154] bbl.pm:763> INFO - Output to build/k_09b_optimierte_zelle.bbl
+[154] Biber.pm:131> WARN - The file 'build/k_09b_optimierte_zelle.bcf' does not contain any citations!
+[155] Biber.pm:133> INFO - WARNINGS: 1

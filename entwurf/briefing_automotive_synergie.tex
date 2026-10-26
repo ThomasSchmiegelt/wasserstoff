@@ -1,0 +1,345 @@
+% !TEX program = pdflatex
+% Synergie Brennstoffzelle × Automotive — Besprechungs-Dokument
+% Separates PDF (kein Teil von paper_bz_flugbetrieb.tex)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={Synergie Brennstoffzelle × Automotive — Besprechungs-Dokument},
+  pdfauthor={Thomas Schmiegelt}
+}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{float}
+\usepackage{microtype}
+
+% --- Befehle (identisch mit Forschungsbericht) ---
+\newcommand{\beob}[1]{\textbf{Beobachtung:} #1}
+\newcommand{\mess}[1]{\textbf{Messung:} #1}
+\newcommand{\fund}[1]{\textbf{Fundstelle:} #1}
+\newcommand{\status}[1]{\textbf{Status:} #1}
+\newcommand{\Hh}{\mathrm{H_2}}
+
+\begin{document}
+
+\begin{center}
+	{\large Synergie Brennstoffzelle $	imes$ Automotive}\\[14pt]
+	{\normalsize Besprechungs-Dokument $\cdot$ 21.\,Okt.\,2026}\\[4pt]
+	{\small Ersteller: 	extbf{Thomas Schmiegelt} $\cdot$ Version 0.5 $\cdot$ Status: Besprechungsgrundlage}\\[6pt]
+\end{center}
+
+\vspace{8pt}
+\hrule
+\vspace{8pt}
+
+\section*{Zweck dieses Dokuments}
+Dieses Dokument bereitet die Besprechung \textbf{``Brennstoffzelle $\times$ Automotive''}
+vor. Wir betreuen im Projekt \emph{Wasserstoff} (elektrifizierter Flugantrieb,
+20-Pax, BZ + Axialflussmaschine) die PEM-Brennstoffzelle. Zentrale These der
+Besprechung: \textbf{die BZ-Technologie kommt nicht aus der Luftfahrt, sondern
+aus dem Automotive-Programm} --- und die umgekehrte Frage ist die interessante:
+\textbf{was der Automotive-Sektor von unserem Flug-BZ-System zurücklernt}
+(höhere Spannung, konstante Last, Kugel-Tank-Geometrie, LH$_2$-Wissenserbe).
+
+Aufbau des Dokuments: (1)~unsere BZ-Position, (2)~die einzelnen Synergie-Achsen
+mit konkreten Zahlen, (3)~das Lieferanten-Netzwerk als wichtigster Hebel,
+(4)~Zweiklang \emph{was Automotive gibt / was wir geben}, (5)~offene Punkte
+und ein Vorschlag für die Gesprächsagenda.
+
+Quellenbasis: Forschungsbericht \emph{``PEM-BZ im Flugbetrieb''} (Kap.\,3
+``Automotive-Synergien'', Kap.\,5 ``Automotive-Gleichteile'',
+Kap.\,7 ``Lieferanten''), Befund-Protokoll \texttt{BEFUNDE.md}
+(Details in Abschnitt~\ref{sec:quellen}).
+
+\section{Unsere BZ-Position}
+\label{sec:position}
+
+\beob{Wir betreiben eine PEM-Brennstoffzelle als primäre Antriebsquelle für
+einen 20-Pax-Flugantrieb. Die BZ-Sizing-Runde ist im Projekt noch offen
+(Blockiert in \texttt{ENTWURF.md}); die Synergie-Frage klärt \emph{welche}
+Automotive-Komponenten dabei übernommen werden.}
+
+Wesentliche Parameter aus dem Forschungsbericht:
+\begin{itemize}
+  \item \textbf{Werkstoffbasis:} Nafion-Membrane, GDL, Bipolarplatte,
+        Membran-Versiegelung --- \emph{dieselben} Bauteile wie Toyota Mirai,
+        Hyundai NEXO, Honda Clarity.
+  \item \textbf{Stack-Masse (Referenz Automotive, Mirai):}
+        $\approx 3{,}5$\,kg/kW (PEM-Stack ohne BOP).
+  \item \textbf{Kühlkreislauf (50\,kW BZ):} $\approx 40$\,L/min Kühlwasser,
+        $\Delta T \approx 10$\,K; Stack-Betriebstemperatur 60--80\,$^{\circ}$C.
+  \item \textbf{Produktwasser:} $\approx 25$\,kg/h bei 50\,kW
+        (Stechiometrie: 9\,g H$_2$O pro g $\Hh$, bei 1\,kWh
+        $\rightarrow 0{,}5$\,kg H$_2$O).
+  \item \textbf{Speicher-Druck:} Flug $350$\,bar (Type-IV) vs.\ Automotive
+        $700$\,bar (Type-IV/V) --- gleiche Tank-Technologie, andere Druckstufe.
+  \item \textbf{Lastprofil:} im Flug \emph{konstant} (Kreuzflug), im PKW
+        \emph{stark variabel} (Städtetraffic, Beschleunigung, Regeneration).
+\end{itemize}
+
+Letzter Unterschied (Lastprofil) ist der wichtigste: er bestimmt, was wir
+\emph{nicht} übernehmen können, wie z.\,B. die variable Bypass-Steuerung des
+Rotary-Vane-Kompressors (NEXO/Mirai-SOTA).
+
+\section{Synergie-Achsen im Detail}
+\label{sec:synergien}
+
+\subsection{Stack-Design und Membran}
+
+\beob{Stack und Membran aus dem Automotive-Programm sind direkt übertragbar:
+Kernkomponenten --- Membran (Nafion), GDL, Bipolarplatte,
+Membran-Versiegelung --- sind identisch.} Die BZ-Sizing ist also nicht
+neu zu entwickeln, sondern \emph{aus dem Automotive-Programm zu übernehmen}
+und für die Flug-Bedingungen (Höhe, Druck, Vibration) zu adaptieren.
+
+\mess{Stack-Masse (Automotive, Mirai): $\approx 3{,}5$\,kg/kW
+(PEM-Stack, ohne BOP).}
+\fund{Forschungsbericht Kap.\,3.1; Toyota/Hyundai-BZ-Programme.}
+\status{Übertragbar; Sizing-Runde noch offen.}
+
+\subsection{Kühlkreislauf und BOP}
+
+\beob{Der Kühlkreislauf ist im Prinzip identisch.} Im Automotive-Betrieb
+dient die Abwärme der Innenraum-Beheizung; im Flug ist der Kreis einfacher
+(keine Beheizung), aber die \emph{konstante} Kreuzflug-Last erfordert eine
+andere Pumpendimensionierung als die PKW-Lastkurve.
+
+\mess{Kühlkapazität (50\,kW BZ): $\approx 40$\,L/min Kühlwasser,
+$\Delta T \approx 10$\,K.}
+\fund{Forschungsbericht Kap.\,3.2.}
+\status{Übertragbar; Pumpen-Dimensionierung in der Sizing-Runde.}
+
+\subsection{H2-Speicher und Tank-Management}
+
+\beob{Die Speicher-Technologie ist dieselbe; die Druckstufe ist anders.}
+700\,bar (Type-IV/V) ist der Automotive-Standard; 350\,bar (Type-IV)
+der Flug-Standard (geringeres Gewicht bei gleicher Masse $\Hh$).
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Druckstufe & $\Hh$-Dichte & Volumen je 10\,kg $\Hh$ \\
+\midrule
+350\,bar (Flug, Type-IV) & 24{,}2\,kg/m$^3$ & 0{,}41\,m$^3$ \\
+700\,bar (Auto, Type-IV/V) & 41{,}2\,kg/m$^3$ & 0{,}24\,m$^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Der Volumen-Unterschied (41\,\%) ist im Rumpf relevant, aber nicht dominant.
+Wichtig: \emph{beide Druckstufen nutzen dieselbe Carbon-Faser-Technologie,
+dieselben Ventile, dasselbe Tank-Management} --- der einzige Unterschied
+ist die Wicklungsschichtzahl und die zulässige Füllungs-Dichte.
+
+\fund{Forschungsbericht Kap.\,3.3; SAE J2395; \texttt{rechen/speicher\_vergleich.py}.}
+\status{Druckstufe in der Sizing-Runde zu klären.}
+
+\subsection{Stromrichter und Steuerelektronik}
+
+\beob{Der BZ-Stromrichter (DC-DC-Wandler) und die BZ-Steuerung sind 1:1
+übertragbar.} Im Automotive-Betrieb wird die Leistungselektronik für
+hohe Lastwechsel ausgelegt; im Flug ist die Last konstanter ---
+der Stromrichter \emph{kann} direkt übernommen werden, muss aber nicht
+für variablen Lastbetrieb ausgelegt sein.
+
+\fund{Forschungsbericht Kap.\,3.4.}
+\status{Übertragbar; Sizing-Runde noch offen.}
+
+\subsection{Erweiterte Gleichteile (über die BZ hinaus)}
+
+\beob{Neben den vier BZ-spezifischen Achsen (Stack, Kühlung, Speicher,
+Stromrichter) lassen sich weitere Automotive-Elemente übertragen, die
+Systemintegration und Zertifikation betreffen:}
+\begin{itemize}
+  \item \textbf{Leistungselektronik}: DC-DC-Wandler (BZ-Lastpunkt,
+        Batterie-Ladekontrolle) --- Automotive-Design, im Flug Last konstanter.
+  \item \textbf{Dämpfer}: Motor-Mount-Prinzip (Kautschuk/Hybrid) als
+        Startpunkt für AFM- und Stackgehäuse, dann Flug-kalibriert.
+  \item \textbf{Prozesswissen Integration}: Automotive hat die Integration
+        BZ + DC-DC + Kühlung im Fahrzeuggeneratorraum bereits erledigt
+        (Layout-Regeln, EMV, thermische Kopplung) --- direkt anwendbar.
+  \item \textbf{Materialwissen}: Aluminium-Legierungen, Komposit,
+        Kautschuk --- bekannte Materialdaten und Versuche.
+  \item \textbf{Berechnungs-Know-how}: FEM-Tools (Elmer, CalculiX, COMSOL)
+        im Projekt \texttt{cae\_orchestrator} bereits aufgebaut.
+  \item \textbf{Befestigungselemente}: gleiche Normen (DIN/ISO),
+        gleiche Materialklassen; Lastfälle im Flug kleiner.
+  \item \textbf{Sicherheit}: $\Hh$-Gefährdungen (Leckage, Entzündung) ---
+        ISO 16032/17087 (Gasdichtigkeit), H$_2$-Detektoren, Druckschutz —
+        im Flug zusätzlich CS-23/25-Nachweis + ARP4754-Abschluss.
+\end{itemize}
+
+\fund{Forschungsbericht Kap.\,5; cae\_orchestrator (FEM-Tools); SAE J2395.}
+\status{Liste vollständig; Zuordnung an BZ/AFM/Batterie in der Sizing-Runde.}
+
+\section{Das Lieferanten-Netzwerk --- wichtigster Hebel}
+\label{sec:lieferanten}
+
+\beob{Die Automobilindustrie hat seit 2015 (FuelCell-Fahrzeuge) ein dichtes
+Netz zertifizierter $\Hh$-Komponenten-Lieferanten aufgebaut. Für uns
+ist dies der \emph{wichtigste} Synergie-Hebel, weil er die Beschaffungs-
+und Zertifikations-Risiken am stärksten reduziert.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.2cm}p{3.8cm}p{6.2cm}@{}}
+\toprule
+\textbf{Kategorie} & \textbf{Auswahl} & \textbf{Bezug / Hinweis} \\
+\midrule
+H2-Ventile, Fittings, Schläuche &
+  Swagelok, Parker, Hydradyne, Festo &
+  H2-kompatibel, ISO-zertifiziert \\
+PEM-BZ-Stack + BOP &
+  Bosch, Nedstack, Ballard, Haldex &
+  automotive-Stacks ab 50\,kW, zertifikationsfähig \\
+H2-Speicher (Type-IV) &
+  Air Liquide, Linde, 7Elements, Toray &
+  700-bar Automotive; 350-bar-Variante anfragen \\
+H2-Kondensation / Offgas &
+  (BZ-seitig, Stack-Integration) &
+  Teil der BZ-Steuerung \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Empfehlung:} \emph{Swagelok} für die Druckgasse (Fittings, Ventile,
+Schläuche --- etabliert, ISO-zertifiziert); für den PEM-Stack \emph{Bosch}
+oder \emph{Hyundai} (automotive-50/150\,kW, auf Flug-Betrieb zertifikationsfähig);
+für den Speicher \emph{Air Liquide / Linde / 7Elements} (Type-IV-Composit-Tank,
+350-bar-Adaption zu klären).
+
+	extbf{Offen für die Besprechung:}
+\begin{itemize}
+  \item Konkrete Preis- und Lead-Time-Abfrage (Sizing-Runde).
+  \item Ob der Stack-Lieferant eine 350-bar-Variante mitführt
+        (oder ob wir den 700-bar-Stack + Druckerregler nutzen).
+  \item Zertifikations-Pfad: wer trägt die Flug-Zertifizierung (EASA)
+        --- OEM oder BZ-Lieferant?
+\end{itemize}
+
+\section{Zweiklang: Was Automotive gibt / was wir geben}
+\label{sec:zweiklang}
+
+\subsection{Was Automotive uns gibt}
+\begin{itemize}
+  \item \textbf{Bewiesene BZ-Skalierung}: 50--150\,kW PEM-Stacks mit
+        nachgewiesener Haltbarkeit (NEXO/Mirai-Flotte, Millionen
+        PKW-km) --- kein Prototyp-Risiko.
+  \item \textbf{Etablierte Druckgasse}: $\Hh$-Ventile, Fittings,
+        Detektoren, SAE J2395-Konformität --- sofort lieferbar.
+  \item \textbf{Zertifiziertes Tank-Design}: Type-IV-Komposit-Tank
+        mit Flotten-Nachweis; 350-bar-Variante ist eine Wicklung-Adaption.
+  \item \textbf{Fertigteile-Produktion}: Stack-Herstellung, Membran-
+        Versiegelung, BOP-Baugruppen --- Massenfähige Kapazitäten.
+  \item \textbf{Sicherheitsdaten}: $\Hh$-Leckage-Experimente,
+        Dichtungs-Kennlinien --- in unsere CS-23/25-Nachweise einbringbar.
+\end{itemize}
+
+\subsection{Was wir Automotive geben (Rückfluss) }
+\textit{Dieser Abschnitt ist das eigentliche Synergie-Argument ---
+er gehört \emph{auch} in die Besprechung:}
+\begin{itemize}
+  \item \textbf{Konstante-Last-BZ}: unsere BZ-Sizing für Kreuzflug
+        erzeugt eine BZ \emph{ohne} die variable Last-Kennlinie ---
+        interessant für \emph{Flotte-Betrieb} (Shuttle, Van, LKW-
+        Regionalverkehr) und für \emph{Strecke-Betrieb} (Langstrecke
+        bei konstanter Geschwindigkeit).
+  \item \textbf{Tank-Druck-Adaption}: unsere 350-bar-Variante nutzt
+        \emph{weniger} Wicklungsschichten als 700\,bar
+        --- geringere Tankmasse bei geringerer Dichte.
+        Für \emph{LKW} und \emph{Bus} (gröbere Volumen, geringere
+        Druckanforderung) ist die 350-bar-Variante \emph{attraktiver}.
+  \item \textbf{Kugel-Tank-Geometrie}: unsere SFEER-Korb-Versuchsanlage
+        (Kap.\,4, Forschungsbericht) als \emph{alternative} Tank-Form
+        für \emph{LKW} (Rahmen-Integration) und \emph{Bus}
+        (Dach-Aufbau, Gewicht über Achsen).
+  \item \textbf{Kaltstart-Know-how}: unsere BZ-Sizing für
+        niedrige Temperaturen mit konstanter Last --- relevant
+        für \emph{LKW} in nördlichen Regionen, \emph{Bus} im
+        Stadtverkehr (frequente Kaltstarts), \emph{Van}
+        (Kaltstart bei -30\,$^{\circ}$C).
+  \item \textbf{LH$_2$-Wissenserbe}: der H2FLY-Erfahrungswert
+        (LH$_2$-Tank-Integration, DLR-Testfeld) als
+        \emph{alternative} Speicher-Technologie für
+        \emph{LKW}/\emph{Langstrecke} (geringeres Tankgewicht
+        bei hohem Volumen).
+\end{itemize}
+
+\textbf{Fazit:} Die Synergie ist \emph{kein Einweg-Flow} (``Automotive gibt
+uns Bauteile''), sondern ein \emph{Zweiklang} --- wir bekommen bewiesene
+BZ-Technologie, Automotive bekommt unsere \emph{BZ-Fähigkeiten}
+(Kaltstart, konstante Last, alternative Tank-Geometrie) zurück.
+
+\section{Offene Punkte für die Besprechung}
+\label{sec:offen}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.5cm}p{6.8cm}@{}}
+\toprule
+\textbf{Punkt} & \textbf{Entscheidung / Diskussion} \\
+\midrule
+Stack-Lieferant & Bosch / Nedstack / Hyundai --- wer? 350 vs 700\,bar? \\
+Zertifikations-Pfad & Wer trägt EASA --- OEM oder BZ-Lieferant? \\
+350-bar-Adaption & Wicklung / Ventil / Tank-Management bei 350\,bar \\
+  \textbf{SFEER-Korb} & TRL 6-Status, kommerzielle Verfügbarkeit 2027 \\
+  \textbf{Kaltstart-Paket} & BZ-Sizing für < 0\,$^{\circ}$C (relevant für PKW/LKW) \\
+Preis / Lead-Time & Erste Quote von 2--3 Lieferanten (Sizing-Runde) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Agenda-Vorschlag (90\,min)}
+\label{sec:agenda}
+
+\begin{enumerate}
+  \item \textbf{10\,min --- Einordnung:} Unsere BZ-Position, die
+        System-Integration (BZ + AFM + Speicher), was wir für 2027
+        brauchen (``Warum sprechen wir heute?'').
+  \item \textbf{20\,min --- Synergie-Achsen:} Die fünf BZ-spezifischen
+        Achsen (Stack, Kühlung, Speicher, Stromrichter, Leistungse-
+        lektronik) --- was wir übernehmen, was wir adaptiert
+        bekommen (Tabelle aus Abschnitt~\ref{sec:synergien}).
+  \item \textbf{20\,min --- Lieferanten und Preis:} Konkrete
+        Angebote: 350-bar-Variante, Stack-50/150\,kW, Type-IV-Tank.
+        Preis / Lead-Time / Zertifikations-Pfad (Abschn.~\ref{sec:lieferanten}).
+  \item \textbf{20\,min --- Rückfluss (was wir geben):}
+        Konstante-Last-BZ, Kugel-Tank-Geometrie,
+        Kaltstart-Paket --- für LKW/Bus/Van-Applikationen
+        (Abschn.~\ref{sec:zweiklang}).
+  \item \textbf{20\,min --- Offene Punkte und nächste Schritte:}
+        Konkrete Verantwortliche, Timeline,
+        erste Angebot ab 2027.
+\end{enumerate}
+
+\section{Quellen}
+\label{sec:quellen}
+
+\begin{itemize}
+  \item \textbf{Forschungsbericht} (intern): \emph{``BZ im Flugbetrieb''},
+        Kap.\,3 (Automotive-Synergien), Kap.\,5 (Automotive-Gleichteile),
+        Kap.\,7 (Lieferanten), \texttt{entwurf/paper\_bz\_flugbetrieb.tex},
+        V0.5, 39 Seiten, 21.10.2026.
+  \item \textbf{Befund-Protokoll} (intern): \texttt{BEFUNDE.md} --- B-TP-000
+        (Twin-Screw vs Rotary-Vane), B-RS-005 (arXiv-Jahres-Präfix).
+  \item \textbf{Automotive-Referenzen:} Toyota Mirai (124\,kW, 5\,kg $\Hh$ /
+        642\,km), Hyundai NEXO, Honda Clarity (PEM-BZ ab 50\,kW).
+  \item \textbf{Normen:} SAE J2395 (H$_2$-Füllung), ISO 16032/17087
+        (H$_2$-Gasdichtigkeit), CS-23/CS-25 (Flug-Zertifizierung).
+\end{itemize}
+
+\end{document}

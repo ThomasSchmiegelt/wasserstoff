@@ -1,0 +1,35 @@
+<section id="setup" data-transition="fade" style="background:#F5F3EE;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B4501F">01 · Die Aufgabe</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:600;line-height:1.1">Die KI als Schnittstelle zwischen Mensch und Werkzeugen</h2>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<x-icon name="Users" style="color:#B4501F;width:56px;height:56px"></x-icon>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Ingenieur</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">gibt den Auftrag, stellt Fragen zu den Bildern, bewertet und entscheidet</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<x-icon name="Code" style="color:#B4501F;width:56px;height:56px"></x-icon>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Claude Code</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">KI-Agent in der Cloud: schreibt den Code, der rechnet, startet ihn, liest die Ergebnisse, schreibt Bericht und Doku</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:40px">
+<x-icon name="Lock" style="color:#B4501F;width:56px;height:56px"></x-icon>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">PI, lokaler Agent</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">frei verfügbarer KI-Agent wie Claude Code, aber das Sprachmodell läuft auf der eigenen Grafikkarte; Daten bleiben im Haus; schreibt Prüfskripte zur Kontrolle</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#5A6372">Werkzeuge, alle frei verfügbar</p>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<p style="font-size:30px;background:#E9E5DC;padding:12px 28px;border-radius:999px">Python: eigene FEM, Auslegung</p>
+<p style="font-size:30px;background:#E9E5DC;padding:12px 28px;border-radius:999px">FluidX3D: Strömung</p>
+<p style="font-size:30px;background:#E9E5DC;padding:12px 28px;border-radius:999px">ElmerFEM: Gegenrechnung</p>
+<p style="font-size:30px;background:#E9E5DC;padding:12px 28px;border-radius:999px">Blender: CAD</p>
+<p style="font-size:30px;background:#E9E5DC;padding:12px 28px;border-radius:999px">LaTeX: Bericht</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6372">KI an einem Beispiel · 4</p>
+<aside>Das Bild dieser Folie: Links der Mensch, rechts unten die Werkzeuge, dazwischen die KI als Schnittstelle. Und das geht in beide Richtungen. Der Ingenieur nutzt über die KI Werkzeuge, die er selbst nicht oder nur mühsam bedienen würde: einen Strömungslöser auf der Grafikkarte, Blender per Skript, LaTeX. Umgekehrt nutzt die KI den Ingenieur: sein Fachwissen, seine Rückfragen, sein Urteil, wenn ein Bild komisch aussieht. Wichtig für das Verständnis: Ein KI-Agent ist kein Chatfenster, das Antworten gibt. Und er rechnet auch nicht selbst. Ein Sprachmodell ist im Kopfrechnen unzuverlässig. Der Agent schreibt stattdessen Programme, zum Beispiel ein FE-Modell in Python, startet sie, schaut sich das Ergebnis an, korrigiert und startet neu. Gerechnet wird also immer von Code, den man lesen und prüfen kann. Was er tut, ist alles nachvollziehbar, die Programme und Ergebnisse liegen als Dateien im Projektordner. Claude Code läuft in der Cloud, das heißt, Daten verlassen das Haus. Deshalb haben wir zusätzlich PI ausprobiert. PI ist ein frei verfügbarer KI-Agent für das Terminal, er funktioniert also wie Claude Code. Der Unterschied: Das Sprachmodell dahinter, Qwen 3.5 mit 27 Milliarden Parametern, läuft auf unserer eigenen Grafikkarte. Es kostet nichts und keine Daten verlassen das Haus, dafür ist es deutlich schwächer. Die Werkzeuge sind alle kostenlos: FluidX3D ist ein Strömungslöser auf der Grafikkarte, ElmerFEM ein klassisches FE-Programm, Blender ein 3D-Programm, das wir hier als parametrisches CAD per Skript nutzen.</aside>
+</section>

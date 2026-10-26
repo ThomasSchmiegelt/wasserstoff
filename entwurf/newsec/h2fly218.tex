@@ -1,0 +1,200 @@
+\subsection{H2FLY: Die Flüssigwasserstoff-Alternative (LH$_2$), flugverifiziert}\label{sub:h2fly}
+
+Die Industrie-Programme aus \S\ref{sub:indust} setzen durchweg auf
+gasförmigen Wasserstoff (350--700\,bar, Typ-III/IV-Druckbehälter).
+H2FLY\,[GmbH, Stuttgart] ist die Ausnahme unter den europäischen
+Anbietern: \textbf{flüssiger, kryogener Wasserstoff} (LH$_2$,
+$\\sim$220\,K) als Energieträger, PEM-Brennstoffzelle als
+Energieumwandler. Die Folge ist eine andere
+Speicher--Kühl--Versorgungs-Kette (Kryotank, Verdampfung,
+Boil-off-Vermeidung statt 700-bar-Druckregulierung), aber dieselbe
+BZ-Basis (PEM-Stack + BOP wie \S\ref{sub:funk}).
+
+H2FLY ist seit 2021 eine Tochtergesellschaft der Joby Aviation
+(USA); das Unternehmen entwickelt und fertigt das
+Brennstoffzellen-System selbst (eigene Angabe: Systeme
+\,»\,30\,kW bis in den Megawattbereich), koordiniert das eigene
+Permit-to-Fly (Flugzeug-Holder, Antragsteller) und ist damit
+gleichzeitig Technologie-Anbieter und flugverifizierender
+Integrator.
+
+\begin{description}
+
+  \item[Flugmeilensteine (chronologisch)]
+  \beob{H2FLY ist die einzige Firma, die \emph{sämtliche}
+  folgenden Schritte flugverifiziert hat:}
+  \begin{itemize}
+  \item 2016: \textbf{HY4} (Cessna-172-Basis, Kennung S5-MHY,
+        BZ + Li-Ion-Hybrid, gasförmiges H$_2$) — erster Flug.
+  \item 2020: Fluggenehmigung für eine HY4-Generation mit
+        \textbf{vollständig redundanter Antriebs-Architektur};
+        $>$~100 Starts; wasserstoff-elektrischer \textbf{Überlandflug
+        Stuttgart--Friedrichshafen (124\,km)} — erster
+        H$_2$-elektrischer Flug zwischen zwei
+        Verkehrsflughäfen (Anfang 2023).
+  \item 05.04.2023: erste \textbf{Befülltests} der HY4 mit
+        integriertem LH$_2$-Tank (Projekt HEAVEN, 6 Partner).
+  \item 28.04.2023: \textbf{weltweit erste Kopplungstests}
+        (LH$_2$-Tank + BZ-System am Boden, Air-Liquide-Campus
+        Grenoble) — H2FLY-PM: »\,weltweiter erster
+        Meilenstein\,«.
+  \item 07.09.2023: \textbf{weltweit erster Flug eines bemannten
+        Flugzeugs mit LH$_2$} (HY4, Maribor, Slowenien).
+  \item 11.07.2024: \textbf{Joby 840\,km-Vorwärtsflug}
+        (S4-Derivat, 40\,kg LH$_2$ aus Joby-eigenem Tank,
+        BZ-System von H2FLY; Landung mit 10\,\% Rest-LH$_2$) —
+        weltweit erster VTOL/eVTOL-Vorwärtsflug mit LH$_2$.
+  \end{itemize}
+  \fund{h2fly.de/de (Highlights), PMs 05.04./28.04./07.09.2023,
+  electrive.com 16.07.2024, Joby-10-K FY2025.}
+  \status{alle Meilensteine flugverifiziert, nicht nur
+  angekündigt; LH$_2$-Route = der einzige flugbewiesene
+  kryogene P
+fad.}
+
+  \item[Technischer Aufbau (Go4H2-Konsortium, 2017--2019)]
+  \beob{Go4H2 (NIP 03B10702E/2, BMDV, 01.07.2017--31.12.2019)
+  ist das H2FLY-Verbundprojekt, das die aktuelle
+  Architektur-Generation (gasförmige HY4) definiert.
+  Konsortium: \textbf{Ulm} (Lead, PDM/Leistungselektronik,
+  Backup-Motor + Inverter), \textbf{DLR} (Batterie, BZ-System,
+  Hybridisierung, Steuerung), \textbf{Diehl} (IMA-Steuerung,
+  Messdaten-Toolchain), \textbf{Siemens}\,$\rightarrow$\,\textbf{Rolls-Royce}
+  (Elektromotoren), \textbf{H2FLY} (Sicherheitskonzept Tank +
+  Antriebsstrang, HMI, Permit-To-Fly, Integration).
+  Subsysteme (HAP2--5): BZ-System, BZ-Batterie-Hybrid, Kühlung,
+  Speicher; HAP6 = Gesamtpowertrain; HAP7 = Integration in den
+  Flugversuchsträger.}
+  \fund{Abschlussbericht Go4H2 (Flade/Schirmer/Stephan, 2020),
+  TIB edocs, 27~S.}
+  \status{abgeschlossen (2019); Ergebnisse flugverifiziert (2020--
+  2023).}
+  \beob{Architektur-Prinzipien: (a)~\textbf{Direkthybridisierung}
+  BZ + Li-Ion (BZ lädt Batterie, Batterie deckt Peaks; Nishizawa/
+ 
+Kallo 2013, \S\ref{sub:funk} BOP); (b)~\textbf{Modularität} —
+  »\,Module beeinflussen sich gegenseitig so wenig wie möglich\,«,
+  um Common-Cause-Ausfälle zu reduzieren; (c)~\textbf{Fehlertoleranz}
+  durch redundante Antriebsstränge (2020er HY4-Generation,
+  Fluggenehmigung).}
+
+  \item[BZ-Generationen: H2F-175 und BALIS~2.0]
+  \beob{\textbf{H2F-175} (Ankündigung 16.06.2023): nächste
+  BZ-Generation, Dimensionierung für 20--80-Sitzer, Volllast-Betrieb
+  bis 27\,000\,ft ($\\sim$8\,200\,m).
+  \textbf{BALIS~2.0} (BMDV, 9,3\,Mio.~Euro, 2024--2026,
+  H2FLY-Leitung, Partner DLR + Diehl): \textbf{350-kW-BZ-Grundmodul},
+  dessen Kopplung im MW-Bereich im DLR-BALIS-Testfeld Empfingen
+  erprobt wird (Bodentest 2025). Der Joby-Demonstrator (840\,km-Flug)
+  nutzt das BZ-System aus dem H2F-175-Programm.}
+  \fund{h2fly.de PM 16.06.2023; h2fly.de PM 06.05.2024 (BALIS 2.0);
+  electrive 16.07.2024; Joby-10-K FY2025.}
+  \status{H2F-175 in Entwicklung; BALIS~2.0 läuft (2024--2026);
+  350-kW-Modul = skalierbarer Baustein, analog Aerostack (2.17).}
+
+  \item[Sicherheitskonzept (Go4H2-Teilprojekt H2FLY)]
+  \beob{H2FLY war in Go4H2 für die \textbf{Gesamtsicherheit des
+  Antriebsstrangs} zuständig (Sicherheitskonzepte »\,auf Basis von
+  Sicherheitsanalysen\,«); die zentralen Bausteine:}
+  \begin{itemize}
+  \item \textbf{Funktionale Sicherheitsanalyse nach ARP4754}
+        (airworthiness-Standard) für den BZ-Antriebsstrang;
+        identifizierte kritische Punkte im Tanksystem
+        $\\rightarrow$ daraus weiterentwickeltes
+        \textbf{Schottungskonzept} (Trennung Tankabteil/Kabine,
+        Tank/andere Subsysteme).
+  \item \textbf{Explosionsschutz} der Rumpfkabine als
+        explizites Teilprojekt-Ziel (H2-Speicherung im
+        Flugzeuginnenraum).
+  \item \textbf{Common-Cause-Analyse} (Methodik) auf den
+        Tankbereich beschränkt; Ziel: Fehlertoleranz/Redundanz,
+        nicht nur Einzel-Fehlerraten.
+  \item \textbf{Ü
+berdruckvermeidung} in allen aus der
+        Sicherheitsanalyse identifizierten Volumina.
+  \item \textbf{H$_2$-Konzentrationsüberwachung}: $\\ge$4
+        Sensoren (äußere Nacelle, linkes/rechtes Kabineninnere,
+        Tankabteil), verifiziert mit 1,2\,\% H$_2$-Testgas
+        (Testbericht 10.10.2019).
+  \item \textbf{Tank-Dump-Ventile}: je einzeln vom Cockpit steuerbar,
+        Low-/High-Pressure-Kaskade (5-bar-Schwelle),
+        manuell auslösbar.
+  \item \textbf{HMI/Pilotenint
+erface}: redundante Anzeige,
+        Warnsystem-Konzept, Human-Interface-Design (Flugzeugbetrieb
+        + H$_2$-Sensorik + Ventile).
+  \item \textbf{Permit-To-Fly}: H2FLY koordiniert als
+        Flugzeug-Holder den
+        Antrag (EASA CS-23/CS-25-Spur, PM 28.04.2023);
+        Sicherheitsnachweise, Testdefinition,
+        Flugversuchsleitung.
+  \end{itemize}
+  \fund{Abschlussbericht Go4H2 S.~4--8, 21--22, 27; h2fly.de PM
+  28.04.2023; HEAVEN-Konsortium (Air Liquide = LH$_2$-Tank, DLR =
+  Systemintegration, H2FLY = BZ + Sicherheit).}
+  \status{belegt; H2FLY-Position: »\,höchste Sicherheitsanforderungen\,«
+  als Produkt-
+argument, nicht nur als Compliance.}
+
+  \item[Publikationen (Auswahl, DOI-verifiziert)]
+  \beob{Alle aus dem Go4H2-Literat
+urverzeichnis (S.~26/27);
+  Autoren = H2FLY-G
+ründungs-/Entwicklungsteam (Kallo = Mitgründer,
+
+Schirmer, Waiblinger):}
+  \begin{itemize}
+  \item Nishizawa~A., Kallo~J., Garrot~O., Weiss-Ungethüm~J.
+        (2013). Fuel cell and Li-ion battery direct hybridization
+        system for aircraft applications. \emph{J. Power Sources}
+        222, 294--300. DOI~10.1016/j.jpowsour.2012.05.092.
+  \item Renouard-Vallet~G., Saballus~M., Schumann~P.,
+        Kallo~J., Friedrich~K.-A.,
+        Müller-Steinhagen~H. (2012). Fuel Cells for civil aircraft
+        application: On-board production of power, water and inert
+        gas. \emph{Chem. Eng. Res. Des.} 90, 3--10.
+        DOI~10.1016/j.cherd.2011.07.016.
+  \item Renouard-Vallet~G., Kallo~J., Friedrich~A., Schirmer~J.,
+        Saballus~M., Schmithals~G. (2011). Fuel Cells for Aircraft
+        Applications. \emph{ECS Transactions} 30(1), 271--280.
+        DOI~10.1149/1.3562482.
+  \item Waiblinger~W., Kallo~J., Schirmer~J., Friedrich~A. (2015).
+        High-Temperature PEMFC Systems for Aircraft Applications. In:
+        \emph{High-Temperature PEM Fuel Cells}, Springer, 511--525.
+        ISBN~978-3-319-17081-7.
+  \item Rathke~P., Kallo~J., Schirmer~J., Stephan~T.,
+        Waiblinger~W., Weiss-Ungethüm~J. (2013). Antares DLR-H2 —
+        Flying Test-Bed. \emph{ECS Transactions} 51(1), 229--241.
+        DOI~10.1149/05101.0229ecst.
+  \end{itemize}
+  \fund{edocs.tib.eu TIB-Report Go4H2 (27~S., frei zugänglich).}
+  \status{5 Publikationen + 1 Abschlussbericht alle direkt
+  zitierfähig; thematisch auf BZ im Flugbetrieb (Hybrid, HT-PEM,
+  System-Test-Bed) bezogen.}
+
+\end{description}
+
+\beob{Zusammenfassung für dieses Projekt: H2FLY belegt drei
+Ergebnis
+se: (1)~\textbf{LH$_2$ ist flugtauglich} (bemannte Flüge 2023/24,
+840\,km eVTOL) — für die Speicher-Routen (Kap.~4
+Kugeltank vs.~Zy
+lindertank) ist LH$_2$-Kugeltank die Alternative
+zu 700-bar-Druckgas mit der höheren Energiedichte
+($\\sim$70~kg/m$^3$ vs.~$\\sim$40~kg/m$^3$ bei 700\,bar);
+(2)~\textbf{die Sicherheits-Kette} (ARP4754 + Sensorik + Ventile
++ HMI) ist bei H2FLY \emph{dokumentiert und flugverifiziert} —
+das stärkste Sicherheitsbeleg im europäischen H$_2$-Flugsegment;
+(3)~\textbf{PEM-Hybrid (BZ + Li-Ion) bleibt der gemeinsame
+Nenner} — H2FLY nutzt dieselbe BZ-Basis wie \S\ref{sub:funk},
+diese Speicher-Route ändert die BOP-Seite, nicht den Stack.
+H2FLY ist damit das relevanteste Gegenreferenz für die
+Entscheidung »\,700-bar-Druckgas vs.~LH$_2$\,« in Kapitel~4,
+während die BZ-Auslegung (Kap.~9/10) unabhängig von der
+Speicher-Route bleibt.}
+
+\status{LH$_2$-Route: flugverifiziert, nicht OEM-offen (Joby-intern);
+Gas-Route (2.17): OEM-offen (ZeroAvia, Iron Pod, Safran, Airbus).
+Für diesen 20-Pax-Axialflussantrieb: PEM-BZ-System und BOP identisch;
+Entscheidungskriterium = Speicher-Routen-Kosten und
+Betankungs-Infrastruktur.}

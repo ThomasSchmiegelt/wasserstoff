@@ -1,0 +1,62 @@
+% ============================================================
+% Kapitel 05 — Automotive-Gleichteile — Erweiterte Synergie-Liste
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Automotive-Gleichteile — Erweiterte Synergie-Liste}
+\label{sec:gleichteile}
+
+\beob{Neben den vier BZ-spezifischen Synergien aus Kapitel~3 (Stack, Kühlmantel,
+H2-Speicher, Stromrichter) lassen sich weitere Automotive-Elemente direkt auf
+den Flugantrieb übertragen.}
+Diese Checkliste erweitert die Synergie-Liste um die Bereiche, die über die
+eigentliche BZ hinaus in die Systemintegration und in die Zertifikation
+eintreten:
+
+\begin{itemize}
+  \item \textbf{Leistungselektronik:} DC-DC-Wandler (BZ-Lastpunkt-Stabilisierung,
+        Batterie-Ladekontrolle). Automotive-Design 1:1 übertragbar; im
+        Flugbetrieb sind die Lastwechsel geringer (Kreuzflug-Last konstant).
+  \item \textbf{Dämpfer:} Mechanische Vibrationen (AFM-Rotor, Klemmung,
+        Turbulenz). Automotive: Motor-Mount (Kautschuk/Hybrid). Flug: höhere
+        Frequenz, geringere Amplitude — Automobilistisches Dämpfer-Design als
+        Startpunkt, dann Flug-kalibriert (z.~B. Kautschuk-Metall,
+        viskose Dämpfer für Stackgehäuse und AFM-Magnetträger).
+  \item \textbf{Prozesswissen Integration:} Automotive hat die Integration von
+        Batteriemodul + DC-DC + Kühlung in einem Fahrzeuggeneratorraum bereits
+        erledigt (Nähe, Vibrationen, EMV, thermische Kopplung). Daraus:
+        Layout-Regeln (Massenabstand, Wärmebrücken, EMV-Entkopplung) werden
+        auf den Flugzeug-Generatorraum angewendet.
+  \item \textbf{Materialwissen:} Aluminium-Legierungen (Leiterrahmen,
+        Stackgehäuse), Kautschuk (Dämpfer), Komposit (Stackgehäuse, Korb),
+        CF (Korb) — bekannte Materialdaten und Versuche (thermische
+        Ausdehnung, Kriechen) aus Automotive-Bauelementen.
+  \item \textbf{Berechnungs-Know-how (Thermo/Elmag/Festigkeit):}
+        FEM-Modell (thermische Kopplung, magnetische Feldberechnung,
+        mechanische Beanspruchung) — diese Werkzeuge (Elmer, CalculiX,
+        COMSOL) sind im Projekt \texttt{cae\_orchestrator} bereits aufgebaut
+        und auf den Flugantrieb anwendbar.
+  \item \textbf{Befestigungselemente:} Schrauben, Clips, Dichtleisten —
+        gleiche Normen (DIN/ISO), gleiche Materialklassen (Stahl, Aluminium,
+        Titan). Lastfälle (Vibration, Druck) im Flug kleiner; Normkonformität
+        identisch.
+  \item \textbf{Sicherheit:} H2-spezifische Gefährdungen (Leckage,
+        Entzündung, Druckerhöhung) erfordern einen expliziten Sicherheits-
+       Nachweis: Gasdichtigkeit der H2-Leitungen (ISO 16032/17087),
+        H2-Detektoren im BZ-Raum, Druckschutz-Ventile am Tank,
+        EMV-freie Steuerung der H2-Ventile, thermischer Isolierung
+        der Magnete vom H2-Volumen. Im Flug: zusätzlich
+        CS-23/CS-25-Konstruktionsnachweis und Gefährdungsanalyse
+        (Störfall-Betrachtung). Diese Anforderungen sind Automotive-seitig
+        aus ISO 26262 / SAE J2395 bekannt und übertragbar.
+  \item \textbf{Lieferantennetzwerk:} Die Automobilindustrie hat seit 2015+
+        ein dichtes Netz zertifizierter H2-Komponenten-Lieferanten aufgebaut
+        (Ventile, Fittings, Pumpen, Membranen, Stacks).
+        \textbf{Wichtigster Hebel} — siehe Abschnitt~\ref{sec:lieferanten}.
+\end{itemize}
+
+\fund{Automotive-Synergien: Toyota Mirai, Hyundai NEXO, Honda Clarity
+(alle PEM-BZ ab 50\,kW); cae\_orchestrator (FEM-Tools); SAE J2395.}
+\status{Synergie-Liste vollständig; konkrete Zuordnung der
+Automotive-Teile an BZ/AFM/Batterie in der Sizing-Runde.}
+
+\clearpage

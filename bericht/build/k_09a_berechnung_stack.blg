@@ -1,0 +1,15 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'build/k_09a_berechnung_stack.blg'
+[51] biber:340> INFO - === Mo Okt 26, 2026, 10:32:19
+[60] Biber.pm:419> INFO - Reading 'build/k_09a_berechnung_stack.bcf'
+[102] Biber.pm:979> INFO - Found 6 citekeys in bib section 0
+[110] Biber.pm:4419> INFO - Processing section 0
+[117] Biber.pm:4610> INFO - Looking for bibtex file 'quellen.bib' for section 0
+[117] bibtex.pm:1713> INFO - LaTeX decoding ...
+[128] bibtex.pm:1519> INFO - Found BibTeX data source 'quellen.bib'
+[175] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[175] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[175] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'de-DE'
+[175] Biber.pm:4245> INFO - No sort tailoring available for locale 'de-DE'
+[180] bbl.pm:660> INFO - Writing 'build/k_09a_berechnung_stack.bbl' with encoding 'UTF-8'
+[182] bbl.pm:763> INFO - Output to build/k_09a_berechnung_stack.bbl

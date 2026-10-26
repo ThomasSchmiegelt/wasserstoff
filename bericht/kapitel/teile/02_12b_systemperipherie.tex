@@ -1,0 +1,91 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Systemperipherie (BOP), Kühlkreis, Stromseite
+\subsection{Systemperipherie: Luft, Wasserstoff, Kühlung, Strom}\label{sub:bop}
+Abbildung~\ref{fig:bz-system} zeigt den Stack aus \S\ref{sub:bz-aufbau} mit
+den Kreisläufen, die ihn zum System machen (vgl.\ BOP-Liste in
+\S\ref{sub:funk} und Verdichter in Kapitel~\ref{sec:integration}):
+\begin{itemize}
+  \item \textbf{Luftversorgung:} Ansaugfilter $\rightarrow$ elektrischer
+    Turboverdichter (HV-Anschluss) $\rightarrow$ wassergekühlter
+    Ladeluftkühler $\rightarrow$ \enquote{Luft ein}. Der Kühler senkt die
+    Verdichter-Austrittstemperatur (grob 110--150\,$^\circ$C bei
+    Druckverhältnis 2--2{,}5) auf Stack-Niveau (60--80\,$^\circ$C).
+  \item \textbf{Abluft und Wasser:} \enquote{Luft aus} $\rightarrow$
+    Zyklon-Wasserabscheider. Das flüssige Produktwasser sammelt sich im
+    Konus und wird über ein Ablassventil abgeführt. Luft und Wasserdampf
+    verlassen das System über die Abluftleitung (Austrittsdüse).
+  \item \textbf{Wasserstoffversorgung:} Tankleitung $\rightarrow$
+    Absperr-Magnetventil $\rightarrow$ Druckregler mit Manometer $\rightarrow$
+    Ejektor $\rightarrow$ \enquote{$\Hh$ ein}.
+  \item \textbf{Anodenkreis:} \enquote{$\Hh$ aus} $\rightarrow$
+    Anoden-Wasserabscheider $\rightarrow$ Rezirkulation zum Saugstutzen des
+    Ejektors. Das Purge-Ventil entlässt $\mathrm{N_2}$, Wasser und etwas $\Hh$
+    in die Abluftleitung. Dort wird der Wasserstoff mit der Kathodenabluft verdünnt.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_system_links}
+    \caption{Luftseite: Filter, E-Turboverdichter, Ladeluftkühler;
+    dahinter Wasserabscheider und $\Hh$-Modul.}
+  \end{subfigure}\par\medskip
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_system_rechts}
+    \caption{Abluftseite: Wasserabscheider mit Abluftleitung,
+    $\Hh$-Modul (Absperrventil, Druckregler, Ejektor), Tankleitung.}
+  \end{subfigure}
+  \caption{PEM-Stack mit Peripherie (Balance of Plant), 3D-Modell.
+  Schläuche EPDM, $\Hh$-Leitungen Edelstahl 316 (12 $\times$ 1\,mm),
+  HV-Kabel orange.}
+  \label{fig:bz-system}
+\end{figure}
+
+\textbf{Kühlkreis.} \enquote{Kühlung aus} $\rightarrow$ Kühler mit
+Elektrolüfter $\rightarrow$ elektrische Kühlmittelpumpe $\rightarrow$
+\enquote{Kühlung ein} (Abb.~\ref{fig:bz-kuehl-strom}a). Über dem Kühler sitzt
+der Ausgleichsbehälter, die Statikleitung führt zur Saugseite der Pumpe. Ein
+Ionentauscher im Bypass hält die Leitfähigkeit des Kühlmittels niedrig
+(typisch wenige $\mu$S/cm). Das ist nötig, weil das Kühlmittel durch die
+Bipolarplatten fließt, die auf Stack-Potential liegen.
+\begin{itemize}
+  \item Abwärme $\approx$ elektrische Leistung ($\eta \approx 50$\,\%), also
+    $\approx 50$\,kW am Auslegepunkt.
+  \item Kühlmittelstrom bei $\Delta T \approx 8$\,K über den Stack (Wasser-Glykol,
+    $c_p \approx 3{,}5$\,kJ/(kg\,K)): $\dot m = \dot Q/(c_p\,\Delta T)
+    \approx 50/(3{,}5 \cdot 8) \approx 1{,}8$\,kg/s, also grob 100\,l/min.
+  \item Bei 60--80\,$^\circ$C Kühlmitteltemperatur ist die Temperaturdifferenz
+    zur Umgebungsluft klein. Der Kühler wird deshalb deutlich größer als bei einem
+    Verbrennungsmotor gleicher Leistung, der einen Großteil seiner Wärme mit dem Abgas abführt.
+\end{itemize}
+
+\textbf{Stromseite.} An den Kupfer-Stromabnehmern sind HV-Kabel mit
+Kabelschuhen verschraubt (Abb.~\ref{fig:bz-kuehl-strom}b). Sie führen zu einem
+DC/DC-Wandler (Hochsetzsteller), der auf Tragschienen über dem Stack sitzt.
+\begin{itemize}
+  \item Stack-Spannung: 180\,V am Auslegepunkt (278\,A), im Leerlauf grob
+    250 $\times$ 1\,V $\approx$ 250\,V. Der Wandler regelt den Stack-Strom und
+    setzt auf die Zwischenkreisspannung des Antriebs hoch (typisch 400--800\,V).
+  \item Kabelquerschnitt für 278\,A grob 50--70\,mm$^2$. Die Ausgangskabel führen
+    zum Antriebsumrichter und zur Pufferbatterie (\S\ref{sec:batterie}).
+  \item Zellspannungsüberwachung (CVM): Eine Platine auf der Zellenoberseite
+    greift die Einzelzellspannungen ab. Sie erkennt Flutung, Austrocknung und
+    $\Hh$-Unterversorgung einzelner Zellen, bevor eine Zelle umpolt.
+\end{itemize}
+\status{Anordnung und Maße schematisch-plausibel, keine Auslegung. Nicht
+dargestellt: Befeuchter, Tank, Steuergerät, Antriebsumrichter, Batterie.}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_kuehlkreis}
+    \caption{Kühlkreis: Kühler mit Lüfter, Ausgleichsbehälter,
+    Kühlmittelpumpe; dahinter der Ionentauscher.}
+  \end{subfigure}\par\medskip
+  \begin{subfigure}[t]{0.82\linewidth}
+    \includegraphics[width=\linewidth]{bz_stromseite}
+    \caption{Stromseite: Cu-Fahnen mit Kabelschuhen, HV-Kabel,
+    DC/DC-Wandler, CVM-Platine (grün).}
+  \end{subfigure}
+  \caption{Kühlkreis und Stromseite des PEM-Stacks, 3D-Modell.}
+  \label{fig:bz-kuehl-strom}
+\end{figure}

@@ -1,0 +1,25 @@
+% ============================================================
+% makros.tex — Projekt-Befehle (dürfen ergänzt werden)
+% ============================================================
+
+% --- Befund-Logik (wie BEFUNDE.md: Beobachtung · Messung · Fundstelle · Status) ---
+\newcommand{\beob}[1]{\textbf{Beobachtung:} #1}
+\newcommand{\mess}[1]{\textbf{Messung:} #1}
+\newcommand{\fund}[1]{\textbf{Fundstelle:} #1}
+\newcommand{\status}[1]{\textbf{Status:} #1}
+
+% \befund{ID}{Beobachtung}{Messung}{Fundstelle}{Status}
+\newcommand{\befund}[5]{%
+  \par\smallskip\noindent
+  \fcolorbox{gray!60}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \textbf{Befund #1}\\[2pt]
+    \beob{#2}\\ \mess{#3}\\ \fund{#4}\\ \status{#5}}}%
+  \par\smallskip}
+
+% --- Markierung offener Punkte (im PDF rot sichtbar) ---
+\newcommand{\offen}[1]{\textcolor{red!70!black}{\textbf{[OFFEN:} #1\textbf{]}}}
+
+% --- Kurzformen ---
+\newcommand{\bzw}{bzw.}
+\newcommand{\Hh}{\ensuremath{\mathrm{H_2}}}   % geht in Text und Formel
+\newcommand{\Oo}{\ensuremath{\mathrm{O_2}}}

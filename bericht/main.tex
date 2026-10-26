@@ -1,0 +1,14 @@
+% !TEX program = pdflatex
+% ============================================================
+% main.tex — Rahmen-Dokument. Normalerweise NICHT bearbeiten.
+% Kapitel liegen in kapitel/NN_name.tex; die Liste wird von
+% build.sh automatisch nach build/kapitelliste.tex geschrieben.
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+\input{meta}
+\input{praeambel}
+\input{makros}
+
+\begin{document}
+\input{build/kapitelliste}
+\end{document}

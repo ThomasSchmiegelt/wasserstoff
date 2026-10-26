@@ -1,0 +1,529 @@
+% ============================================================
+% Kapitel 09a — Berechnung des Stacks (26.10.2026)
+% Quelle der Zahlen: sim/ (LAUFPROTOKOLL.md), Befunde B-BZ-004 ... B-BZ-008
+% ============================================================
+\section[Berechnung des Stacks]{Berechnung des Stacks: Membranfestigkeit, Luftgemisch, Gasverteilung}
+\label{sec:berechnung_stack}
+
+Dieses Kapitel rechnet den Stack aus dem 3D-Modell (\texttt{cad/bz\_stack.py}: 50\,kW, 250 Zellen,
+280\,cm$^2$ aktive Fläche, 50 Luftkanäle 1\,$\times$\,0{,}4\,mm je Zelle) für den Flugbetrieb durch.
+Gefragt waren drei Dinge: hält die \textbf{Membran}, wie warm ist das \textbf{Luftgemisch} auf dem Weg
+in die Zelle, und wie gleichmäßig verteilt sich das \textbf{Gas} auf die Kanäle. Dazu kommt ein
+\textbf{Surrogatmodell}, das für jede Kombination aus Leistung, Flughöhe und Temperatur in Millisekunden
+\Hh-Verbrauch, Abwärme und Membranbelastung liefert. Alle Rechnungen sind Kommandozeilenaufrufe mit
+JSON-Ausgabe (\texttt{sim/}); der Lauf ist in \texttt{sim/LAUFPROTOKOLL.md} protokolliert, einschließlich
+der Irrwege.
+
+\begin{table}[htbp]\centering\small
+\caption{Rechenkette und Werkzeuge}\label{tab:stack_kette}
+\begin{tabular}{p{3.3cm}p{5.2cm}p{5.2cm}}\toprule
+Frage & Modell & Werkzeug / Datei \\\midrule
+Betriebspunkt & 0D: Polarisationskurve, Stoffströme, Verdichter, Feuchte, ISA-Atmosphäre & Python, \texttt{sim/betriebspunkt} \\
+Luftgemisch & Luftkette + Einzelkanal 1\,$\times$\,0{,}4\,mm bei realer Re & FluidX3D \cite{fluidx3d,lehmann2022}, \texttt{sim/gas/kanal\_thermisch.py} \\
+Gasverteilung & ganze Kathodenplatte, 27\,Mio. Zellen, 3 Varianten & FluidX3D, \texttt{sim/gas/lauf\_fluidx3d.py} \\
+Membran & 2D-Querschnitt Steg/Kanal (orthotropes GDL) und Draufsicht ganze Membran & eigenes FEM, Gegenrechnung Elmer \cite{elmerfem} \\
+Surrogat & Gauß-Prozess über 300 Proben des Vollmodells & scikit-learn, \texttt{sim/surrogat} \\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Betriebspunkt im Flug}
+Die Polarisationskurve (Tafel, ohmscher Anteil, Transportverlust) ist auf die Annahme aus
+Kap.~\ref{sec:integration} kalibriert: 0{,}72\,V bei 1\,A/cm$^2$ und 80\,°C. Das ist eine Annahme,
+kein Datenblatt. Ein elektrischer Turboverdichter hält die Kathode auf 2{,}2\,bar(a), solange sein
+Druckverhältnis ($\pi_\mathrm{max}=4$ angenommen) reicht.
+
+\begin{table}[htbp]\centering\small
+\caption{Betriebspunkt bei 1\,A/cm$^2$ (Nennlast)}\label{tab:stack_bp}
+\begin{tabular}{lrrrr}\toprule
+ & Boden ISA & Heißtag 40\,°C & FL100 & FL250 \\\midrule
+Kathodendruck [bar(a)] & 2{,}2 & 2{,}2 & 2{,}2 & 1{,}40 \\
+Zellspannung [V] & 0{,}72 & 0{,}72 & 0{,}72 & 0{,}67 \\
+Verdichter: $T$ aus [°C] / Leistung [kW] & 124 / 6{,}0 & 158 / 6{,}5 & 151 / 8{,}5 & 131 / 9{,}7 \\
+\Hh-Verbrauch [kg/h] & 2{,}63 & 2{,}63 & 2{,}63 & 2{,}83 \\
+Abwärme Stack [kW] & 37 & 37 & 37 & 44 \\\bottomrule
+\end{tabular}
+\end{table}
+
+In großer Höhe begrenzt das Druckverhältnis des Verdichters den Kathodendruck. Die Zelle verliert Spannung,
+braucht für dieselbe Leistung mehr Strom und damit mehr \Hh\ und gibt mehr Wärme ab (FL250: \Hh\ $+8$\,\%,
+Abwärme $+20$\,\%). Der Verdichter nimmt auf FL100 schon 17\,\% der Stackleistung.
+
+\subsection{Temperatur des Luftgemisches}
+Die Luft verlässt den Verdichter mit 124--158\,°C, der Ladeluftkühler bringt sie auf 70\,°C, der Befeuchter
+auf 50\,\% r.F. (Taupunkt 55\,°C). Im Kanal nimmt sie Stacktemperatur an. Wie schnell, zeigt der
+Einzelkanal bei realer Reynoldszahl (Re = 291, 12{,}5\,µm Gitter, 7\,Mio. Zellen, 2\,min auf der GPU,
+Abb.~\ref{fig:stack_kanal}): Nach 1\,mm hat das Gemisch 72{,}3\,°C, nach 10\,mm 76{,}9\,°C, nach 21\,mm
+95\,\% des Endwerts. Die Kanalreibung stimmt auf 2{,}4\,\% mit der Rechteckkanal-Lösung
+\cite{shah1978} überein ($f\cdot Re$ = 67{,}1 gegen 65{,}5), die Nusselt-Zahl liegt mit 4{,}2 im laminaren
+Bereich.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_gas_kanal_re291_kanal_thermisch}
+\caption{Thermischer Einlauf im Luftkanal (FluidX3D, Re = 291): Mischtemperatur entlang des Kanals und
+Querschnitt bei $3/4$ der Länge. Oben die wärmere GDL-Seite (83\,°C), Bipolarplatte 80\,°C.}
+\label{fig:stack_kanal}
+\end{figure}
+
+Wichtiger als die Temperatur ist die Feuchte. Zum Austritt hin ist das Gemisch übersättigt
+(rechnerisch 111\,\% r.F., rund 4\,kg/h flüssiges Wasser bei Nennlast). Am Eintritt ist es trocken.
+Diesen Feuchteverlauf übernimmt die Membranrechnung.
+
+\subsection{Verteilung des Gasgemisches}
+Gerechnet wurde die ganze Kathodenplatte einer Zelle mit Manifold-Loch, Verteilerzone und 50 Kanälen
+(0{,}1\,mm Gitter, 3640\,$\times$\,1240\,$\times$\,6 Zellen) in drei Varianten:
+\textbf{A} wie im CAD-Modell (Luft ein oben links, aus oben rechts, Verteilerzone 10\,mm),
+\textbf{B} Auslass diagonal unten rechts (Z-Anordnung), \textbf{C} wie B mit 25\,mm Verteilerzone.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_gas_vergleich_varianten}
+\caption{Links: lokale Luftstöchiometrie je Kanal bei $\lambda = 2{,}0$. Rechts: Ungleichverteilung
+$Q_\mathrm{max}/Q_\mathrm{min}$ über der Reynoldszahl, gestrichelt extrapoliert.}
+\label{fig:stack_verteilung}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Luftverteilung (FluidX3D, Re-Leiter 10/20/27)}\label{tab:stack_vert}
+\begin{tabular}{lccc}\toprule
+Variante & $Q_\mathrm{max}/Q_\mathrm{min}$ & $\lambda_\mathrm{min}$ bei $\lambda = 2$ & Druckverlust gesamt \\\midrule
+A (CAD, U-Anordnung) & 2{,}15--2{,}17 & 1{,}37 & $\approx$ 6\,kPa \\
+B (Z-Anordnung) & 1{,}17 & 1{,}86 & $\approx$ 6\,kPa \\
+C (Z + Zone 25\,mm) & 1{,}06--1{,}07 & 1{,}95 & $\approx$ 6\,kPa \\\bottomrule
+\end{tabular}
+\end{table}
+
+Die CAD-Anordnung versorgt die oberen Kanäle doppelt so stark wie die unteren
+(Abb.~\ref{fig:stack_verteilung}). Der Grund ist die nur 0{,}4\,mm tiefe und 10\,mm breite Verteilerzone:
+Sie hat einen Strömungswiderstand in der Größenordnung der Kanäle, und die Luft nimmt den kürzesten Weg.
+Der unterste Kanal sieht nur $\lambda = 1{,}37$. Dort fehlt bei Volllast Sauerstoff, die Zellspannung
+sinkt örtlich und die Membran altert schneller. Ein diagonaler Auslass gleicht die Wege aus (B), eine
+breitere Verteilerzone fast vollständig (C, kostet 30\,mm Plattenlänge).
+
+\befund{B-BZ-004/005}{Reale Re = 291 ist auf der ganzen Platte mit LBM nicht stabil rechenbar (Kanal nur
+4 Zellen tief, $\tau = 0{,}5012$).}{Re-Leiter 10/20/27 bei 4\,\% Dichteschwankung, Kanalreibung $-3$\,\%
+gegen Analytik. Die Verteilung ändert sich zwischen Re 10 und 27 um weniger als 1\,\%; extrapoliert auf
+Re 291 etwa $Q_\mathrm{max}/Q_\mathrm{min}\approx 2{,}2$ für A.}{\texttt{sim/gas/laeufe/*/ergebnis.json},
+BEFUNDE.md}{Aussage A $\gg$ B $>$ C belastbar; Zahlenwert bei realer Re extrapoliert.}
+
+\subsection{Festigkeit der Membran}
+\paragraph{Was gerechnet wird.} Abb.~\ref{fig:stack_querschnitt} zeigt oben, wo der Schnitt liegt: quer
+zu den Kanälen. Gerechnet wird eine Teilung (halber Steg, halber Kanal), die sich 50-mal wiederholt.
+Die Stege der Bipolarplatten pressen GDL und Membran um 60\,µm zusammen (Pressung $\approx$1{,}25\,MPa) und
+halten sie fest; das ist die Einspannung. Die Membran (Nafion NR-211, 25\,µm) quillt beim Befeuchten
+von $\lambda = 3{,}5$ (Montage, 25\,°C, 50\,\% r.F.) auf $\lambda = 14$ (Betrieb nass, 80\,°C) nach der
+Springer-Isotherme \cite{springer1991} um 10\,\% -- und darf es nicht.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_membran_querschnitt_erklaert}
+\caption{Membran im Querschnitt: Lage des Schnitts, Schichtaufbau mit eingespannten Stegen
+(Verformung 4-fach überhöht, Farbe von Mises) und Spannung in der Membranmitte.}
+\label{fig:stack_querschnitt}
+\end{figure}
+
+\paragraph{Ergebnis.} In der Ebene entsteht eine Druckspannung von etwa $-12$\,MPa (von Mises 11{,}2\,MPa).
+Die Fließgrenze nass bei 80\,°C liegt bei etwa 3{,}2\,MPa: Die Membran fließt. Gefährlich wird das beim
+Trocknen. Nach dem Flug kühlt der Stack ab und trocknet, und die zuvor gestauchte Membran kommt unter Zug.
+Ein Zyklenmodell (elastisch-ideal-plastisch, Flugtag: nass $\rightarrow$ trocken in der Höhe
+$\rightarrow$ Hangar 25\,°C/30\,\%) ergibt einen Restzug von 8{,}6\,MPa, genau die Fließgrenze. Die
+Membran wird also jeden Flugtag plastisch gezogen. Das ist der bekannte Mechanismus für Risse und
+\Hh-Crossover bei Feuchtezyklen \cite{kusoglu2006}. Die Druckdifferenz Anode--Kathode (20\,kPa) biegt die
+Membran über dem Kanal nur um 1{,}7\,µm durch, sie spielt keine Rolle.
+
+Eine ePTFE-verstärkte 15-µm-Membran (Richtwerte: doppelte Steifigkeit und Fließgrenze, ein Drittel der
+Quellung in der Ebene) kommt auf 8{,}9\,MPa bei 6{,}5\,MPa Fließgrenze und einen Restzug von 9{,}1 bei
+17{,}2\,MPa. Sie bleibt nach dem ersten Zyklus elastisch (Shakedown).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_membran_draufsicht_membran}
+\caption{Draufsicht auf die ganze Membran, ringsum in der Dichtung eingespannt (Grenzfall: die GDL hält
+nicht). Gestrichelt: Kante der aktiven Fläche, außen 10\,mm Membran unter der Dichtung im Montagezustand.
+Von oben: Feuchte und Temperatur entlang der Kanäle, Spannung in Kanalrichtung, Ausnutzung, Schnitt bei
+$x=100$\,mm quer über die Kante.}
+\label{fig:stack_draufsicht}
+\end{figure}
+
+Die Draufsicht (Abb.~\ref{fig:stack_draufsicht}) zeigt die ganze Membran. Am Lufteintritt ist sie noch
+trocken und kaum belastet, ab der Mitte gesättigt und überall über der Fließgrenze. Der Verlauf von links
+nach rechts kommt fast nur von der Feuchte: Die Luft tritt mit 50\,\% r.\,F. ein und nimmt das
+Produktwasser auf, ab $x\approx45$\,mm ist sie gesättigt. Die Quelldehnung steigt dabei von 0 auf 9{,}7\,\%.
+Die Temperatur steigt zwar auch, von 70 auf 80\,°C (angenommen: Kühlmittel im Gleichstrom zur Luft), ihre
+Wärmedehnung ändert sich aber nur von 0{,}55 auf 0{,}68\,\%. Das ist rund 1/70 des Feuchteeffekts.
+Zusätzlich sinken mit Nässe und Wärme Steifigkeit und Fließgrenze (von 4{,}8 auf 3{,}2\,MPa), deshalb
+steigt die Ausnutzung nach rechts noch stärker als die Spannung. Der Querschnitt
+(überall gehalten) und die Draufsicht (nur am Rand gehalten) sind die beiden Grenzfälle; beide kommen auf
+dieselbe Größenordnung.
+
+An der Dichtungskante stößt nasse, wachsende Membran an trockene, festgehaltene. Die Spannung in
+Kanalrichtung springt dort von etwa $-10$ auf $-4$\,MPa, die Querspannung läuft stetig durch
+(Kräftegleichgewicht an der Kante). Die höchste Ausnutzung (3,4-fach) sitzt in den Ecken der aktiven
+Fläche am nassen Austritt. Sie liegt nur wenig über dem Wert in der Fläche (3,2) und hängt vom Netz ab
+(1\,mm: 3,19; 0,5\,mm: 3,36), weil die Kante im Modell scharf ist. Bei Quellung ist die Spannung nicht an
+der Einspannung am größten wie beim Biegebalken. Sie folgt der behinderten Dehnung, und die ist im ganzen
+nassen Bereich gleich. Nicht abgebildet ist die Stufe am Rand der Dichtung bzw. des Subgaskets: Dort wird
+die Membran zusätzlich geknickt und gequetscht. An dieser Stelle versagen Membranen in der Praxis häufig;
+dafür braucht es ein 3D- oder Querschnittsmodell der Kante (\offen{Kantenmodell Subgasket}).
+
+\befund{B-BZ-006/007}{NR-211 fließt beim Befeuchten; Restzug nach jedem Flugtag auf Höhe der
+Fließgrenze.}{Eigenes FEM und Elmer stimmen auf 6\,\% überein, nachdem drei Elmer-Eigenheiten behoben
+waren (2D ohne Wärmedehnung in Dickenrichtung, verschobenes Netz, Randerkennung).}{\texttt{sim/membran/},
+\texttt{elmer\_vergleich.json}}{Werkstoffwerte sind Richtwerte in der Größenordnung von \cite{kusoglu2006},
+nicht Punkt für Punkt übernommen. \offen{gegen Datenblatt prüfen, Ermüdungsdaten für Feuchtezyklen}}
+
+\subsection{Böen, Luftlöcher und harte Landung}\label{sec:stack_fluglasten}
+\paragraph{Warum ein Stackmodell.} Die Membran wiegt rund 0{,}05\,g je cm$^2$. Eine Beschleunigung
+erzeugt in ihr selbst praktisch keine Kraft. Was bei einer Böe oder Landung an ihr ankommt, kommt über die
+Zellen: Der Zellblock hängt zwischen den Endplatten und muss sein Gewicht als Schub von Zelle zu Zelle
+weitergeben, gehalten nur durch Reibung zwischen GDL und Bipolarplatte. Dabei ändert sich auch die
+Pressung. Deshalb wurde der ganze Stack gerechnet (\texttt{sim/stack\_mechanik/stack\_fem.py}).
+
+\paragraph{Modell und Annahmen.} 2D-Seitenansicht (ebener Spannungszustand), Stackachse in
+Flugrichtung, Nassseite vorn. Zellblock homogenisiert: durch die Zellen $E_1=40$\,MPa (GDL), Schub zwischen
+den Zellen $G_{12}=7$\,MPa, 0{,}11\,kg je Zelle (Metallplatten 2\,$\times$\,0{,}1\,mm, nicht die 1\,mm des
+Anschauungsmodells). Stack 33\,kg. Endplatten aus Aluminium (Rippenstruktur, verschmiert), dazwischen eine
+2\,mm dicke Isolier- und Gleitschicht. Je Seite vier Zugstangen M10, verspannt auf 0{,}8\,MPa mittlere
+Pressung (42{,}6\,kN), zuerst in der Montagevorrichtung, dann eingebaut. Lagerung am Rumpf in zwei Punkten:
+vorn ein Festlager, hinten ein Loslager, das in Stackrichtung gleiten kann. Reibwert $\mu=0{,}2$. Die
+Lastvielfachen sind Richtwerte in Anlehnung an CS-23: Grenzlast Böe $+3{,}8$\,g und Luftloch $-1{,}5$\,g,
+harte Landung 4\,g nach unten und 1\,g nach vorn, Notlandung (Bruchlast für Massen) 9\,g vorn, 6{,}6\,g
+unten, 3\,g oben. \offen{Lastvielfache gegen die gültige CS-23-Fassung und die Einbaulage prüfen}
+
+\begin{table}[htbp]\centering\small
+\caption{Stack unter Flugzeuglasten (Ausgangslage). $n_z$: Lastvielfaches nach unten, $n_x$: nach vorn.
+Durchbiegung $w$ der Stackmitte (negativ nach unten) und größter Versatz zweier Nachbarzellen nur aus der
+Fluglast. Rutschsicherheit $\mu p/\tau$ (über 1 haften die Zellen). Letzte Spalte: Schub in der Membran
+bezogen auf ihre Schub-Fließgrenze. Die optimierte Zelle (Abschnitt~\ref{sec:alt_neu}) liefert dieselben
+Werte auf 1\,\%.}
+\label{tab:stack_fluglasten}
+\begin{tabular}{llrrrrrrr}\toprule
+Lastfall & Art & $n_z$ & $n_x$ & $w$ [µm] & Versatz [µm] & Rutschsich. & $p_\mathrm{min}$ [MPa] & $\tau/\tau_F$ Membran\\\midrule
+Am Boden & 1\,g & +1,0 & 0 & $-51$ & 0,5 & 59 & 0,78 & 0,001\\
+Böe / Abfangen & Grenzlast & +3,8 & 0 & $-194$ & 1,9 & 15,5 & 0,78 & 0,005\\
+Luftloch & Grenzlast & $-1{,}5$ & 0 & 76 & 0,7 & 39 & 0,78 & 0,002\\
+Harte Landung & Grenzlast & +4,0 & 1 & $-203$ & 2,3 & 12,5 & 0,78 & 0,007\\
+Notlandung vorn & Bruchlast & +1,0 & 9 & $-47$ & 4,2 & 7,0 & 0,71 & 0,012\\
+Notlandung unten & Bruchlast & +6,6 & 0 & $-336$ & 3,3 & 8,9 & 0,78 & 0,009\\
+Notlandung oben & Bruchlast & $-3{,}0$ & 0 & 153 & 1,5 & 19,7 & 0,78 & 0,004\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{sim_stack_verformung}
+\caption{Oben harte Landung: Der Zellblock biegt sich zwischen den Endplatten als Schubbalken durch. Am
+meisten Schub tragen die Zellen an den Endplatten, dort ist die Rutschsicherheit am kleinsten. Mitte
+Notlandung vorn (9\,g): Der Stack drückt sich gegen das vordere Festlager, die Pressung schwankt zwischen
+0{,}71 und 1{,}07\,MPa. Unten die erste senkrechte Eigenform. Verformungen stark überhöht.}
+\label{fig:stack_verformung}
+\end{figure}
+
+\paragraph{Ergebnis.}
+\begin{itemize}
+  \item \textbf{Die Zellen haften in allen Lastfällen.} Die kleinste Rutschsicherheit hat die Notlandung
+  nach vorn mit 7{,}0, bei der harten Landung sind es 12{,}5. Selbst mit $\mu=0{,}05$ statt 0{,}2 bliebe
+  sie über 1{,}7.
+  \item \textbf{Die Pressung bleibt bei Böe, Luftloch und harter Landung praktisch unverändert}
+  (0{,}78--0{,}95\,MPa). Nur die 9-g-Notlandung nach vorn verschiebt sie spürbar auf 0{,}71--1{,}07\,MPa,
+  weil die Masse des Zellblocks gegen die vordere Endplatte drückt. Die Zugstangen ändern ihre Kraft dabei
+  um höchstens 1{,}5\,kN von 21{,}3\,kN je Seite. Die Dichtungen bleiben überall über 0{,}5\,MPa gepresst.
+  \item \textbf{Ein Luftloch ist das Spiegelbild der Böe}: Durchbiegung nach oben statt unten, bei
+  $-1{,}5$\,g nur rund 40\,\% der Böenwerte. Für die Zellen ist es harmlos, für Leitungen und Halter mit
+  Spiel kann der Vorzeichenwechsel zählen (Klappern, Reibverschleiß).
+  \item \textbf{Für die Membran spielen Böen und Landungen keine Rolle.} Der Schub erreicht höchstens
+  1{,}2\,\% ihrer Schub-Fließgrenze, die Pressungsänderung unter 2\,\% der Quellspannung (11\,MPa). Die
+  Quellung belastet die Membran rund hundertmal stärker als jede Fluglast.
+  \item \textbf{Stöße wirken quasistatisch.} Die ersten Eigenfrequenzen liegen bei 67\,Hz (Stack schwingt
+  in Längsrichtung auf dem Festlager) und 78\,Hz (Zellblock schwingt senkrecht). Ein Landestoß dauert 50
+  bis 200\,ms, die dynamische Überhöhung eines Halbsinusstoßes beträgt dann 1{,}13 (50\,ms) bis 1{,}01
+  (200\,ms). Selbst mit 1{,}13 bleibt die Rutschsicherheit über 6.
+  \item \textbf{Was stattdessen zählt: Schwingungen.} 67--78\,Hz liegen dort, wo ein Propeller anregt.
+  Ein Dreiblatt bei 2000\,min$^{-1}$ hat eine Blattfolgefrequenz von 100\,Hz, im Leerlauf weniger. In
+  Resonanz würden sich die Zellen dauernd gegeneinander bewegen (Reibverschleiß an GDL und Dichtung). Der
+  Stack braucht deshalb eine Schwingungsprüfung (z.\,B. nach DO-160) und gegebenenfalls eine elastische
+  Lagerung mit Eigenfrequenz deutlich unter der Blattfolgefrequenz. \offen{Schwingungsprüfung / Lagerung
+  auslegen}
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{sim_stack_kennwerte}
+\caption{Kennwerte je Lastfall, Ausgangslage (rot) und optimierte Zelle aus
+Abschnitt~\ref{sec:alt_neu} (grün). Beide verhalten sich praktisch gleich: Die breitere Platte bringt
+mehr Masse, aber im selben Verhältnis mehr Steifigkeit und Vorspannkraft.}
+\label{fig:stack_kennwerte}
+\end{figure}
+
+\befund{B-BZ-011}{Böen, Luftlöcher und harte Landungen sind für Membran und Reibschluss unkritisch;
+die ersten Eigenfrequenzen des Stacks liegen mit 67--78\,Hz im Bereich der Propeller-Blattfolgefrequenz.}{2D-FEM
+des verspannten Stacks mit Fest-/Loslager, sieben Lastfälle nach CS-23-Richtwerten: Rutschsicherheit
+$\geq 7{,}0$, Membranschub $\leq 1{,}2$\,\% der Fließgrenze, Stoßüberhöhung $\leq 1{,}13$.}{\texttt{sim/stack\_mechanik/}}{Steifigkeiten
+und Reibwert sind Richtwerte; die Resonanz unter 100\,Hz ist der eigentliche mechanische Prüfpunkt.}
+
+\subsection{Vorspannung der Verschraubung unter Temperatur und Feuchte}\label{sec:stack_vorspannung}
+\paragraph{Fragestellung.} Die Zugstangen halten den Stack zusammen und pressen GDL und Dichtungen. Diese
+Kraft ist kein fester Wert: Zellen, Aluminium-Endplatten und Stahlstangen dehnen sich unterschiedlich, und
+die Membranen quellen im Betrieb in der Dicke. Ein verspannter Verbund reagiert darauf mit einer Änderung
+der Vorspannkraft. Fällt sie zu weit, öffnen die Dichtungen; steigt sie zu weit, werden GDL und Membran
+gequetscht. Und ist der Stack zusätzlich steif mit dem Rumpf verbunden, landet ein Teil dieser Kräfte im
+Gehäuse.
+
+\paragraph{Modell.} Dasselbe FEM wie oben, jetzt mit Temperatur- und Feuchtedehnungen als Eigendehnung:
+Zellblock $\alpha=16\cdot10^{-6}$/K (Edelstahlplatten), Endplatten $25\cdot10^{-6}$/K (Aluminium), Stangen
+$12\cdot10^{-6}$/K. Die Membran quillt in der Dicke um 15\,\% vom trockenen zum nassen Zustand (verstärkte
+Membran: 1{,}5-fach weniger Volumenanteil), das sind 2{,}45\,µm je Zelle (optimiert 2{,}17\,µm). Referenz ist die
+Montage bei 20\,°C und halber Befeuchtung. Nach dem Einlaufen verliert der Stack erfahrungsgemäß einen Teil
+der Vorspannung durch Setzen der GDL; hier pauschal 15\,\%. Mindestpressung für die Dichtungen
+0{,}5\,MPa.
+
+\begin{table}[htbp]\centering\small
+\caption{Vorspannung unter Temperatur und Feuchte (Ausgangslage, in Klammern optimiert wenn abweichend).
+$T$: Zellen / Endplatte vorn / Endplatte hinten / Stangen. Kraft relativ zur Montage. Pressung nach
+Setzen: mit 15\,\% Vorspannverlust.}
+\label{tab:stack_vorspannung}
+\begin{tabular}{lcrrrrr}\toprule
+Zustand & $T$ [°C] & Kraft & Stange [MPa] & $p_\mathrm{mittel}$ & $p_\mathrm{min}$ n.\,Setzen & Rumpf [kN]\\\midrule
+Montage & 20/20/20/20 & 1,00 & 92 (99) & 0,80 & 0,66 & 0\\
+Betrieb am Boden & 80/75/55/55 & 1,13 & 104 (111) & 0,91 & 0,77 & 0\\
+Reiseflug FL100 & 80/70/10/0 & 1,19 & 109 (117) & 0,95 & 0,82 & 0\\
+Kaltstart $-40$\,°C & 60/0/$-40$/$-40$ & 1,18 & 108 (116) & 0,94 & 0,82 & 0\\
+Abgestellt kalt, trocken & $-40$ überall & 0,97 & 89 (97) & 0,78 & 0,64 & 0\\
+Betrieb, beide Füße fest & 80/75/55/55 & 0,22 / 1,20$^{*}$ & 110 (117) & 0,91 & 0,78 & 18,4\\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^{*}$ untere / obere Stangenreihe: 4{,}7 und 25{,}5\,kN statt 21{,}3\,kN}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{sim_stack_vorspannung}
+\caption{Stangenkraft und Pressung je Zustand, Ausgangslage und optimierte Zelle. Balken: schwächste
+Stange, Dreieck: stärkste. Bei fest-fester Lagerung entlastet sich die untere Stangenreihe fast ganz, der
+Rumpf nimmt 18\,kN auf.}
+\label{fig:stack_vorspannung}
+\end{figure}
+
+\paragraph{Ergebnis.}
+\begin{itemize}
+  \item \textbf{Die Feuchte dominiert, nicht die Temperatur.} Im Betrieb steigt die Stangenkraft um
+  13--19\,\%. Rund drei Viertel davon kommen aus dem Quellen der Membran in der Dicke (250 Zellen
+  $\times$ 2{,}45\,µm $=$ 0{,}61\,mm), ein Viertel aus der Wärme: Die Zellen werden heißer als die Stangen
+  und dehnen sich stärker (Edelstahl $16\cdot10^{-6}$ gegen $12\cdot10^{-6}$/K). Zusammen sind das gut
+  0{,}8\,mm, gegen die Federrate von 6{,}4\,kN/mm also 5{,}4\,kN. Kalte Stangen im Reiseflug (0\,°C bei
+  80\,°C Stack) und beim Kaltstart verstärken den Anstieg auf 18--19\,\%.
+  \item \textbf{Kalt und trocken ist der kritische Fall für die Dichtungen.} Die Kraft fällt nur um 3\,\%,
+  aber zusammen mit 15\,\% Setzen bleibt eine Mindestpressung von 0{,}64\,MPa. Das liegt noch über
+  0{,}5\,MPa, die Reserve ist aber klein. Ein Nachspannen nach dem Einlaufen ist nötig.
+  \item \textbf{Die Verschraubung selbst ist unkritisch.} Die Stangen M10 (8.8) erreichen höchstens
+  117\,MPa bei einer Dehngrenze von 640\,MPa. Die Endplatten-Rippen kommen in der Abschätzung auf 34--44\,MPa
+  gegenüber 150\,MPa.
+  \item \textbf{Die Schwachstelle ist die Verbindung zum Gehäuse.} Werden beide Endplatten fest mit dem Rumpf
+  verschraubt, kann der Stack seine Längenänderung (bis 0{,}37\,mm) nicht frei ausführen. Der Rumpf nimmt dann
+  18\,kN auf, und die untere Stangenreihe verliert 78\,\% ihrer Kraft (4{,}7 statt 21{,}3\,kN). Unten öffnet
+  sich die Pressung zwar noch nicht, aber jede weitere Last (Landung, Rahmenverformung) wirkt direkt auf die
+  Dichtungen, und 18\,kN in einem Leichtbau-Rumpfspant sind eine eigene Auslegungsaufgabe.
+  \textbf{Deshalb: Fest-/Loslager}, hinten in Stackrichtung gleitend (Langloch mit Gleitbuchse oder
+  Pendelstütze).
+  \item \textbf{Tellerfedern glätten die Kraftschwankung.} Die Stangen sind 40-mal steifer als der Stack
+  (253 gegen 6{,}6\,kN/mm), jede Längenänderung geht also voll in die Kraft. Federsäulen unter den Muttern
+  mit zusammen rund 1{,}5\,kN/mm verringern die Schwankung auf etwa ein Fünftel (+19\,\% $\rightarrow$
+  rund +4\,\%) und fangen auch das Setzen ab. Das ist eine Abschätzung über die Reihenschaltung der
+  Steifigkeiten, nicht im FEM gerechnet. \offen{Tellerfedersäule auslegen, Federweg rund 28\,mm bei 42\,kN}
+\end{itemize}
+
+\befund{B-BZ-012}{Die Vorspannkraft steigt im Betrieb um bis zu 19\,\% (Membranquellung), fällt kalt und
+trocken um 3\,\%; fest-feste Lagerung am Rumpf leitet 18\,kN ins Gehäuse und entlastet die untere
+Stangenreihe auf 22\,\%.}{2D-FEM mit Temperatur- und Quelldehnung, sechs Zustände von $-40$ bis
+80\,°C, Fest-/Loslager gegen fest-fest.}{\texttt{sim/stack\_mechanik/}, Abb.~\ref{fig:stack_vorspannung}}{Fest-/Loslager
+vorsehen, Tellerfedern einplanen; Setzbetrag und Quelldehnung in der Dicke sind Literaturrichtwerte.
+\offen{Setzverhalten der GDL messen, Vorspannung im Versuch mit Kraftmessscheiben verfolgen}}
+
+\subsection{Montage, Transport und Einbau}\label{sec:stack_handhabung}
+\paragraph{Fragestellung.} Bevor der Stack fliegt, wird er verspannt, gehoben, gefahren und in den Rumpf
+geschraubt. Dabei treten Lasten auf, die im Betrieb nicht vorkommen: ungleich angezogene Zugstangen, ein
+Kranhaken, der ruckt, ein Lkw auf schlechter Straße, ein Stack, der zu hart abgesetzt wird, und
+Rumpfanschlüsse, die nicht genau passen. Gerechnet wurde mit demselben FEM wie oben, jeweils mit der
+passenden Lagerung: in der Montage statisch bestimmt, am Kran an zwei Ösen oben an den Endplatten oder
+hochkant an einer Endplatte hängend, beim Transport auf den Füßen.
+
+\begin{table}[htbp]\centering\small
+\caption{Montage, Heben und Transport (Ausgangslage; die optimierte Zelle liegt auf 1\,\% gleich). Lasten
+sind Richtwerte: Hubfaktor 2 für das Heben, Straße nach EN~12195-1 plus Fahrbahnstöße, Bahn-Rangierstoß,
+Luftfracht. Rutschsicherheit wie in Tabelle~\ref{tab:stack_fluglasten}.}
+\label{tab:stack_handhabung}
+\begin{tabular}{lrrl}\toprule
+Zustand & $p_\mathrm{min}$ [MPa] & Rutschsich. & Bemerkung\\\midrule
+\multicolumn{4}{l}{\emph{Montage: Anziehen der Zugstangen (Reihe unten / oben)}}\\
+Soll 100\,/\,100\,\% & 0,78 & -- & nach Setzen 0,66\\
+Anziehstreuung 80\,/\,120\,\% & 0,67 & -- & nach Setzen 0,57, Pressung kippt über die Höhe\\
+Zwischenzustand 50\,/\,100\,\% & 0,43 & -- & unten unter Mindestpressung\\
+Überpressen 125\,\% & 0,98 & -- & Stangen 115\,MPa, GDL bis 1,1\,MPa\\
+\multicolumn{4}{l}{\emph{Heben}}\\
+an zwei Ösen, 2\,g & 0,78 & 29,5 & unkritisch\\
+hochkant an einer Endplatte, 2\,g & 0,78 & $\gg$ 100 & kein Schub, Stangen $+0{,}2$\,kN\\
+\multicolumn{4}{l}{\emph{Transport auf den Füßen}}\\
+Lkw: 3\,g senkrecht + 0,8\,g Bremsen & 0,78 & 16,5 & \\
+Bahn: Rangierstoß 4\,g längs & 0,77 & 14,2 & \\
+Luftfracht: 1,5\,g vor + 1,5\,g ab & 0,78 & 22,7 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{sim_stack_handhabung}
+\caption{(a) Pressung über die Höhe in Stackmitte beim Anziehen. Streuung im Anziehmoment kippt das
+Pressungsprofil; im Zwischenzustand fällt sie unten unter die Mindestpressung. (b) Zulässiges
+Lastvielfaches je Richtung, Balken: bis die Dichtung nach Setzen unter 0{,}5\,MPa fällt, Strich: bis die
+Zellen rutschen; Symbole: Anforderungen. (c) Fallen oder hartes Absetzen auf die Stirnseite: Antwort des
+Stacks als Schwinger mit 67\,Hz über der Fallhöhe, für harten Boden und Polster mit 25 bis 100\,mm
+Federweg. (d) Einbau mit 0{,}5\,mm Lagefehler am hinteren Anschluss.}
+\label{fig:stack_handhabung}
+\end{figure}
+
+\paragraph{Ergebnis.}
+\begin{itemize}
+  \item \textbf{Montage: über Kreuz und in Stufen anziehen.} Eine Streuung des Anziehmoments von
+  $\pm20$\,\%, für drehmomentgesteuertes Anziehen üblich, kippt die Pressung über die Plattenhöhe von 0{,}67
+  auf 1{,}01\,MPa. Nach dem Setzen bleiben unten nur 0{,}57\,MPa. Wird eine Reihe erst halb angezogen,
+  fällt die Pressung unten auf 0{,}43\,MPa. Für die Montage heißt das: in einer Presse auf Weg oder Kraft
+  verspannen und die Stangen nur noch nachziehen, oder drehwinkelgesteuert in mehreren Stufen über Kreuz.
+  Überpressen um 25\,\% (zum Setzen der GDL) ist für Stangen (115\,MPa) und GDL (1{,}1\,MPa) unkritisch.
+  \item \textbf{Heben ist unkritisch.} Am Kran an zwei Ösen bleibt die Rutschsicherheit bei 30. Hängt
+  der Stack hochkant an einer Endplatte, wirkt sein Gewicht entlang der Achse und erzeugt praktisch keinen
+  Schub zwischen den Zellen.
+  \item \textbf{Transport auf den Füßen ist unkritisch.} Lkw, Bahn und Luftfracht bleiben mit
+  Rutschsicherheiten über 14 weit unter den Grenzen. Der Stack verträgt auf seinen Füßen 13\,g in
+  Stackrichtung und 19\,g senkrecht, bevor die Dichtpressung (nach Setzen) unter 0{,}5\,MPa fällt, und mehr
+  als 30\,g, bevor die Zellen rutschen.
+  \item \textbf{Kritisch ist der harte Stoß.} Fällt der Stack aus 30\,cm auf harten Boden, antwortet er mit
+  rund 200\,g. Das ist das Sechsfache dessen, was die Zellen ohne Rutschen aufnehmen. Auf hartem Boden
+  darf er mit höchstens 0{,}26\,m/s aufgesetzt werden, das entspricht rund 3\,mm freiem Fall. Bei einem
+  kurzen Stoß zählt dabei das Rutschen: Ein paar Millisekunden weniger Dichtpressung sind ohne Gas
+  harmlos, verrutschte Zellen dagegen nicht. Für Transport und Handhabung braucht der Stack deshalb einen
+  Transportrahmen mit Polster oder Elastomerlagern: rund 30\,mm Federweg fangen einen Fall aus 30\,cm mit
+  Sicherheit 1{,}5 ab.
+  \item \textbf{Einbau: Lagetoleranz nur mit Fest-/Loslager.} Ist der hintere Rumpfanschluss 0{,}5\,mm zu
+  kurz (Bohrbild, Spant) und werden beide Füße fest verschraubt, zwingt das Verschrauben 51\,kN in den Stack.
+  Den Weg nehmen die steifen Zugstangen auf: Die untere Reihe verliert 53\,kN, mehr als ihre ganze
+  Vorspannung von 21\,kN. Sie wird lose, die Dichtung unten öffnet. Mit Loslager gleitet der Fuß einfach
+  nach. Ein Höhenversatz eines Fußes ist im 2D-Modell zwangfrei; mit vier Füßen verwindet er den Stack
+  (3D, nicht gerechnet). Deshalb: Fest-/Loslager, Dreipunktlagerung oder Ausgleichsscheiben.
+  \offen{Verwindung bei vier Füßen in 3D rechnen}
+  \item \textbf{Luftfracht mit verschlossenen Anschlüssen.} Werden die Anschlüsse am Boden bei 1\,bar
+  verschlossen, drückt das Gas in den Zellen bei 0{,}75\,bar Frachtraumdruck mit 0{,}025\,MPa gegen die
+  Pressung (3\,\%), in einem drucklosen Laderaum mit bis zu 0{,}08\,MPa. Das ist klein, aber in Summe mit Setzen
+  und Kälte nicht vernachlässigbar. Transportdeckel mit Druckausgleich und trocken (Stickstoff) verschicken:
+  Restwasser gefriert bei $-40$\,°C (Abschnitt~\ref{sec:stack_vorspannung}). Diese Abschätzung ist eine
+  Handrechnung, nicht im FEM.
+\end{itemize}
+
+\befund{B-BZ-014}{Montage, Heben und Transport auf den Füßen sind unkritisch; kritisch sind harter
+Stoß beim Absetzen (Antwort rund 200\,g aus 30\,cm) und starres Verschrauben mit Lagefehler (0{,}5\,mm
+$\rightarrow$ 51\,kN, untere Stangen lose).}{2D-FEM mit Montage-, Kran- und Transportlagerung, zulässige
+Lastvielfache je Richtung (13--19\,g Dichtung, $>$30\,g Rutschen), Fallstoß als Einmassenschwinger mit
+Rückprall.}{\texttt{sim/stack\_mechanik/}, Abb.~\ref{fig:stack_handhabung}}{Transportrahmen mit Polster
+($\geq$\,30\,mm Federweg), Fest-/Loslager, Anziehen in Stufen über Kreuz.
+\offen{Lasten gegen Transportnorm/Verpackungsprüfung abgleichen, 3D-Verwindung}}
+
+\subsection{Surrogat für den Flugbetrieb}
+Das Vollmodell (Betriebspunkt + Membran-FEM + Verteilungsfaktor) braucht 4{,}5\,s je Punkt. Für Missionen
+und Optimierung wurde ein Gauß-Prozess über 300 Latin-Hypercube-Proben trainiert. Eingänge:
+elektrische Leistung 10--55\,kW, Flughöhe 0--7620\,m, Abweichung von ISA $-15$ bis $+25$\,K,
+Stacktemperatur 60--85\,°C, Eintrittsfeuchte 30--80\,\%. Ausgänge: \Hh-Verbrauch, Wirkungsgrad,
+Verdichterleistung, Nettoleistung, Abwärme (Stack, Ladeluftkühler, gesamt), Kühlluftbedarf,
+Austrittsfeuchte, Membranausnutzung. Kreuzvalidiert ist $R^2 > 0{,}99$ für alle Größen außer dem
+Membran-Restzug ($R^2 = 0{,}67$: der Wert wird an der Fließgrenze abgeschnitten, das bildet ein glatter
+Gauß-Prozess schlecht ab).
+
+\subsection{Beispiel-Flugmission}\label{sec:stack_mission}
+\paragraph{Wozu.} Die Einzelpunkte (Boden, FL100, FL250) zeigen, was der Stack in einem Zustand leistet.
+Für die Auslegung von Tank, Kühler und Verdichter zählt aber, wie lange welcher Zustand dauert und welcher
+davon die Bauteile bemisst. Die Mission verknüpft deshalb ein Flugprofil mit dem Surrogat und rechnet
+für jede Phase Verbrauch, Wärme und Membranbelastung.
+
+\paragraph{Annahmen.} Der 50-kW-Stack ist ein Modul. Für das 20-Pax-Flugzeug aus
+Kap.~\ref{sec:integration} wären mehrere Module nötig, dessen Sizing ist dort noch offen. Die Mission ist
+deshalb auf \emph{ein} Modul bezogen. Sie lehnt sich an das Basis-Szenario aus Kap.~\ref{sec:integration}
+an (50\,kW im Steigflug, Teillast im Reiseflug), mit längerem Reiseflug (90 statt 40\,min), damit der
+Reiseflug den Verbrauch klar dominiert. Leistung und Dauer je Phase sind Annahmen, keine
+Flugzeugdaten. Die Höhe ist der Mittelwert der Phase. Der Stack wird durchgehend auf 80\,°C und 50\,\%
+Eintrittsfeuchte geregelt. Gerechnet sind ISA und ein Heißtag (ISA+25\,K, am Boden 40\,°C).
+
+\begin{table}[htbp]\centering\small
+\caption{Phasen der Beispielmission und Ergebnisse je Phase (Surrogat; Werte ISA, in Klammern Heißtag).}
+\label{tab:stack_mission}
+\begin{tabular}{lrrrrrrr}\toprule
+Phase & Dauer & $P_\mathrm{el}$ & Höhe & \Hh & Verdichter & Abwärme & Kühlluft\\
+ & min & kW & m & kg & kW & kW & kg/s\\\midrule
+Rollen & 10 & 12 & 0 & 0,09 & 1,2 (1,3) & 7 (8) & 0,18 (0,31)\\
+Start & 2 & 55 & 100 & 0,10 & 6,7 (7,3) & 49 (51) & \textbf{1,23 (2,06)}\\
+Steigflug & 12 & 48 & 1600 & 0,50 & 6,9 (7,5) & 40 (42) & 0,89 (1,39)\\
+Reiseflug FL100 & 90 & 36 & 3048 & \textbf{2,67} & 5,8 (6,3) & 28 (29) & 0,54 (0,81)\\
+Sinkflug & 15 & 14 & 1600 & 0,16 & 1,8 (1,9) & 9 (9) & 0,19 (0,30)\\
+Warteschleife & 10 & 25 & 900 & 0,20 & 3,0 (3,3) & 17 (18) & 0,40 (0,65)\\
+Landung/Rollen & 8 & 12 & 0 & 0,07 & 1,2 (1,3) & 7 (8) & 0,18 (0,31)\\\midrule
+Summe & 147 & 76,7\,kWh & & \textbf{3,78} & & & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{sim_surrogat_mission_vergleich}
+\caption{Beispielmission aus dem Surrogat, gestrichelt ISA, durchgezogen Heißtag (ISA+25\,K).
+Grau hinterlegt jede zweite Phase. Erläuterung der Teilbilder (a)--(e) im Text.}
+\label{fig:stack_mission}
+\end{figure}
+
+\paragraph{Was die Teilbilder zeigen (Abb.~\ref{fig:stack_mission}).}
+\begin{description}
+  \item[(a) Flugprofil.] Grau die Flughöhe je Phase (Annahme), blau die Außentemperatur nach ISA.
+  Am Heißtag ist es am Boden 40\,°C und im Reiseflug auf 3000\,m noch 20\,°C statt $-5$\,°C. Die
+  Außentemperatur ist die Temperatur der Luft, die Verdichter und Kühler ansaugen.
+  \item[(b) Leistung.] Blau die elektrische Stackleistung, die die Mission vorgibt. Rot geht davon die
+  Leistung des Luftverdichters ab, orange bleibt netto für den Antrieb. Im Reiseflug kostet der
+  Verdichter 5,8\,kW, das sind 16\,\% der Stackleistung. Er muss die dünne Luft auf 3000\,m von 0,70 auf
+  2,3\,bar verdichten. Am Heißtag kostet er gut 0,5\,kW mehr, weil warme Luft schwerer zu verdichten ist.
+  \item[(c) Wasserstoff.] Der \Hh-Strom folgt der Stackleistung, die schwarze Linie summiert den Verbrauch
+  auf. ISA und Heißtag liegen übereinander: Der Stack sieht in beiden Fällen dieselbe geregelte Luft
+  (80\,°C, 2,2\,bar). Der Reiseflug braucht 2,67 der 3,78\,kg (71\,\%), der Start trotz Höchstleistung
+  nur 0,1\,kg. Den Tank bemisst also die Reiseflugdauer, nicht die Spitzenleistung. Mittlerer
+  Wirkungsgrad über die Mission: 76,7\,kWh aus 3,78\,kg \Hh $\cdot$ 33,3\,kWh/kg = 61\,\%.
+  \item[(d) Wärme und Kühlluft.] Violett die gesamte Abwärme (Stack, Ladeluftkühler hinter dem Verdichter,
+  5\,\% Nebenaggregate), grün die Luftmenge, die durch den Kühler muss (Wirkungsgrad 0,6, Kühlmittel
+  80\,°C). Die Abwärme ändert sich mit der Außentemperatur kaum, der Kühlluftbedarf stark: Je wärmer die
+  Außenluft, desto kleiner der Temperaturabstand zum Kühlmittel und desto mehr Luft braucht es. Beim
+  Start am Heißtag sind es 2,06 statt 1,23\,kg/s ($+67$\,\%). Hinter dem Verdichter ist die Luft im
+  Reiseflug am Heißtag 190\,°C heiß (ISA 151\,°C), das muss der Ladeluftkühler abfangen.
+  \item[(e) Membran.] Ausnutzung $\sigma_\mathrm{vM}/\sigma_F$ der nassen Membran. Sie bleibt über die ganze
+  Mission konstant, weil Stacktemperatur und Feuchte geregelt sind und die Membran im Betrieb gesättigt
+  ist. Die Leistung ändert daran nichts. NR-211 liegt beim 3,5-Fachen der Fließgrenze, die verstärkte
+  Membran beim 1,4-Fachen. Das Teilbild zeigt also nicht, \emph{wann} die Membran leidet. Kritisch ist der
+  Wechsel zwischen den Flügen: Nach dem Abstellen trocknet sie und kommt unter Zug (Flugtag-Zyklus in
+  Abschnitt Festigkeit). Jede Mission ist ein solcher Zyklus.
+\end{description}
+
+\paragraph{Was daraus folgt.} Drei verschiedene Phasen bemessen drei verschiedene Bauteile:
+der Reiseflug den Tank (Dauer), der Start am Heißtag den Kühler (Kühlluft) und der Reiseflug in großer
+Höhe den Verdichter (Druckverhältnis, auf FL250 an der Grenze $\pi_\mathrm{max}=4$). Für die Membran zählt
+nicht die Phase, sondern die Zahl der Flüge. Der Verbrauch hängt nicht von der Außentemperatur ab.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{sim_surrogat_karten}
+\caption{Kennfelder aus dem Surrogat über Leistung und Flughöhe (ISA, 80\,°C).}
+\label{fig:stack_karten}
+\end{figure}
+
+\subsection{Empfehlungen und Grenzen}
+\begin{itemize}
+  \item \textbf{Luftführung ändern:} Auslass diagonal (Z-Anordnung) und Verteilerzone verbreitern. Das hebt
+  $\lambda_\mathrm{min}$ von 1{,}37 auf 1{,}86 bis 1{,}95.
+  \item \textbf{Verstärkte Membran} (ePTFE, $\le$15\,µm) statt NR-211 und den Feuchtehub begrenzen:
+  Eintrittsfeuchte regeln, beim Abstellen kontrolliert trocknen.
+  \item \textbf{Kühler auf Heißtag-Start auslegen} (50\,kW, 2{,}1\,kg/s Kühlluft); in der Höhe den Verdichter
+  (Druckverhältnis) als Grenze beachten.
+  \item \textbf{Grenzen:} Polarisationskurve kalibriert, nicht gemessen; Membranwerte Richtwerte;
+  Verteilung bei realer Re extrapoliert; GDL ohne Durchströmung unter den Stegen; Produktwasser als
+  Flüssigphase nicht in FluidX3D.
+\end{itemize}
+
+Gerechnet hat das Claude Code (Programmierung, Läufe); der lokale Agent PI rechnete die Hauptgrößen
+mit Handformeln nach (\texttt{sim/pi/pruefbericht.md}). Strom, Leistung, \Hh- und Luftbedarf und Abwärme
+stimmen auf unter 0{,}2\,\%, die Kanal-Reynoldszahl auf 4\,\%. Die Abweichung beim Verdichter ($-12$\,\%) lag am
+unvollständigen Prüfauftrag. PIs Urteil, die Membran sei nicht überlastet, war falsch und wurde
+korrigiert (\texttt{pruefbericht\_bewertung.md}). Erst der dritte Anlauf gelang: kurzer Auftrag, ohne
+Denkmodus, bei freier GPU. Skills für beide Agenten: \texttt{cae/brennstoffzelle-sim},
+\texttt{cae/fluidx3d-lbm}.

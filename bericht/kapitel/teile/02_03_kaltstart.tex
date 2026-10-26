@@ -1,0 +1,26 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Kaltstart
+\subsection{Kaltstart}
+\label{sec:kaltstart}
+
+\beob{Start unter $0\,^\circ\mathrm{C}$ führt zu Eisbildung an der Membran.}
+Während des Kaltstarts kondensiert Wasser an der Membran-Grenzschicht; bei
+Temperaturen unter $0^\circ\mathrm{C}$ friert es und blockiert die Poren
+der GDL (gas diffusion layer), was den Stromfluss drastisch reduziert.
+Die Degradationsgeschwindigkeit ist dabei $10\text{--}100$-mal größer
+als im Normalbetrieb [Ref. arXiv 2502.08688v1].
+
+\mess{Starttemperatur: $-10^\circ\mathrm{C}$ (Typ-Flugzeug-Startklima).}
+Zwei Strategien sind im System zu klären:
+
+\begin{enumerate}
+  \item \textbf{Externe Vorwärmeinheit:} Wasserkreislauf (Kühlwasser der BZ)
+  wird vor dem Start durch eine PTC-Heizung ($P \approx 200\text{--}400$\,W,
+  $t \approx 5\text{--}10$\,min) erwärmt. Vorteil: keine Änderung der BZ;
+  Nachteil: zusätzliche Masse (Heizung, Puffer), Strombedarf während des Starts.
+  \item \textbf{Chemische Methode:} Luft mit erhöhtem O$_2$-Anteil über
+  der Anode wird zugeführt, die Kathoden-Eisbildung wird reduziert.
+  Nachteil: O$_2$-Kanal wird benötigt, BOP komplexer.
+\end{enumerate}
+
+\fund{arXiv 2502.08688v1 — 12.02.2025 (FAST-Studie); PubMed 41228075.}
+\status{Für System 1: Option (a) empfohlen; Option (b) als Fallback.}

@@ -1,0 +1,270 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{arxiv_2606_14478}{misc}{}
+      \field{labelalpha}{arXiv 2606.14478}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2606.14478}
+      \field{title}{Hydrogen Aircraft: Evaluation of Hydrogen as an Alternative Fuel. 26.04.2026.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2603_22081}{misc}{}
+      \field{labelalpha}{arXiv 2603.22081}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2603.22081}
+      \field{title}{Fuel-cell aircraft concept studies for small air craft. 2026-03-24.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2509_23682}{misc}{}
+      \field{labelalpha}{arXiv 2509.23682}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2509.23682}
+      \field{title}{Hybrid Powertrain Optimization for Regional Aircraft Integrating Hydrogen Fuel Cells and Aluminum Air Batteries. 05.09.2025.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2504_04201}{misc}{}
+      \field{labelalpha}{arXiv 2504.04201}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2504.04201}
+      \field{title}{A review on fuel cells and hydrogen storage technologies for UAVs. 2025-04-05.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2502_08688}{misc}{}
+      \field{labelalpha}{arXiv 2502.08688}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2502.08688}
+      \field{title}{FAST: A Future Aircraft Sizing Tool based on a modular architecture. 12.02.2025.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2412_15137}{misc}{}
+      \field{labelalpha}{arXiv 2412.15137}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2412.15137}
+      \field{title}{Hydrogen in Aviation: Evaluating the Feasibility and Benefits of a Green Fuel Alternative. 2024-12-19.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2405_06552}{misc}{}
+      \field{labelalpha}{arXiv 2405.06552}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2405.06552}
+      \field{title}{Hydrogen fuel cell electric propulsion systems for eVTOL applications. 10.05.2024.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2310_01265}{misc}{}
+      \field{labelalpha}{arXiv 2310.01265}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2310.01265}
+      \field{title}{Assessing the impact that drag implications of H2 fuel utilization in a small aircraft. 2023-10-02.}
+      \true{nocite}
+    \endentry
+    \entry{arxiv_2309_14629}{misc}{}
+      \field{labelalpha}{arXiv 2309.14629}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{arXiv 2309.14629}
+      \field{title}{Passive humidification in fuel cells for hydrogen aircraft. 25.09.2023.}
+      \true{nocite}
+    \endentry
+    \entry{pubmed_41228075}{misc}{}
+      \field{labelalpha}{PubMed 41228075}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{PubMed 41228075}
+      \field{title}{PEM fuel cell performance in subzero temperature — a cold-start analysis. 2024-04-10.}
+      \true{nocite}
+    \endentry
+    \entry{water_stuff_sun}{misc}{}
+      \field{labelalpha}{water-stuff-\&-sun}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{water-stuff-\&-sun}
+      \field{title}{SFEER-Produktblatt — 1.11.2024.}
+      \true{nocite}
+    \endentry
+    \entry{sae_j2395}{misc}{}
+      \field{labelalpha}{SAE J2395}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extraalpha}{1}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{SAE J2395}
+      \field{title}{On-board Hydrogen Storage for Fuel Cell Electric Vehicles.}
+      \true{nocite}
+    \endentry
+    \entry{virginia_tech_kulp_2001}{misc}{}
+      \field{labelalpha}{Virginia Tech / Kulp 2001}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Virginia Tech / Kulp 2001}
+      \field{title}{A Comparison of Two Air Compressors for PEM Fuel Cell Systems (Twin-Screw Opcon 1050 vs.\ Turbolader).}
+      \true{nocite}
+    \endentry
+    \entry{toyota_industries_2020}{misc}{}
+      \field{labelalpha}{Toyota Industries 2020}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Toyota Industries 2020}
+      \field{title}{FC-Luftkompressor (Zentrifugal, 183.700\,rpm) und H$_2$-Recirkulationspumpe im neuen Mirai FCEV.}
+      \true{nocite}
+    \endentry
+    \entry{purdue_icec_brasz_2006}{misc}{}
+      \field{labelalpha}{Purdue ICEC / Brasz 2006}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Purdue ICEC / Brasz 2006}
+      \field{title}{Part-Load Efficiency of Screw vs.\ Centrifugal Compressors.}
+      \true{nocite}
+    \endentry
+    \entry{enconman_2023}{misc}{}
+      \field{labelalpha}{EnConMan 2023}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{EnConMan 2023}
+      \field{title}{Prescriptive Lifetime Management for PEM Fuel-Cell Systems (OCV-SoH, EIS-On-board).}
+      \true{nocite}
+    \endentry
+    \entry{freederia_2024}{misc}{}
+      \field{labelalpha}{Freederia 2024}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Freederia 2024}
+      \field{title}{HF-EIS + Digital Twin: Operative Degradation Index, $R^2$ = 0{,}92, ODI-Schwelle 0{,}8.}
+      \true{nocite}
+    \endentry
+    \entry{ec_energy_vista}{misc}{}
+      \field{labelalpha}{EC Energy Vista}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{EC Energy Vista}
+      \field{title}{PEM-Maintenance-Stufen: täglich / 500\,h / 2.000\,h / 12.000--16.000\,h (Stack-Überholung).}
+      \true{nocite}
+    \endentry
+    \entry{dlr_balis}{misc}{}
+      \field{labelalpha}{DLR/BALIS}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{DLR/BALIS}
+      \field{title}{DGLR-Publikation 2025/630212: Modular Test Environment for Fuel-Cell Powertrains (Empfingen, 1{,}5\,MW); EUCASS 2025/399: Multi-Stack-Messungen 2s5p, 926--966\,kW.}
+      \true{nocite}
+    \endentry
+    \entry{sae_j2395_2}{misc}{}
+      \field{labelalpha}{SAE J2395}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extraalpha}{2}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{SAE J2395}
+      \field{title}{Type-III/IV-Testreihen: Burst $\ge 2\,\cdot$ NWP, 20.000-Zyklen, Feuer, Prall (2018-Ausgabe).}
+      \true{nocite}
+    \endentry
+    \entry{iso_11439_3}{misc}{}
+      \field{labelalpha}{ISO 11439-3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{ISO 11439-3}
+      \field{title}{Gasdruckbehälter, Teil 3 (2020); ISO 11439-1 (Begriffe), ISO 17089 (Zert.).}
+      \true{nocite}
+    \endentry
+    \entry{din_en_faa}{misc}{}
+      \field{labelalpha}{DIN/EN + FAA}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{DIN/EN + FAA}
+      \field{title}{DIN-FC-7118 (Fatigue), FAA-HS-8385475-2 (Loose-Bolt), CS-25.337 (Ultimate), MIL-STD-810H Method 513 (Vibration), IEC 60034-18-21 (Isolation), ISO 21940-1 (Unwucht).}
+      \true{nocite}
+    \endentry
+    \entry{h2fly_h2fly_website}{misc}{}
+      \field{labelalpha}{H2FLY/H2Fly-Website}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{H2FLY/H2Fly-Website}
+      \field{title}{h2fly.de/de und h2fly.de/en (About, Solutions/Brennstoffzellensystem, Newsroom, PMs 16.06.2023, 06.05.2024, 05.04./28.04./07.09.2023). 21.10.2026 abgerufen.}
+      \true{nocite}
+    \endentry
+    \entry{go4h2_abschlussbericht}{misc}{}
+      \field{labelalpha}{Go4H2-Abschlussbericht}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Go4H2-Abschlussbericht}
+      \field{title}{Flade F., Schirmer J., Stephan T.\,et\,al. (2020). Go4H2 — On-Board Hydrogen Storage for Fuel Cell Systems, Abschlussbericht (NIP 03B10702E/2, BMDV). TIB edocs, 27~S. edocs.tib.eu/files/e01fb21/1758325550.pdf.}
+      \true{nocite}
+    \endentry
+    \entry{kallo_et_al_2011_2012_2013_2015}{misc}{}
+      \field{labelalpha}{Kallo et\,al. 2011/2012/2013/2015}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Kallo et\,al. 2011/2012/2013/2015}
+      \field{title}{Renouard-Vallet/G. u.\,a. (2011) ECS Tr.\ 30(1); Renouard-Vallet/G. u.\,a. (2012) ChERD 90; Nishizawa/A./Kallo/J. (2013) JPS 222; Waiblinger/W. u.\,a. (2015) Springer; Rathke/P./Kallo/J. (2013) ECS Tr.\ 51(1). DOIs in §\,2.18.}
+      \true{nocite}
+    \endentry
+    \entry{joby_10_k_fy2025}{misc}{}
+      \field{labelalpha}{Joby-10-K FY2025}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{Joby-10-K FY2025}
+      \field{title}{Joby Aviation Form 10-K, SEC filierung 2026 (»\,subsidiary, H2FLY\,«; 840\,km-LH$_2$-Erprobungsprogramm).}
+      \true{nocite}
+    \endentry
+    \entry{electrive_16_07_2024}{misc}{}
+      \field{labelalpha}{electrive 16.07.2024}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{shorthand}{electrive 16.07.2024}
+      \field{title}{»\,Joby und H2FLY: Welterster eVTOL-Flug mit flüssigem Wasserstoff\,«; hydrogeninsight.com 11.07.2024; aviationweek.com 07/2024.}
+      \true{nocite}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

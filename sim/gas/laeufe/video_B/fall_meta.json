@@ -1,0 +1,82 @@
+{
+ "fall": {
+  "variante": "B",
+  "zone_breite_mm": 10.0,
+  "dx_mm": 0.1,
+  "u_ziel": 0.002882329075700569,
+  "re_faktor": 1.0,
+  "re_lbm": 10,
+  "drho_ziel": 0.04,
+  "regeln": false,
+  "subgrid": false,
+  "trt": true,
+  "pruef": 2000,
+  "min_schritte": 240000,
+  "max_schritte": 240000,
+  "regel_ab": 20000,
+  "t_gdl_plus_K": 3.0,
+  "betriebspunkt": "fl100",
+  "name": "video_B",
+  "snap": 4000
+ },
+ "meta": {
+  "nx": 3640,
+  "ny": 1240,
+  "nz": 6,
+  "zellen": 27081600,
+  "nu_lbm": 0.001647045186114611,
+  "tau": 0.5049411355583439,
+  "alpha_lbm": 0.0023197819522740998,
+  "Re_real": 290.64264840511345,
+  "Re_lbm": 10,
+  "dh_zellen": 5.714285714285714,
+  "eu_kanal_analytisch": 3209.826859008,
+  "drho_start": 0.039999999999999994,
+  "geometrie": {
+   "aktiv_x": 280.0,
+   "aktiv_y": 100.0,
+   "ein_loch": [
+    -180.0,
+    -150.0,
+    20.0,
+    60.0
+   ],
+   "ein_zone": [
+    -150.0,
+    -140.0,
+    -50.0,
+    60.0
+   ],
+   "aus_loch": [
+    150.0,
+    180.0,
+    -60.0,
+    -20.0
+   ],
+   "aus_zone": [
+    140.0,
+    150.0,
+    -60.0,
+    50.0
+   ],
+   "x0": -182.0,
+   "x1": 182.0,
+   "y0": -62.0,
+   "y1": 62.0,
+   "kanal_b": 1.0,
+   "steg_b": 1.0,
+   "n_kanal": 50,
+   "tiefe": 0.4
+  },
+  "Ma": 0.0049923404032464255,
+  "rechenzeit_min": 5.092653302351634,
+  "defines": [
+   "D3Q19",
+   "EQUILIBRIUM_BOUNDARIES",
+   "FP16S",
+   "TEMPERATURE",
+   "TRT",
+   "UPDATE_FIELDS"
+  ]
+ }
+}

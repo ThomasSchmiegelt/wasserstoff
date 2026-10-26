@@ -1,0 +1,258 @@
+% ============================================================
+% Kapitel 08 — System-Integration — Personenflugzeug für 20 Passagiere
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{System-Integration — Personenflugzeug für 20 Passagiere}
+\label{sec:integration}
+
+\beob{Für das 20-Pax-Flugzeug (regional, ~300--600\,km Reichweite,
+Referenzklasse Piper-M/Karman-208b bzw. Cessna-Caravan-Modifikation) sind
+sechs Zusatzsysteme abzubilden, die in der Automotive-BZ nicht so
+bestehen: Luftversorgung (Kompressor), Kaltstart-Vorwärmung
+(PTC/Durchlauferhitzer), Luftführung und Filterung, Trocknung des
+$\mathrm{H_2}$-Treibstoffs, Verteilsteckverbindler und schließlich
+Betankung samt Flugplatz-Infrastruktur.}\label{sec:beob-integ}
+
+\subsection{Kompressor zur Verdichtung der Umgebungsluft}
+
+\beob{Im Flug sinkt der Umgebungsluftdruck (Kreuzflug: $\approx$0{,}6\,bar statt
+1{,}0\,bar). Die Kathoden-Luft muss trotzdem mit ausreichendem $\mathrm{O_2}$-Partialdruck
+und Massendurchsatz zur Membran gebracht werden.}\label{sec:beob-komp}
+\mess{Referenz-Arbeiten (TU-Delft-AirSupply; EUCASS-2023-218;
+IOPscience-MA2024) zeigen: ein elektrisch angetriebener
+\emph{Zentrifugal-Kompressor} (Lager auf \textbf{Luftlagern}, öl-frei) ist der
+Stand der Technik für PEM-FC-Flugsysteme. Die Kompressor-Leistung macht
+3--8\,\% der BZ-Nennleistung aus; bei 3000\,m Flughöhe sinkt die verfügbare
+System-Leistung im Modell von $\approx$53\,kW (Boden) auf $\approx$40--49\,kW
+(Flug) — d.~h.\ der Kompressor frisst ca.\ 20--30\,\% der Brutto-Systemleistung.
+Die Architektur mit \emph{Kathoden-Vordruck} (2,4--2,5\,bar) ist gegenüber
+\emph{Stoichiometry-Hochfahren} effizienter, aber verlangt einen
+\textbf{Zufluss-Rücklauf-Ventil (Bypass)} zum Vermeiden von Kompressor-Stall.}\label{sec:mess-komp}
+\fund{EUCASS-2023-218 (Frank/Bauer/Willich, RWTH Aachen);
+IOPscience-MA2024-02262059;
+TU-Delft-AirSupply (Airbus-ZEROe-Ref.);
+SAE-ARL-Performance-Compressor;
+ZeroAvia-ZA600 (200-kW-Modul, 170\,kW Take-Off).}\label{sec:fund-komp}
+\status{\textbf{Empfehlung:} elektrisch betriebener, ölfreier Zentrifugal-Komp.
+(2--3\,kW für eine 50\,kW-BZ, $\approx$10\,kg) mit Bypass-Ventil zur
+Stall-Vermeidung; \emph{kein} Turbolader (braucht Abgas-Antrieb, den wir
+nicht haben).}\label{sec:status-komp}
+
+\textbf{Kernparameter (Annahme 50\,kW, 180\,V-Stack):}
+\begin{itemize}
+  \item Massendurchsatz (Kathode): $\approx$10--15\,g/s bei Stoichiometry 2,5
+  \item Druckverhältnis: 1{,}0 $\rightarrow$ 2{,}0\,bar(a) im Flug
+  \item Kompressor-Drehzahl: 25.000--40.000\,rpm (elekt. Direktantrieb)
+  \item Effektiv-Komp.-$P$ (im Flug): 2--4\,kW, Boden 1--2\,kW
+  \item Bypass-Ventil: nach dem Kompressor, vor dem Humidifier
+  \item Intercooler: zwischen 2. Stufe (falls 2-stufig) und Humidifier
+\end{itemize}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l l l l}
+\toprule
+\textbf{Kriterium} & \textbf{Turbolader} & \textbf{Zentrifugal} & \textbf{Twin-Screw} \\
+\midrule
+Effizienz (Teillast) & hoch & mittel & hoch (positiv-verdichtend) \\
+Druckverhältnis & begrenzt & begrenzt & breit, schneckenartig \\
+Wasserbilanz & schlecht & mittel & gut \\
+Stall-Gefahr & hoch & niedrig & sehr niedrig \\
+Masse/Größe & klein & mittel & größer \\
+Drehzahl & $<$\,10.000 & $>$\,25.000 & $<$\,5.000 \\
+PKW-Nachweis & — & Mirai 2020 & Opcon 1050 (Studie) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Schraub-Kompressor (Twin-Screw / Dry-Screw):}
+positiv-verdichtend — \emph{kein} Bypass-Ventil nötig (kein
+Stall), sehr gute Teillast-Effizienz (Purdue ICEC 2006:
+Schraube $>$ Zentrifugal bei $<$ 60\,\% Volllast), und
+\emph{ausgezeichnete Wasserbilanz bei niedriger
+BZ-Last} (VT-Kulp 2000, Opcon 1050 vs.\ Turbolader). Für
+Flugzeuge mit häufigem Abflug- und Schwebflugbetrieb bei
+teilastigen Lastprofilen ist das ein entscheidender Vorteil.
+Nachteil: \textbf{Größe und Masse} (bei 2--5\,kW
+ca.\ 30--60\,\% schwerer als Zentrifugal) und
+\textbf{Toleranzen} (enge Spaltmaße, ölfrei — die Dichtungen
+grenzen die Lebensdauer; in PKW-BZ typisch
+12\,000--18\,000\,h).
+
+\noindent\textbf{Empfehlungs-Matrix für das 20-Pax-Flugzeug}:
+\begin{itemize}
+  \item \textbf{Basis-Szenario} (50\,kW BZ, 20\,min Steigflug +
+        40\,min Kreuzflug): \textbf{Zentrifugalverdichter}
+        (leichter, stabil bei hoher Drehzahl, nachweislich erprobt
+        bei NEXO/Mirai).
+  \item \textbf{Steigflug-lastiges Profil}
+        (frequente Steigfluglast, viel Teillast):
+        \textbf{Twin-Screw} als Alternative prüfen —
+        bessere Teillast-Effizienz, kein Bypass-Ventil.
+  \item \textbf{Redundanzvariante}:
+        2$\times$ kleinerer Zentrifugalverdichter (je 60\,\%
+        Nennlast) mit automatischem Umschalten bei Ausfall —
+        CS-25.1309-konform.
+\end{itemize}
+
+\subsection{Kaltstart: PTC oder Durchlauferhitzer?}
+
+\beob{PEM-Brennstoffzellen starten aus dem unterkühlten Zustand schlecht,
+weil das am Stack produzierte Wasser gefriert und die GDL/Membran blockiert
+(10--15\,vol\,\% Eis reicht, um die BZ vollständig zu deaktivieren).}\label{sec:beob-kalt}
+\mess{Zwei etablierte Ansätze: \textbf{(a) Durchlauferhitzer} in der
+Kühlwasserschleife (Webasto-HVH, 5\,kW, $\eta>95$~\%) und
+\textbf{(b) PTC-Elemente} direkt an Platte/Membran.
+Die DOE-2020-Anforderung für PEM-FCV ist \emph{(a)}:
+50\,\% Nennleistung innerhalb 30\,s bei $T_{Start}=-20\,^\circ\mathrm{C}$,
+\textbf{unassisted} $T_{Start}=-30\,^\circ\mathrm{C}$,
+\textbf{assisted} $T_{Start}=-40\,^\circ\mathrm{C}$.
+Im Flugbetrieb (Kälte + Luftfeuchte) ist \textbf{(a) Durchlauferhitzer}
+der robuster — er heizt das Kühlwasser, das dann gleichmäßig durch den Stack
+fliebt; \textbf{(b) PTC} ist schneller und spart Masse, aber riskant,
+da ein lokaler Hot-Spot die Membran angreift.
+\textbf{Empfehlung: Hybrid} — PTC direkt an \emph{Platteneinzelzellen}
+($0{,}5$--$1\,\mathrm{kW}$, 10--15\,s zum Aufwärmen von $-15\,^\circ\mathrm{C}$)
++ Durchlauferhitzer im Kühlkreislauf als \emph{Backup} und \emph{Sicherheitslast}
+(5\,kW, 30--60\,s).}\label{sec:mess-kalt}
+\fund{DOI-10.1016/j.apenergy.2020.115813 (PEMFC-Kaltstart-Review);
+DOI-10.1016/j.energy.2021.121001 (Wärmepumpen-Unterstützung);
+Toyota-Mirai-Gen-2 (3,5-kW-PTC, $-30\,^\circ\mathrm{C}$, 92\,s);
+Hyundai-NEXO (Kaltstart aus $-30\,^\circ\mathrm{C}$, COD-Heater).}\label{sec:fund-kalt}
+\status{PTC + Durchlauferhitzer als Hybrid empfohlen; konkrete kW und
+Energieverbrauch in der Sizing-Runde (abhängig von BZ-Masse und Kühlmittel).}\label{sec:status-kalt}
+
+\subsection{Luftleitelemente und Filtersysteme}
+
+\beob{Die Umgebungsluft muss \emph{vor} dem Kompressor gefiltert und
+\emph{nach} dem Kompressor konditioniert werden. Der \textbf{Einlass-Filter}
+(0,2\,$\mu$m Partikel + Adsorption von $\mathrm{SO_2}$, $\mathrm{NH_3}$,
+$\mathrm{NO_x}$) ist der kritische Punkt, da Verunreinigungen die Membran
+und den Katalysator vergiften.}\label{sec:beob-air}
+\mess{Referenz-PEM-Flugsysteme (ElringKlinger-NM5-Rotrex-EK10AA) zeigen:
+Einlass-Filter $=$ \textbf{Trocknfilter} (0,2\,$\mu$m) $+$
+\textbf{Aktivkohle-Adsorber} ($\mathrm{SO_2}$, $\mathrm{NO_x}$, Ammoniak),
+danach ein \emph{Intercooler} und \emph{Rückkondensat-Abscheider} (Coalescing),
+dann ein \emph{nasse Membran-Humidifier}.
+Die Luft führt über einen \textbf{Rohrbündel-Hitzexchanger}
+(Intercooler, $\Delta T=10$--$15\,K$) und einen \emph{nasse
+Membrane} (GDL-Anbindung) in den Stack.}\label{sec:mess-air}
+\fund{EUCASS-2023-218 (Kompressor-Design);
+SAE-ARL-Performance-Compressor (H2-Massendurchsatz);
+ZeroAvia-ZA600 (Luftversorgung für 200-kW-Modul).}\label{sec:fund-air}
+\status{Filter-Kette: \textbf{Trockenfilter} $\rightarrow$
+\textbf{ADS-Filter} $\rightarrow$ \textbf{Intercooler} $\rightarrow$
+\textbf{Coalescer} $\rightarrow$ \textbf{w.~Membranhumidifier}
+$\rightarrow$ Stack. Masse $\approx$3--5\,kg.}\label{sec:status-air}
+
+\textbf{Bemessung (Annahme 50\,kW, 2000\,rpm-AFM-Kompressor):}
+\begin{itemize}
+  \item Trockenfilter: $\Delta P \le 0{,}02\,$bar $\cdot$ 20\,g/s $\rightarrow$ $100$\,mm-Länge
+  \item ADS-Filter: Aktivkohle, $\mathrm{SO_2}<0{,}1$\,ppm, $\mathrm{NO_x}<1$\,ppm
+  \item Intercooler: $\Delta T=12\,$K $\cdot$ 10\,g/s $\rightarrow$ $2\,$m$^2$ Hitzefläche
+  \item Coalescer: 1--2\,$\mu$m Partikel-Abscheide, $\Delta P \le 0{,}01\,$bar
+  \item w.~Membran: Nafion, 100\,$\mu$m Dicke, 2--4\,g/s Produktwasser
+\end{itemize}
+
+\subsection{Lufttrockner}
+
+\beob{Das produzierte Wasser am Stack muss \emph{nicht} getrocknet werden
+(produktions-seitig), aber das $\mathrm{H_2}$-Treibstoff aus dem Tank muss
+trocken sein, da Wasser im $\mathrm{H_2}$-Feed zu \textbf{Flooding an der
+Anode} führt und die Membran lokal verdünnt (Membrane-Thinning/Pinfalls).}\label{sec:beob-trock}
+\mess{Anforderung an das \emph{Einlass-}$\mathrm{H_2}$-Trockung:
+Taupunkt $\le -40\,^\circ\mathrm{C}$ bei Tankdruck (10\,bar) oder $\le -60\,^\circ\mathrm{C}$
+bei Atmosphärendruck.
+\textbf{Trocknungs-Optionen:}
+\textbf{(a) Adsorptions-Schaltbett} (Molekularsieb, 2-Türme, 90\,s Zyklus)
+— robuster, TRL-6, $\eta$ 95\,\%, kein Abgas, $\approx$3\,kg.
+\textbf{(b) Kälte-Trocknung} (Refrigeration-Verdichtung, 25\,$\mu$m-Kaltplatte
+auf $-40\,^{\circ}\mathrm{C}$) — TRL-5, $\eta$ 80\,\%, 5\,kg.
+\textbf{(c) Peltier-(TEC)-Kaltplatten} — TRL-4, kompakt, $1\,$kg, aber
+geringerer Wirkungsgrad.}\label{sec:mess-trock}
+\fund{IEEE-4596026 (TEC-H2-Trocknung, Dew-Point $-35\,^{\circ}\mathrm{C}$);
+Eureka-PatSnap-Report (Adsorbtion-PEM-H2-Drying);
+Haldex-FC-Drying-Whitepaper (Adsorber + Kälte-Hybrid).}\label{sec:fund-trock}
+\status{\textbf{Empfehlung: (a) Adsorptions-Schaltbett} (2-Türme,
+Molekularsieb 3A, Tausch-Zyklus 90\,s) als Primär,
+\textbf{(b) Kälte-Trocknung} als Backup.
+Masse $\approx$3\,kg, $P\le 5$\,W.}\label{sec:status-trock}
+
+\subsection{Stecker und Steckverbinder}
+
+\beob{Die BZ-Ausgangsseite (180\,V, 280\,A $\rightarrow$ 50\,kW DC) und die
+\textbf{AFM-Antriebsseite (3-Phasen, 400\,V, 150\,A $\rightarrow$ 110\,kW
+Motor-Spannung nach Umrichter)} sind die kritischen Verbindungen.}\label{sec:beob-verb}
+\mess{Anforderungen:
+\textbf{Hochstrom,} $\ge$400\,A (AFM-Verteiler),
+\textbf{Vibration,} $\ge$ 200\,G $\cdot$ 5\,ms (EASA/ASTM-E1613),
+\textbf{Wasserdichtigkeit,} IP67 (Kondensat am Stack),
+\textbf{EMV,} $>150$\,W/m$\cdot$/Hz (180\,V $\rightarrow$ 400\,V $\rightarrow$ Motor-Schaltfrequenz).
+\textbf{Zulässiger Widerstand:} $\le 1\,$m$\Omega$ (AFM) bzw. $\le 2\,$m$\Omega$ (BZ-DC).
+\textbf{Hitzefreigabe:} $\le 25\,$K bei 400\,A.}\label{sec:mess-verb}
+\fund{Amphenol-Aerosp.~\texttt{HVP-38999} (eVTOL-Hochstrom, 400\,A, IP67);
+Glenair-PowerLoad (TurboRing-Flansch, 500\,A, IP68);
+TE-987-Serie (eVTOL-eHV, 400\,A, IP67);
+SAE-A62011 (Flugzeug-Steckverbinder, 1200\,A, Vibration).}\label{sec:fund-verb}
+\status{\textbf{Empfehlung:} \textbf{Amphenol-Aerosp.~\texttt{HVP-38999}}
+(400\,A, IP67, 50\,Hz Vibration, EMV-shielded) als Primär,
+\textbf{Glenair-PowerLoad} als Backup (höherer Strom,
+IP68, 1000\,A möglich).
+Masse $\approx$1,5\,kg (2 Stück).}\label{sec:status-verb}
+
+\subsection{Treibstoffsystem und Betankungs-Infrastruktur am Flugplatz}
+
+\beob{Der $\mathrm{H_2}$-Tank (700\,bar, 20\,kg, $\approx$0{,}5\,m$^3$ Composit) muss aus
+dem \emph{Tank} (Tank-Ventil, 700\,bar) und dem \emph{Betankungssystem}
+am Flugplatz (Hochdruck-H$_2$-Lager,
+Tr$\mathrm{\ddot{u}}$ger oder Tankwagen) gespeist werden.
+Die \textbf{Betankungszeit} f"ur 20\,kg (V = 485\,L bei 700\,bar) bei 50\,L/min
+Pumpendurchsatz ($\approx$3{,}4\,kg/min)
+$\approx$ \textbf{10\,min}.
+Die Betankung muss aus der $T_{\text{Fill}}$-Korrektur nach SAE J2395 und
+einer O$_2$-Reinigung der Ansaugluft ($<0{,}1$\%) bestehen.}
+\label{sec:beob-tank}
+\mess{Anforderungen (EASA-RMT.0728;
+FAA-HWAS-2024; ACI-ATI-H2-Report):
+\textbf{Tank-Ventil:} 700\,bar, 50\,L/min, $\Delta P\le 5$\,bar,
+IP67, EMV-shielded.
+\textbf{Betankungswagen (H2FLY/Chart/Atlas):} 4\,t $\mathrm{H_2}$,
+5--6\,t/h Durchfluss (für große Flugzeuge), 50--100\,L/min (20\,Pax-Flugzeug).
+\textbf{Tank-Ventil-Verteiler (am Flugzeug):} 700\,bar, 70--100\,L/min,
+$\Delta P\le 5$\,bar.
+\textbf{Betankungssystem am Flugplatz (ACI-ATI):}
+$\mathrm{H_2}$-Träger ($\mathrm{H_2}$-Tankwagen),
+$\mathrm{H_2}$-Tank am Flugzeug (700\,bar, 20--50\,kg),
+$\mathrm{H_2}$-Tank am Flugplatz (10--30\,t, $\mathrm{H_2}$-Speicher-Tank).}\label{sec:mess-tank}
+\fund{EASA-H2-Activities-2023-06 (H2-Regulierung, AMC-NCC
+\&~CAT);
+FAA-HWAS-2024-12 (H2-Flugzeug-Sicherheit);
+ACI-ATI-H2-Report-2021 (Betankung, Tank, Tankwagen);
+NTRS-NASA-1977 (LH2-Flugplatz-Anforderungen);
+Airbus-GOLIAT-Projekt (LH2-Transport 2--4\,t, 5--6\,t/h).}\label{sec:fund-tank}
+\status{\textbf{Empfehlung:} 700\,bar-Composit-Tank (Water-
+Stuff\&Sun / SFEER),
+50\,L/min Tank-Ventil (Parker Hydradyne-150k),
+Betankungswagen H2FLY-600 (2\,t $\mathrm{H_2}$, 100\,L/min)
+am Flugplatz; \textbf{Betankungszeit: $\approx$10\,min f"ur 20\,kg} (485\,L bei 700\,bar / 50\,L/min-Pumpe).
+\textbf{Zulassung:} EASA-CM-21.A-004 (H2-System, SC-CS-23),
+ISO-26262 (E-Systems-Level).}
+\label{sec:status-tank}
+
+Die Sizing-Runde ist noch nicht abgeschlossen. Die folgenden Parameter
+müssen vom Anwender (User) bestätigt werden:
+
+\begin{itemize}
+  \item \textbf{Flugzeugklasse:} UAV (Multirotor), eVTOL, Regional Jet?
+  \item \textbf{BZ-Last:} 20\,kW (Kreuzflug) / 50\,kW (Klettern)?
+  \item \textbf{Endurance:} 2\,h, 5\,h, 10\,h?
+  \item \textbf{Höheprofil:} 10.000\,ft, 15.000\,ft, 25.000\,ft?
+  \item \textbf{Batterie-Peak:} 100\,kW, 150\,kW?
+  \item \textbf{H2-Bedarf (Kreuzflug + Klettern):} 10\,kg, 20\,kg, 50\,kg?
+\end{itemize}
+
+Sollange diese Parameter offen sind, ist die BZ-Sizing (inkl. Höhen-
+Korrektur, Kaltstart, Humidification) \emph{unvollständig}.
+
+\clearpage

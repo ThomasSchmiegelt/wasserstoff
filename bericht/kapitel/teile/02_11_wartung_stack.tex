@@ -1,0 +1,82 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Wartung: Stack und Membran
+\subsection{Wartung: Stack und Membran}
+\label{sec:maint}
+
+\beob{PEM-Stacks verschleißen nicht durch einfache Lastzyklen —
+Degradation entsteht durch Kontamination, thermischen Stress und
+Spannungsumkehr-Ereignisse. Im Flugbetrieb kommen zusätzliche
+Beanspruchungen hinzu (Vibration, thermische Zyklen), die die
+Membran-GDL-Grenze betreffen. Membran-Wartung heißt deshalb:
+\emph{überwachen}, \emph{nicht} zerlegen.}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l p{6.2cm} l}
+\toprule
+\textbf{Intervall} & \textbf{Aufgabe} & \textbf{Bezug} \\
+\midrule
+Täglich & Leckprüfung ($\mathrm{H_2}$-Sensoren),
+        Zellspannungsverteilung, Kühlwasser-Niveau & B-MW-001 \\
+Wöchentlich (500\,h) & Einlassfilter wechseln, Befeuchter
+        (DI-Wasser) reinigen, Ablaufventile prüfen & B-MW-001 \\
+Halbjährlich (2\,000\,h) & Kühlmittel wechseln (pH 7{,}2--7{,}8),
+        EIS-Scan (Membranwiderstand $\Delta > 15$\,\%
+        vs.\ Baseline = Degradation), Bipolarplatten auf
+        Korrosion & B-MW-002 \\
+12\,000--16\,000\,h & Stack-Überholung / -Wechsel & B-MW-003 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Mechanismen} — die drei Hauptursachen für
+Membranausfall sind: \textbf{(a) Austrocknung} (bei zu trockenem
+Kathodenbetrieb), \textbf{(b) chemische Abdünnung} (Radikale,
+$\mathrm{H_2O_2}$-Zersetzung $\rightarrow$ Molekülkette),
+\textbf{(c) mechanische Rissbildung} (thermische Zyklen, Vibration).
+\textbf{(a)} ist reversibel, \textbf{(b)} und \textbf{(c)} sind
+irreversibel.
+
+\noindent\textbf{Monitoring} — das High-Frequency-Resistance (HFR)
+allein ist \emph{kein} verlässlicher Indikator: chemische
+Abdünnung und Seitenketten-Verlust heben den Widerstand an,
+Hauptketten-Bruch senkt ihn — die Effekte heben sich gegenseitig
+auf. Stattdessen: \textbf{OCV-Absenkung} als primärer SoH-Indikator
+(fortlaufend, Zellblockspannung), \textbf{digitale Zwillinge}
+(ODI-Index, Aktualisierung alle 250\,ms) für Kurzzeit-Prognose
+(R$^2$ = 0,92, 92\,\% Genauigkeit über 10\,kW),
+\textbf{EIS-Scan alle 2\,000\,h} für Detail-Kontrast.
+
+\noindent\textbf{Zyklenzahl und Lebensdauer} — Nafion-Membran:
+$\approx$5\,000–8\,000\,h im PKW (100\,000\,km), 18\,000\,h
+(Ballard-HD). Bei 20-Passenger (1\,500–2\,500\,Flugstunden/a)
+bedeutet das 3–5\,Jahre bis zur großen Wartung — ein realistisches
+Intervall, wenn die Überwachung funktioniert.
+
+\noindent\textbf{Wartungskonzept} — \emph{Stack als Austauschbarer
+Modul}: der gesamte Stack (nicht die einzelnen Zellen) wird als
+ein Bauteil getauscht. Schnelle Kupplungen (Kühlwasser, Gas,
+Strom) erlauben $\le 2$ h Tauschzeit im Hangar. Die Membran
+selbst ist \emph{nicht} im Flug tauschbar — sie ist
+integral in der Bipolar-Platte.
+
+\noindent\textbf{CS-23/CS-25-Bezug} — CS-25.1309 (Brennstoffzellen,
+Sicherheit bei Flugzeugen mit Wasserstoff): Stack muss als
+sicherheitsschnittstelle behandelt werden. Redundanz: mindestens
+zwei unabhängige Stack-Module (jeweils $\ge$ 50\,\% Nennlast) +
+Batterie-Notlauf $\ge$ 10\,min. In-Flight-Monitoring:
+Zell-OCV $\le$ Grenzwert $\rightarrow$ zwingende Landung.
+
+\fund{B-WM-001: Wartungsintervalle (Alltäglicher
+Betrieb, 2\,000\,h-Halbjähr-Scan, 12\,000–16\,000\,h-Überholung);
+B-WM-002: OCV-Absenkung als primärer SoH-Indikator (HFR ist
+keine verlässliche Größe); B-WM-003: EIS + Digital Zwilling
+(ODI, R$^2$=0,92, 250\,ms-Aktualisierung); EASA-Regeln und
+CS-25.1309-Wasserstoff-Anforderungen.}
+
+\status{\textbf{Empfehlung:} OCV-Überwachung (Zelleniveau) +
+EIS alle 2\,000\,h + Stack-Modul-Tausch (ganzer Stack, $\le$ 2\,h)
++ 2× Redundanz + In-Flight-OCV-Intervall-System. Membran-Tausch
+im Flug: \textbf{nicht} vorgesehen (integral in der Platte).
+Vibrationstest: 5–20\,g RMS, 0–200\,Hz, 1\,000 Zyklen vor
+Zulassung.}

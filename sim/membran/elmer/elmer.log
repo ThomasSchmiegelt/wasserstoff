@@ -1,0 +1,289 @@
+ELMER SOLVER (v 26.2) STARTED AT: 2026/10/26 09:26:47
+ParCommInit: Initialize #PEs: 1
+MAIN: OMP_NUM_THREADS not set. Using only 1 thread per task.
+MAIN: 
+MAIN: =============================================================
+MAIN: ElmerSolver finite element software, Welcome!
+MAIN: This program is free software licensed under (L)GPL
+MAIN: Copyright April 1st 1995 -> , CSC - IT Center for Science Ltd.
+MAIN: Repository https://www.github.org/elmerCSC/elmerfem
+MAIN: Homepage https://www.elmerfem.org/,  Email elmeradm@csc.fi
+MAIN: Version: 26.2-unknown (Rev: unknown, Compiled: 2026-10-09)
+MAIN:  Running one task without MPI parallelization.
+MAIN:  Running with just one thread per task.
+MAIN:  HYPRE library linked in.
+MAIN:  MUMPS library linked in.
+MAIN:  Lua interpreter linked in.
+MAIN: =============================================================
+MAIN: 
+MAIN: 
+MAIN: -------------------------------------
+MAIN: Reading Model: lf2.sif
+LoadInputFile: Scanning input file: lf2.sif
+LoadInputFile: Scanning only size info
+LoadInputFile: First time visiting
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Loading input file: lf2.sif
+LoadInputFile: Reading base load of sif file
+LoadInputFile: Number of BCs: 4
+LoadInputFile: Number of Body Forces: 0
+LoadInputFile: Number of Initial Conditions: 0
+LoadInputFile: Number of Materials: 2
+LoadInputFile: Number of Equations: 1
+LoadInputFile: Number of Solvers: 2
+LoadInputFile: Number of Bodies: 2
+Loading user function library: [HeatSolve]...[HeatSolver_Init0]
+Loading user function library: [StressSolve]...[StressSolver_Init0]
+Loading user function library: [ElasticSolve]...[ElasticSolver_Init0]
+LoadMesh: Loading serial mesh!
+ElmerMeshReader: Performing step: 1
+ElmerMeshReader: Base mesh name: ./netz
+ReadHeaderFile: Reading header info from file: ./netz/mesh.header
+InitializeMesh: Number of nodes in mesh: 84215
+InitializeMesh: Number of bulk elements in mesh: 41950
+InitializeMesh: Number of boundary elements in mesh: 314
+InitializeMesh: Initial number of max element nodes: 6
+ElmerMeshReader: Performing step: 2
+ReadNodesFile: Reading nodes from file: ./netz/mesh.nodes
+SetMeshDimension: Dimension of mesh is: 2
+SetMeshDimension: Max dimension of mesh is: 2
+ElmerMeshReader: Performing step: 3
+ReadElementsFile: Reading bulk elements from file: ./netz/mesh.elements
+ElmerMeshReader: Performing step: 4
+ReadBoundaryFile: Reading boundary elements from file: ./netz/mesh.boundary
+PermuteNodeNumbering: Performing node mapping
+MapBodiesAndBCs: Skipping remapping of bodies
+MapBodiesAndBCs: Remapping boundaries
+MapBodiesAndBCs: Minimum initial boundary index: 1
+MapBodiesAndBCs: Maximum initial boundary index: 4
+ElmerMeshReader: Performing step: 5
+ElmerMeshReader: Performing step: 6
+LoadMesh: Loading mesh done
+PrepareMesh: Preparing mesh for the future
+LoadMesh: Preparing mesh done
+LoadMesh: Elapsed REAL time:     0.1190 (s)
+MeshStabParams: Computing stabilization parameters
+MeshStabParams: Elapsed REAL time:     0.0043 (s)
+LoadModel: Defined radition solver by Equation name "heat equation"
+MAIN: -------------------------------------
+AddVtuOutputSolverHack: Adding ResultOutputSolver to write VTU output in file: lf2
+AppendNewSolver: Increasing number of solvers to: 3
+AddMeshCoordinates: Setting mesh coordinates and time
+AddSolvers: Setting up 3 solvers
+AddSolvers: Setting up solver 1: heat equation
+AddEquationBasics: Setting up keywords internally for legacy solver: heat equation
+AddEquationBasics: Using procedure: HeatSolve HeatSolver
+AddEquationBasics: Setting up solver: heat equation
+Loading user function library: [HeatSolve]...[HeatSolver_Init]
+Loading user function library: [HeatSolve]...[HeatSolver_bulk]
+Loading user function library: [HeatSolve]...[HeatSolver_bulk]
+Loading user function library: [HeatSolve]...[HeatSolver]
+AddEquationBasics: Creating standard variable: temperature
+OptimizeBandwidth: ---------------------------------------------------------
+OptimizeBandwidth: Computing matrix structure for: heat equation
+OptimizeBandwidth: Initial bandwidth for heat equation: 83080
+OptimizeBandwidth: Optimized bandwidth for heat equation: 1027
+OptimizeBandwidth: ---------------------------------------------------------
+AddSolvers: Setting up solver 2: linear elasticity
+AddEquationBasics: Using procedure: StressSolve StressSolver
+AddEquationBasics: Setting up solver: linear elasticity
+Loading user function library: [StressSolve]...[StressSolver_Init]
+Loading user function library: [ElasticSolve]...[ElasticSolver_Init]
+Loading user function library: [StressSolve]...[StressSolver_bulk]
+Loading user function library: [StressSolve]...[StressSolver_bulk]
+Loading user function library: [StressSolve]...[StressSolver]
+AddEquationBasics: Creating standard variable: displacement
+SetGlobalBubblesFlag: Setting global bubbles to true because of element type chosen!
+OptimizeBandwidth: ---------------------------------------------------------
+OptimizeBandwidth: Computing matrix structure for: linear elasticity
+OptimizeBandwidth: Initial bandwidth for linear elasticity: 83080
+OptimizeBandwidth: Optimized bandwidth for linear elasticity: 1027
+OptimizeBandwidth: ---------------------------------------------------------
+AddSolvers: Setting up solver 3: internalvtuoutputsolver
+AddEquationBasics: Using procedure: ResultOutputSolve ResultOutputSolver
+AddEquationBasics: Setting up solver: internalvtuoutputsolver
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_Init]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_Init]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_bulk]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_bulk]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver]
+AddEquationBasics: Creating global variable: vtu_internal_dummy
+AddTimeEtc: Setting time and other global variables
+MAIN: Random seed initialized to: 314159265
+SetInitialConditions: Setting up initial conditions (if any)
+MAIN: Number of timesteps to be saved: 1
+MAIN: 
+MAIN: -------------------------------------
+MAIN:  Steady state iteration:            1
+MAIN: -------------------------------------
+MAIN: 
+SingleSolver: Attempting to call solver: 1
+SingleSolver: Solver Equation string is: heat equation
+HeatSolver: ------------------------------------------------
+HeatSolver: Solving energy equation for temperature
+HeatSolver: Performing vectorized bulk element assembly
+DefaultStart: Starting solver: heat equation
+HeatSolver: Heat solver iteration: 1
+HeatSolver: Number of 1st integration points: 6
+HeatSolver: Assembly of boundary colour: 1
+DefUtils::DefaultDirichletBCs: Setting Dirichlet boundary conditions
+EnforceDirichletConditions: Enforcing total of 628 Dirichlet conditions.
+EnforceDirichletConditions: Applying Dirichlet conditions using scaled diagonal
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+EnforceDirichletConditions: Dirichlet conditions enforced for dofs: 628
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+ComputeNorm: Computing norm of solution
+ComputeChange: NS (ITER=1) (NRM,RELC): (  1.0000000      2.0000000     ) :: heat equation
+DefaultFinish: Finished solver: heat equation
+ComputeNorm: Computing norm of solution
+ComputeChange: SS (ITER=1) (NRM,RELC): (  1.0000000      2.0000000     ) :: heat equation
+SingleSolver: Attempting to call solver: 2
+SingleSolver: Solver Equation string is: linear elasticity
+Loading user function library: [ElasticSolve]...[ElasticSolver]
+ElasticSolver: ----------------------------------
+ElasticSolver: Starting Elasticity Solver
+DefaultStart: Starting solver: linear elasticity
+ElasticSolver: 
+ElasticSolver: -------------------------------------
+ElasticSolver: ELASTICITY ITERATION 1
+ElasticSolver: -------------------------------------
+ElasticSolver: 
+ElasticSolver: Starting assembly...
+DefUtils::DefaultDirichletBCs: Setting Dirichlet boundary conditions
+EnforceDirichletConditions: Enforcing total of 632 Dirichlet conditions.
+EnforceDirichletConditions: Applying Dirichlet conditions using scaled diagonal
+ScaleLinearSystem: Creating > DiagScaling < vector of size 168430
+EnforceDirichletConditions: Dirichlet conditions enforced for dofs: 632
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 168430
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+ComputeNorm: Computing norm of solution
+ComputeChange: NS (ITER=1) (NRM,RELC): ( 0.22000388E-01  2.0000000     ) :: linear elasticity
+ElasticSolver: Computing postprocessing fields
+OptimizeBandwidth: ---------------------------------------------------------
+OptimizeBandwidth: Computing matrix structure for: linear elasticity
+OptimizeBandwidth: Initial bandwidth for linear elasticity: 83080
+OptimizeBandwidth: Optimized bandwidth for linear elasticity: 1027
+OptimizeBandwidth: ---------------------------------------------------------
+ElasticSolver: Calculating stress components
+NodalProjectorSolve: Stress component 11
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+NodalProjectorSolve: Stress component 22
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+NodalProjectorSolve: Stress component 33
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+NodalProjectorSolve: Stress component 12
+DefaultSolve: Solving linear system with default routines
+SolveSystem: Solving linear system
+SolveLinearSystem: Assuming real valued linear system
+SolveLinearSystem: Assuming serial linear system
+ScaleLinearSystem: Creating > DiagScaling < vector of size 84215
+SolveLinearSystem: Serial linear System Solver: direct
+DirectSolver: Using direct method: umfpack
+ElasticSolver: Finished postprocessing
+DefaultFinish: Finished solver: linear elasticity
+ElasticSolver: All done
+ElasticSolver: ------------------------------------------
+ComputeNorm: Computing norm of solution
+ComputeChange: SS (ITER=1) (NRM,RELC): ( 0.22000388E-01  2.0000000     ) :: linear elasticity
+SingleSolver: Attempting to call solver: 3
+SingleSolver: Solver Equation string is: internalvtuoutputsolver
+ResultOutputSolver: -------------------------------------
+ResultOutputSolver: Saving with prefix: lf2
+ResultOutputSolver: Dimension of mesh is: 2
+ResultOutputSolver: Working on mesh 1: netz with 84215 nodes
+ResultOutputSolver: Creating list for saving - if not present
+CreateListForSaving: Field Variables for Saving
+CreateListForSaving: Scalar Field 1: temperature
+CreateListForSaving: Scalar Field 2: stress_xx
+CreateListForSaving: Scalar Field 3: stress_yy
+CreateListForSaving: Scalar Field 4: stress_zz
+CreateListForSaving: Scalar Field 5: stress_xy
+CreateListForSaving: Scalar Field 6: vonmises
+CreateListForSaving: Vector Field 1: displacement
+ResultOutputSolver: Saving in unstructured VTK XML (.vtu) format
+VtuOutputSolver: Saving results in VTK XML format with prefix: lf2
+VtuOutputSolver: Saving number of partitions: 1
+SolverOutputDirectory: Creating directory: netz
+VtuOutputSolver: Full filename base is: netz/lf2
+GenerateSaveMask: Number of active elements 42264 out of 42264
+GenerateSaveMask: Number of geometry nodes 84215 out of 84215
+VtuOutputSolver: Total number of elements to save: 42264
+VtuOutputSolver: Total number of geometry nodes to save: 84215
+VtuOutputSolver: Total number of dof nodes to save: 84215
+VtuOutputSolver: Setting offset for boundary entities: 100
+VtuOutputSolver: Writing the vtu file: netz/lf2_t0001.vtu
+AscBinWriteInit: Initializing buffered ascii/binary writing
+AscBinWriteInit: Writing in binary
+AscBinWriteInit: Writing in double precision
+AscBinWriteInit: Writing to unit number: 58
+AscBinWriteInit: Size of buffer is: 84215
+WriteVtuFile: Writing nodal fields
+WriteVtuFile: Saving 1-component variable: temperature
+WriteVtuFile: Saving 1-component variable: stress_xx
+WriteVtuFile: Saving 1-component variable: stress_yy
+WriteVtuFile: Saving 1-component variable: stress_zz
+WriteVtuFile: Saving 1-component variable: stress_xy
+WriteVtuFile: Saving 1-component variable: vonmises
+WriteVtuFile: Saving 2-component variable: displacement
+WriteVtuFile: Number of nodal fields written: 7
+WriteVtuFile: Writing elemental fields
+WriteVtuFile: Number of elemental fields written: 0
+WriteVtuFile: Writing entity IDs for bodies and boundaries
+WriteVtuFile: Writing coordinates for each used node
+WriteVtuFile: Writing the elemental connectivity data
+WriteVtuFile: Writing nodal fields
+WriteVtuFile: Saving 1-component variable: temperature
+WriteVtuFile: Saving 1-component variable: stress_xx
+WriteVtuFile: Saving 1-component variable: stress_yy
+WriteVtuFile: Saving 1-component variable: stress_zz
+WriteVtuFile: Saving 1-component variable: stress_xy
+WriteVtuFile: Saving 1-component variable: vonmises
+WriteVtuFile: Saving 2-component variable: displacement
+WriteVtuFile: Writing elemental fields
+AscBinWriteFree: Terminating buffered ascii/binary writing
+VtuOutputSolver: All done for now
+ResultOutputSolver: -------------------------------------
+ReloadInputFile: Reloading input file
+LoadInputFile: Loading input file:
+MAIN: Reporting unused list entries for sif improvement!
+MAIN: If you do not want these lines undefine > DEVEL_LISTUSAGE < !
+   Unused keywords:
+MAIN: *** Elmer Solver: ALL DONE ***
+Loading user function library: [HeatSolve]...[HeatSolver_Finalize]
+Loading user function library: [HeatSolve]...[HeatSolver_Finalize]
+Loading user function library: [StressSolve]...[StressSolver_Finalize]
+Loading user function library: [StressSolve]...[StressSolver_Finalize]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_Finalize]
+Loading user function library: [ResultOutputSolve]...[ResultOutputSolver_Finalize]
+MAIN: The end
+SOLVER TOTAL TIME(CPU,REAL):         6.73        7.25
+ELMER SOLVER FINISHED AT: 2026/10/26 09:26:55

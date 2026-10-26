@@ -1,0 +1,250 @@
+{
+ "dT_isa_K": 25.0,
+ "mission": [
+  {
+   "phase": "Rollen",
+   "dauer_min": 10,
+   "P_antrieb_kW": 10,
+   "h_m": 0,
+   "V_m_s": 8
+  },
+  {
+   "phase": "Start",
+   "dauer_min": 2,
+   "P_antrieb_kW": 42,
+   "h_m": 100,
+   "V_m_s": 40
+  },
+  {
+   "phase": "Steigflug",
+   "dauer_min": 12,
+   "P_antrieb_kW": 38,
+   "h_m": 1600,
+   "V_m_s": 55
+  },
+  {
+   "phase": "Reiseflug FL100",
+   "dauer_min": 90,
+   "P_antrieb_kW": 29,
+   "h_m": 3048,
+   "V_m_s": 75
+  },
+  {
+   "phase": "Sinkflug",
+   "dauer_min": 15,
+   "P_antrieb_kW": 10,
+   "h_m": 1600,
+   "V_m_s": 70
+  },
+  {
+   "phase": "Warteschleife",
+   "dauer_min": 10,
+   "P_antrieb_kW": 19,
+   "h_m": 900,
+   "V_m_s": 55
+  },
+  {
+   "phase": "Landung/Rollen",
+   "dauer_min": 8,
+   "P_antrieb_kW": 10,
+   "h_m": 0,
+   "V_m_s": 8
+  }
+ ],
+ "annahmen": {
+  "kuehler_m2": {
+   "alt": 0.06160000000000001,
+   "neu": 0.24640000000000004
+  },
+  "eta_luefter": 0.4,
+  "eta_stau": 0.5,
+  "T_stack_C": 80,
+  "rh_ein": 0.5,
+  "varianten": {
+   "alt": "CAD v1: U-Anordnung, Zone 10 mm, NR-211 25 µm, lambda 2,0",
+   "neu": "CAD v2: Z-Anordnung, Zone 25 mm, ePTFE 15 µm, lambda 1,8"
+  }
+ },
+ "varianten": {
+  "alt": {
+   "H2_gesamt_kg": 3.6538980699426684,
+   "H2_sd_kg": 0.0007583311225866273,
+   "H2_durchtritt_kg": 0.012900370355265768,
+   "E_antrieb_kWh": 61.00865858381599,
+   "E_verdichter_kWh": 12.192906933339184,
+   "E_luefter_kWh": 0.8765329759505858,
+   "defizit_max_kW": 4.740242268435949,
+   "phasen": [
+    {
+     "phase": "Rollen",
+     "P_el_kW": 11.278700882103294,
+     "P_verdichter_kW": 1.2573653786264254,
+     "P_luefter_kW": 0.021335513632446707,
+     "defizit_kW": 1.0155577712112063e-08,
+     "m_H2_kg": 0.08509792187500782,
+     "H2_kg_h": 0.510587531250047,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.4867692931760903
+    },
+    {
+     "phase": "Start",
+     "P_el_kW": 54.99999997904524,
+     "P_verdichter_kW": 7.272284677851545,
+     "P_luefter_kW": 10.467957569629645,
+     "defizit_kW": 4.740242268435949,
+     "m_H2_kg": 0.09794492497151559,
+     "H2_kg_h": 2.9383477491454677,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.486769549988645
+    },
+    {
+     "phase": "Steigflug",
+     "P_el_kW": 48.13039192231372,
+     "P_verdichter_kW": 7.524389913498641,
+     "P_luefter_kW": 2.6060020143713456,
+     "defizit_kW": 5.5562665579600434e-09,
+     "m_H2_kg": 0.499345950101276,
+     "H2_kg_h": 2.4967297505063804,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.486770332454941
+    },
+    {
+     "phase": "Reiseflug FL100",
+     "P_el_kW": 35.13530541444197,
+     "P_verdichter_kW": 6.135305416494828,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 2.052853886880257e-09,
+     "m_H2_kg": 2.6013855819113227,
+     "H2_kg_h": 1.7342570546075484,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.486770834746363
+    },
+    {
+     "phase": "Sinkflug",
+     "P_el_kW": 11.574369121808559,
+     "P_verdichter_kW": 1.5743691118927323,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.13086868056907136,
+     "H2_kg_h": 0.5234747222762854,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.4867698425320297
+    },
+    {
+     "phase": "Warteschleife",
+     "P_el_kW": 21.831156678963453,
+     "P_verdichter_kW": 2.831156670446322,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.17117667301385842,
+     "H2_kg_h": 1.0270600380831505,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.4867701212550557
+    },
+    {
+     "phase": "Landung/Rollen",
+     "P_el_kW": 11.278700882103294,
+     "P_verdichter_kW": 1.2573653786264254,
+     "P_luefter_kW": 0.021335513624403852,
+     "defizit_kW": 1.0147534368343258e-08,
+     "m_H2_kg": 0.06807833750061686,
+     "H2_kg_h": 0.5105875312546264,
+     "lambda_min": 1.3700581789016724,
+     "membran_ausnutzung": 3.4867692931760894
+    }
+   ],
+   "g_H2_je_kWh_antrieb": 59.89146712548688
+  },
+  "neu": {
+   "H2_gesamt_kg": 3.5147265358312287,
+   "H2_sd_kg": 0.0007344834560743441,
+   "H2_durchtritt_kg": 0.021500375818208888,
+   "E_antrieb_kWh": 61.16666665515724,
+   "E_verdichter_kWh": 10.550566008750211,
+   "E_luefter_kWh": 0.0,
+   "defizit_max_kW": 9.748326590397483e-09,
+   "phasen": [
+    {
+     "phase": "Rollen",
+     "P_el_kW": 11.116284702438861,
+     "P_verdichter_kW": 1.1162846945334857,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.08439011554637177,
+     "H2_kg_h": 0.5063406932782306,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789309120989137
+    },
+    {
+     "phase": "Start",
+     "P_el_kW": 47.45916345855221,
+     "P_verdichter_kW": 5.4591634683005354,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 9.748326590397483e-09,
+     "m_H2_kg": 0.08149687313979245,
+     "H2_kg_h": 2.4449061941937735,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789312508759588
+    },
+    {
+     "phase": "Steigflug",
+     "P_el_kW": 44.07289046095684,
+     "P_verdichter_kW": 6.0728904629304115,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 1.9735679757104663e-09,
+     "m_H2_kg": 0.4484086987002117,
+     "H2_kg_h": 2.2420434935010585,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789315150780415
+    },
+    {
+     "phase": "Reiseflug FL100",
+     "P_el_kW": 34.369129098486155,
+     "P_verdichter_kW": 5.369129105679333,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 7.193179385467374e-09,
+     "m_H2_kg": 2.534648190784987,
+     "H2_kg_h": 1.6897654605233248,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789316740738586
+    },
+    {
+     "phase": "Sinkflug",
+     "P_el_kW": 11.393274960573763,
+     "P_verdichter_kW": 1.3932749523674532,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.1295376749055518,
+     "H2_kg_h": 0.5181506996222072,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.378931164415764
+    },
+    {
+     "phase": "Warteschleife",
+     "P_el_kW": 21.502707989420742,
+     "P_verdichter_kW": 2.502707973497987,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.16873289031695662,
+     "H2_kg_h": 1.0123973419017398,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789313196828563
+    },
+    {
+     "phase": "Landung/Rollen",
+     "P_el_kW": 11.116284702438861,
+     "P_verdichter_kW": 1.116284694535001,
+     "P_luefter_kW": 0.0,
+     "defizit_kW": 0.0,
+     "m_H2_kg": 0.06751209243735694,
+     "H2_kg_h": 0.5063406932801771,
+     "lambda_min": 1.7563962936401367,
+     "membran_ausnutzung": 1.3789309120989137
+    }
+   ],
+   "g_H2_je_kWh_antrieb": 57.46146926145903
+  }
+ },
+ "ersparnis_kg": 0.13917153411143968,
+ "ersparnis_rel": 0.03808851025601361
+}

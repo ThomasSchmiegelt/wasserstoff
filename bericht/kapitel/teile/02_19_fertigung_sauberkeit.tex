@@ -1,0 +1,164 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Fertigungstechnologien und Sauberkeitsanforderungen
+\subsection{Fertigungstechnologien und Sauberkeitsanforderungen}\label{sub:fertigung-sauberkeit}
+Die Qualität eines PEM-Stacks wird zu einem großen Teil \emph{vor} dem
+Betrieb bestimmt: in der Fertigung der Membran-Elektroden-Einheit (MEA,
+CCM~$+$~GDL) und in der Reinigkeit der Handhabung. Beide Seiten haben
+direkte Auswirkungen auf die zwei langlebigkeits-kritischen Größen des
+Projekts: \textbf{H$_2$-Crossover} (S.~\ref{sub:dichtung}) und
+\textbf{Katalysator-Giftung} (S.~\ref{sub:bz-aufbau}).
+
+\textbf{Fertigungskette (6 Stufen, PEM-Standard).}
+Nach DOE/US-DOE-Workshop (2010) und US7147959~B2:
+
+\begin{enumerate}
+  \item \textbf{Katalysator-Auftrag}: Pt/C (Anode), Pt-Fe/C (Kathode)
+        durch Screen-Printing, Inkt-Sprühverfahren oder
+        \emph{Direct-on-Membrane-Coating} (CCM) — dünner Film, $0{,}15$--$0{,}4\;\mathrm{mg_{Pt}/cm^2}$.
+  \item \textbf{GDL-Behandlung}: Kohlepapier, PTFE-Belegung
+        $2$--$10\;\mathrm{wt.\%}$, hydrophob — Wassermanagement.
+  \item \textbf{Laminierung (Hot-Press)}: CCM $+$ zwei GDL zu
+        \emph{Zero-Gap-MEA}; typische Prozessfenster
+        $\sim 100$--$140\;\mathrm{°C}$, $\sim 5$--$20\;\mathrm{bar}$,
+        $30$--$120\;\mathrm{s}$
+        (US7147959: $130\;\mathrm{°C}$, $10$~bar, $1$~min;
+        DOE-OSTI 2024: Ionomer-Overlayer + Hot-Press $\Rightarrow$
+        vollständige Haftung der Katalysator-Schicht an die Membran;
+        \emph{ohne} Hot-Press delaminiert die GDL vom CCM nach Test
+        und Demontage).
+  \item \textbf{Zell-Indexierung}: MEA $+$ BPP $+$ Dichtung
+        mit exakter Ausrichtung (Dichtung muss den MEA-Bereich
+        exakt abdecken, sonst Gas-Querverbinder).
+  \item \textbf{Stack-Assembly}: N Zellen $+$ Endplatte $+$ Zugstäbe;
+        kontrollierter Stack-Druck (Kompression-Set, S.~\ref{sub:dichtung})
+        $\rightarrow$ gleichmäßige Membran-Kontaktfläche.
+  \item \textbf{End-of-Line (EOL)-Test}: OCV-Messung, H$_2$-Crossover
+        (limiting current, $i_{\mathrm{cross}} = 2\;\mathrm{mA/cm^2}$
+        nach DOE FCTT 2020), Lecktest H$_2$$\rightarrow$air
+        (kein Durchtritt), Gas-Mischung (H$_2$/air-Kreuzverunreinigung)
+        im Kathoden-Abluftstrom $< 0{,}1\;\mathrm{vol. \%}$.
+\end{enumerate}
+
+\textbf{In-line-Qualitätskontrolle (Trend, US-DOE MYRD 2024).}
+\emph{In-line Defect-Diagnostics} auf MEA-Ebene, \emph{bevor} die
+Zelle in den Stack geht — nicht erst der EOL-Test, der den
+völligen Stack-Teardown erfordert:
+
+\begin{itemize}
+  \item \textbf{Thermal-Scanning / Infrarot-Scanning} der Membran
+        (dünne Stellen, Löcher, ungleichmäßige Ionomer-Verteilung).
+  \item \textbf{Ultrasonic-Bonding} (RPI/LBNL, US-DOE R\&D):
+        verkürzt Hot-Press-Zyklus von $\sim 60$~s auf $< 10$~s,
+        verbesserte Bindung, geringere Membran-Dilatation.
+  \item \textbf{EOL-Lecktest} als letzte Hürde: H$_2$$\rightarrow$air
+        Crossover $< 0{,}1\;\mathrm{vol. \%}$ ist die typische
+        Obergrenze; darüber ist die Zelle für den Flugbetrieb
+        \emph{nicht} freizugeben.
+\end{itemize}
+
+\textbf{Sauberkeitsanforderungen: was geht in die Zelle, was nicht.}
+Die MEA ist ein hochempfindliches System. Die kritischen Parameter:
+
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+  \toprule
+  \textbf{Parameter} & \textbf{Grenzwert / Ziel} & \textbf{Grund} \\
+  \midrule
+  Na$^+$, Cl$^-$, F$^-$, SO$_4^{2-}$ & $< 1\;\mu\mathrm{g}/\mathrm{kg}$
+    (H$_2$-Seite) / $< 10\;\mu\mathrm{g}/\mathrm{g}$
+    (Membran-Laufzeit) & Ionen tauschen H$^+$ aus $\Rightarrow$
+    $\sigma$-Verlust $> 20\;\%$, S.~\ref{sub:bz-aufbau} \\
+  Si (Silikon) & $< 0{,}1\;\mathrm{ppm}$ (GDL)
+    / \emph{nur} Platin-vulkanisiertes FVMQ
+    (S.~\ref{sub:dichtung}) & Si-Auswaschung giftet Pt-Katalysator \\
+  CO (in $\Hh$-Zufuhr) & $< 0{,}2\;\mu\mathrm{mol/mol}$
+    (ISO 14687) & CO adsorbiert irreversibel an Pt $\Rightarrow$
+    Aktivierungs-Energie steigt, Leistungseinbruch \\
+  Partikel $\geq 0{,}5\;\mu\mathrm{m}$ &
+    ISO 14644-1 Klasse 8 ($< 35\,200$ Teilchen/m$^3$)
+    im MEA-Bereich & Partikel blockieren Poren,
+    Membran-Perforation \\
+  $\Oo$ im Anoden-Recirculation & $< 4\;\mathrm{vol.\%}$
+    (typische Obergrenze)
+    & $\Oo$$+\Hh$ $\Rightarrow$
+    lokales Wärmefeld, Membran-Degradation \\
+  Feuchte (RH) & $30$--$70\;\%$
+    ($25\;\mathrm{°C}$) in der Montagezone &
+    Membran-Dimensionsänderung (Nafion:
+    trocknen $\Rightarrow$ Schrumpfung $\Rightarrow$
+    Risse; zu feucht $\Rightarrow$ Laminations-Set) \\
+  \bottomrule
+\end{tabularx}
+
+Die kritischste Kontamination ist \emph{Silikon} (aus
+Gleitmitteln, Dichtstiften, Fingerabdrücken):
+es lagert sich auf der Pt-Oberfläche und ist bereits
+bei $0{,}1$~ppm nachweisbar.
+
+\beob{Silikon-Kontamination ist bei PEMFCs
+die \emph{härteste} Giftung — bereits bei $< 10$~ppm
+messbarer $\sigma$-Verlust, bei $100$~ppm irreversibel.
+(Fundstelle: Tan, Lin \textit{et al.}, \textit{J. Electrochem.
+Soc.} 2020; S.~\ref{sub:dichtung})}
+
+\textbf{Konkrete Maßnahmen (Montage- und Handhabungs-Plan).}
+
+\begin{itemize}
+  \item \textbf{Nitril-Handschuhe} (kein Latex, kein Silikon-basierter
+        Gummihandschuh), regelmäßig getauscht.
+  \item \textbf{Montagezone} $\geq$ Klasse 8 (ISO 14644-1),
+        HEPA-gefilterte Umgebungsluft; Temperatur/Feuchte
+        stabil ($22$--$25\;\mathrm{°C}$,
+        $40$--$60\;\%$ Luftfeuchte).
+  \item \textbf{GDL und CCM} in trockener Stickstoff-Atmosphäre;
+        $\Hh$-Seite \emph{nur} mit trockener N$_2$-Spülung,
+        \emph{keine} Luft in den Anodenraum.
+  \item \textbf{Bipolarplatten} (SS316L, Al) vor Montage
+        \emph{entfetten} (IPA, $< 1\;\mu\mathrm{g}$ Partikel
+        Rest), \emph{keine} Schmiermittel auf Kontaktflächen.
+  \item \textbf{Zugstäbe} gleichmäßig vorgespannt
+        (Kompression-Set, S.~\ref{sub:dichtung});
+        \emph{nicht} überdrehen (Membran-Riss, Crossover).
+  \item \textbf{Dichtung} (EPDM/FVMQ) \emph{vor} dem MEA auflegen
+        (nicht nach der Montage), \emph{nur} mit Silikon-freiem
+        Kleber; PMQ nur Platin-vulkanisiert (S.~\ref{sub:dichtung}).
+  \item \textbf{Blown-Down} vor/ nach Assembly:
+        trockenes N$_2$ oder $\Hh$ $< 1\;\mathrm{vol.\%}$
+        (unter LFL) durch den gesamten Stack spülen —
+        keine Luftreste in der Kette.
+  \item \textbf{EOL-Lecktest} (H$_2$$\rightarrow$air,
+        $< 0{,}1\;\mathrm{vol.\%}$):
+        \emph{Jede} Zelle testen, nicht Stichproben;
+        bei $> 0{,}5\;\mathrm{vol. \%}$ — \emph{nicht freigeben}
+        (Teardown, Ursache finden, neu montieren).
+  \item \textbf{Dokumentation} pro Batch: Na$^+$, Cl$^-$,
+        Si in H$_2$-Zufuhr (ICP-MS), Membran-Dicke
+        (Mikrometertiefe, $100$--$160\;\mu\mathrm{m}$),
+        Partikelzählung ISO 14644-3, O$_2$-Restgehalt
+        in Anode.
+\end{itemize}
+
+\textbf{Spezifisch für den Flugbetrieb:}
+
+\begin{itemize}
+  \item \textbf{Gewicht}: Hot-Press-Zyklus-Zeit und
+        Materialmenge sind beide im Gewichtsbudget;
+        \emph{weniger} Schritte $\rightarrow$
+        weniger Material $\rightarrow$ weniger Gewicht.
+        (DOE FCTT 2020: Kostenziel $\sim 20\;\mathrm{USD/kW}$
+        Stack-Ziel; Luftfahrt: $\sim 100\;\mathrm{g/kW}$
+        Masse-Budget für den Stack.)
+  \item \textbf{Vibration} (Einschlag, S.~\ref{sub:bz-aufbau}):
+        Laminationsbindung muss $10^4$+ Thermalzyklen
+        + $> 3{,}4\,\mathrm{g_{rms}}$ Vibration \emph{überstehen}
+        (S.~\ref{sub:bz-aufbau}; AFM-S.~\ref{sec:afm}).
+  \item \textbf{Zero-G / Manöver}: Gas-Residuen in der Zelle
+        können bei Lage-Wechsel lokal
+        Gas-Querverbinder bilden; EOL-Lecktest ist
+        \emph{die} letzte Hürde dafür.
+\end{itemize}
+
+\status{Fertigung und Sauberkeit sind die
+\emph{zwei} langlebigkeits-kritischen Prozesse vor dem
+Betrieb. Alle Maßnahmen \emph{offen — von Lieferanten (MEA-Hersteller)
+und EOL-Test-Plan} zu klären. Keine eigene Fertigung im Projekt —
+Erwartung: OEM- oder OEM-like-Fertigung (Toyota, Honda, Hyundai,
+Bosch/Nedstack, Ballard), \emph{wir} spezifizieren und testen.}

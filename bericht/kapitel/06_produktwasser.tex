@@ -1,0 +1,72 @@
+% ============================================================
+% Kapitel 06 — Produktwasser und Magnetkühlung
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Produktwasser und Magnetkühlung}
+\label{sec:produktwasser}
+
+\beob{Die PEM-Brennstoffzelle erzeugt im Betrieb Wasser (Produktwasser) als
+Nebenprodukt der elektrochemischen Reaktion an der Kathode — kein
+Eingabemedium, sondern ein Ausgabemedium.}
+An der Kathode:
+\begin{equation}
+2\,\mathrm{H_2} + \mathrm{O_2} \;\rightarrow\; 2\,\mathrm{H_2O} + \text{Strom}
+\label{eq:reaktion}
+\end{equation}
+
+\textbf{Mengenbilanz:} Je 4\,g H$_2$ entstehen 36\,g H$_2$O
+(Stechiometrie), d.~h. 9\,g Wasser pro Gramm verbranntem
+Wasserstoff. Mit LHV(H$_2$)$\,=\,33{,}3$\,kWh/kg und 55\,\%
+System-Wirkungsgrad liefert 1\,kg H$_2$ $\approx 18$\,kWh, d.~h.\
+1\,kWh verbraucht $\approx$\textbf{55\,g H$_2$}. Damit:
+\textbf{1\,kWh $\rightarrow$ $\approx$\,0{,}5\,kg Produktwasser}
+(450--550\,g/kWh). Bei 50\,kW: $\approx$\textbf{25\,kg/h}
+Produktwasser. (Referenz: Toyota Mirai, 5\,kg H$_2$ auf 642\,km
+$\Rightarrow$ dieselbe Größenordnung.)
+
+\textbf{Wie kommt das Wasser raus:} Es entsteht an der Kathode und verlässt
+die BZ mit dem Kathoden-Offgas (N$_2$/O$_2$ + H$_2$O-Dampf). Die
+Kühlschleife/Kondensor hält das Offgas bei 40--55\,$^\circ$C, dort
+kondensiert das Wasser, wird durch Drain-Ventil oder Drainpumpe abgeleitet;
+ein Teil kann zur Membran-Rückbefeuchtung zurückgeführt werden.
+
+\textbf{Wie heiß ist es:} Das Produktwasser verlässt die BZ mit dem
+Kathoden-Abgas bei 60--70\,$^\circ$C (Stack-Betriebstemperatur,
+typ.\,60--80\,$^\circ$C). Nach Kondensation im Kathoden-Kondensor:
+$\approx$40--55\,$^\circ$C.
+
+\textbf{Kann der Magnet mitgekühlt werden?} Die AFM-Magnete
+(Nd--Fe--B) haben eine Verlustleistung von 0,1--0,3\,\% der Nennleistung
+bei 100\,kW $\Rightarrow$ 100--300\,W Verlust im Magnet.
+Thermische Kapazität des Produktwasserstroms (25\,kg/h):
+\begin{equation}
+\dot{Q} = \dot{m}\,c_p\,\Delta T
+  = \underbrace{6{,}9\,\mathrm{g/s}}_{\dot{m}}
+  \times 4{,}18\,\mathrm{kJ/(kg\cdot K)}
+  \times \Delta T
+  \approx 29\,\mathrm{W/K}\;\cdot\; \Delta T
+\label{eq:produktwasser}
+\end{equation}
+Das Produktwasser kann $\approx$29\,W/K Wärme aufnehmen.
+Eine 200-W AFM-Magnet-Verlustleistung ergibt $\Delta T \approx 7\,K$ —
+die Magnete bleiben thermisch weit unter dem kritischen Bereich
+(NdFeB: Curie-Temp.\ $\approx$310\,$^\circ$C, typischer Verlustbereich
+$\approx$80--120\,$^\circ$C).
+
+\textbf{Empfehlung:} Ja, das Produktwasser kann als Primär-Kühlwasser für
+die AFM-Magnete dienen. Zwei Bedingungen müssen erfüllt sein:
+(1)~Magnet-Verlustleistung $< 2\,$kW;
+(2)~Wärmeübertrager zwischen Produktwasser-Kreis und Magnetträger
+(Platten-Wärmeübertrager oder Microchannel, 10--30\,cm$^2$ Fläche).
+Der Vorteil: kein Zusatzkühlmittel, kein Zusatzkreis, keine Zusatzpumpe.
+Der Nachteil: das Produktwasser ist bereits
+60--70\,$^\circ$C warm — es kann den Magnet nur \textit{auf} diese
+Temperatur halten, nicht darunter kühlen (läuft der Magnet bei 90\,$^\circ$C,
+hält das Wasser ihn auf $\approx$70\,$^\circ$C, nicht unter).
+
+\fund{PEM-BZ-Wasserbilanz: arXiv 2309.14629v1 (passive Humidifizierung,
+2023); SAE J2395 (Füllnorm); ND-Fe-B-Magnet-Datenblatt (Verlustleistung
+0,1--0,3\,\% der Nennleistung bei typ. AFM-Geometrie).}
+\status{Prinzip bestätigt; konkrete Wärmeübertrager-Bemessung in Sizing-Runde.}
+
+\clearpage

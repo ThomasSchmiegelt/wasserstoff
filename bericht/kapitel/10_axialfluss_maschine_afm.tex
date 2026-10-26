@@ -1,0 +1,125 @@
+% ============================================================
+% Kapitel 10 — Axialfluss-Maschine (AFM): Auslegung, Fertigung und Montage
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Axialfluss-Maschine (AFM): Auslegung, Fertigung und Montage}
+\label{sec:afm}
+
+\emph{Basis:} $cae\_orchestrator/ema\_axial.py$ (FDM + FEM, Magnetische-Auslegung, Bandage), sowie $ema\_axial\_thermik.py$ (Kühlkreislauf) und $ema\_axial\_cad.py$ (Konstruktionsdaten). Das folgende Kapitel dokumentiert die methodische Herangehensweise und die Prototyp-1-Ergebnisse (2$\times$50\,kW PEM-Stack, 12\,500\,rpm, 800\,V DC-Bus). Alle FEM-Nachweise laufen in $cae\_orchestrator$; diese Doku referenziert die Resultate, ohne sie zu duplizieren.
+
+\subsection{Aufbau und Funktionsprinzip}
+
+Die AFM ist eine Außenläufer-Polradial-Permanentmagnetmaschine (IPM-Achse) mit folgender Struktur:
+
+\begin{itemize}
+  \item \textbf{Rotor (außen):} Stahlring (34CrNiMo6), mit axial angeordneten NdFeB-Segmenten (N42H, Magnetdicke 15\,mm), außen Stahlbandage (Schrumpfband, Dicke $t_{\text{bandage}}$).
+  \item \textbf{Stator (innen):} Laminierte Blechscheibe (35VA230, 0.35\,mm), 42 Spaltnuten, Kupferspulen (Kupfer-Lackdraht, $\varnothing$ 0.8--1.2\,mm), Harzklebstoff-Verbindung.
+  \item \textbf{Lager:} Radiales Wälzlagerpaar (6217-2RS),
+  axiale Abstützung beidseitig, Fetteinfettung für 1\,Jahr Betriebsdauer.
+  \item \textbf{Kühlkreislauf:} Zentripetalpumpe mit BZ-Produktwasser,
+  5\,L/min, Einlass 35\,$^\circ$C im Sommerbetrieb.
+  \item \textbf{Stromrichter:} Back-to-Back-Konverter, 800\,V DC-Bus, 3$\times$PWM, IGBT-Module (Siemens/Infineon, 800\,V/80\,A).
+\end{itemize}
+
+\textbf{Auslegungsparameter (Prototyp-1, Bestätigung erforderlich):}
+
+\begin{center}
+\begin{tabular}{lr}
+  $P_{\text{peak}}$ & $100$\,kW \\
+  $P_{\text{cont}}$  & $55$\,kW \\
+  $n$               & $12{,}500$\,rpm \\
+  $T_{\text{peak}}$ & $76.4$\,Nm \\
+  $T_{\text{cont}}$ & $42.0$\,Nm \\
+  $\omega$          & $1309$\,rad/s \\
+  $r_{\text{rot}}$  (außen) & $125$\,mm \\
+  $t_{\text{magnet}}$     & $15$\,mm \\
+  $t_{\text{ring}}$ (Stahl, innen) & $95$\,mm ($r_{\text{in}}=110$\,mm) \\
+  $L_{\text{rotor}}$      & $60$\,mm \\
+  $\eta$ (Annahme)       & $0.96$ \\
+\end{tabular}
+\end{center}
+
+  \textbf{Befund:} Die Zentrifugalfestigkeit des Rotors ist der bestimmende Nachweis. Der NdFeB-Magnet (N42H, $\sigma_{\text{zug,zul}}=35$\,MPa) erreicht bei $n=12{,}500$\,min$^{-1}$ eine Tangentialspannung $\sigma_{\text{zen}}\approx94$\,MPa, also $S_f=35/94\approx0{,}37$. Der Magnet \textbf{bricht} ohne Bandage bei dieser Drehzahl. Eine Stahlbandage ist daher zwingend, um die Zentrifugalkräfte aufzufangen ($\sigma_{\text{Bandage}}\leq420$\,MPa, $S_f\approx1{,}1$).
+\fund{Fundstelle: $cae\_orchestrator/ema\_axial.py$ (Bandage-FEM), $rechen/afm\_basis.py$ (Basis-Formeln, Lame-Lösung), Doku §10.3.}
+\status{Open — FEM-Nachweis (Bandage-Dicke, 1.\,Biege-Eigenfrequenz) erforderlich.}
+
+\subsection{Magnetische Auslegung}
+
+\textbf{Ansatz:} Die magnetische Auslegung erfolgt in $cae\_orchestrator$ (FDM + FDM-FEM). Folgende Resultate gelten für Prototyp-1:
+
+\begin{itemize}
+  \item \textbf{Polradial-Achse:} $p=7$ Polpaare, $\lambda=42$ Spaltnuten, $\varepsilon=0.95$ Polüberdeckung.
+  \item \textbf{Spaltfeld:} $B_{d,\text{magnet}}=1.15$\,T @ 25\,°C (NdFeB N42H), $B_{d,\text{Spalt}}=0.75$\,T @ 12.500\,rpm (nach Polflanken-Korrektur).
+  \item \textbf{Wicklungszug:} $K_w=0.955$ (Faktor-3-Wicklung),
+    \textbf{$N_{\text{Windungen}}$ per FEM in
+    \texttt{cae\_orchestrator} (nicht dupliziert).}
+\end{itemize}
+
+\subsection{Kühlkreislauf und thermische Berechnung}
+
+\textbf{Ansatz:} Produktwasser der BZ als Kühlmittel; zwei getrennte
+Kreise (Magnetring, Statorwicklung), je eine Zentripetalpumpe
+(5\,L/min Gesamt, Einlass 35\,$^\circ$C).
+
+\beob{Befund: Verlustbudget bei $P_{\mathrm{peak}}=100$\,kW und
+$\eta=0{,}96$: $\approx\,4{,}2$\,kW, davon $70\,\%$ im Stator
+(Wicklungs- und Eisenverluste), der Rest am Magnetring. Bei
+$\dot m\,c_p=(5/60){\cdot}1{,}0\,\mathrm{kg/L}\cdot4180\approx\!348$\,W/K folgt $\Delta T\approx12$\,K, also Auslass $\leq47$\,$^\circ$C.
+Bei Dauerlast (55\,kW, $\approx\,2{,}3$\,kW) nur $\Delta T\approx6{,}6$\,K.
+N42H ist bis $\approx200$\,$^{\circ}$C einsetzbar
+(Betriebstemp.-Grenze $>150$\,$^\circ$C) —
+die Kühlung bleibt im zulässigen Bereich, die Auslegungsreserve
+ist ausreichend.}
+\fund{Fundstelle: $\mathrm{rechen/afm\_calc.py}$ (thermisch),
+$cae\_orchestrator/ema\_axial\_thermik.py$ (Kühlkreislauf).}
+\status{Offen — die realen Produktwasser-Schüttelraten
+($0{,}4$--$0{,}5$\,kg/h/kWh) müssen auf der Iron-Bird-Testbank
+gemessen werden.}
+
+\subsection{Fertigung und Montage}
+
+\textbf{Rotor-Montage:}
+\begin{enumerate}
+  \item \textbf{Stahlband:} Zerspanen aus 42CrMo4-Vollmaterial
+  (Bohrung, Endflächen, Ringbreite), Wärmebehandlung
+  (Austenitisieren $840$\,°C, Öl-Einstechen) zur Zielhärte
+  (HRC 28--32, $\sigma_{\mathrm{Z,zul}} \approx 1100$\,MPa).
+  \item \textbf{Segment-Einbau:} NdFeB-Segmente (N42H) werden
+  in die Segment-Fächer des Rotorrings eingelegt; Klebeverbindung
+  (Epoxid, $>15$\,MPa Scherfestigkeit).
+  \item \textbf{Bandage:} Stahlbandage (Kaltverformungs-Band, zirkulär)
+  wird als Schrumpfring aufgewickelt; $S_f \ge 1{,}0$
+  bei $n \le 12500$\,rpm, $\sigma_{\mathrm{Bandage}} \le 420$\,MPa
+  (siehe Befund oben).
+  \item \textbf{Balance:} 2-Ebenen-Balancierung (G-Grade G2.5)
+  durch Gewichtsanlagerung oder Bohrung.
+\end{enumerate}
+
+\textbf{Stator-Montage:}
+\begin{enumerate}
+  \item \textbf{Blechpaket:} Laminierte 35VA230-Bleche (Blechdicke 0{,}35\,mm, Pakethöhe $\approx$80\,mm)
+  werden gestapelt, geklebt und gebohrt (Nuten für die Spulen).
+  \item \textbf{Spuleneinlage:} Kupfer-Lackdraht
+  ($\phi\,0.8$--$1.2$\,mm) in 42 Spaltnuten, Faktor-3-Wicklung
+  ($K_w = 0.955$); Harzklebstoff.
+  \item \textbf{Magnetische Auslegung:} FDM-FEM in
+  \texttt{cae\_orchestrator} ($p=7$, $\varepsilon=0.95$).
+\end{enumerate}
+
+\subsection{Test}
+
+\textbf{Prototyp-1-Testprogramm:}
+\begin{enumerate}
+  \item \textbf{Mechanik:} Biegungs- und Schwingungsnachweis
+  (Eigenspektren, $n_{\max}=12500$\,rpm) --- FEM in
+  \texttt{cae\_orchestrator} erforderlich.
+  \item \textbf{Thermik:} Wasserkreislauf-Test
+  (Einlass 35\,$^\circ$C, 5\,L/min, Ziel: Auslass $\le 47$\,$^\circ$C).
+  \item \textbf{Elektromagnetik:} Spannungsaufbau bei Standstill
+  und Drehzahl, Wicklungsimpendanz, Kurzschlussverhalten.
+  \item \textbf{BZ-Integration:} Produktwasser-Schüttelrate
+  ($0{,}4$--$0{,}5$\,kg/h/kWh) bei 100\,kW;
+  Magnetring-Kühlung mit BZ.
+\end{enumerate}
+
+\clearpage

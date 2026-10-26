@@ -1,0 +1,24 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Seitenlage und Lage-Stabilität
+\subsection{Seitenlage und Lage-Stabilität}
+\label{sec:seitenlage}
+
+\beob{Im Flugzeug ist die Schwerkraft-Achse \emph{keine konstante
+Grenzgröße} mehr — ein Kurvenflug von $45^\circ$ Neigung oder
+eine Sturzlage ändert die Flussrichtung des Kondensats in der
+Kathode.} Im PKW fließt das Kondensat von der Kathode
+herunter und wird kondensiert. Im Flug bei $45^\circ$
+Neigung verbleibt das Wasser teilweise \emph{im Kanal}
+und blockiert die Sauerstoff-Zufuhr — Membrane-Flooding,
+Effizienzentgang.
+
+\mess{Konsequenz: BZ muss bei $\le 45^\circ$ Neigung
+und $\le 15$\,s (typische Kurven-Phase) volle Leistung
+aufrechterhalten.} Design-Lösung: interner Drain-Modus
+(Kanal-Geometrie mit $\le 2^\circ$ Gefälle Richtung
+Kathoden-Abluft, unabhängig von Neigung), oder
+aktive Drain-Kanäle (Ventilsteuerung, $100$\,ms Antwort).
+
+\fund{arXiv 2405.06552v1 (BZ-Legierung, 2024);
+Hyundai-NEXO-BOP-Design-Doku (Drain-Kanal-Geometrie, 2019).}
+\status{Drain-Geometrie muss im Stack-Mock-up getestet werden
+(45$^\circ$-Neigung, 15\,s, $10$\,kW Last).}

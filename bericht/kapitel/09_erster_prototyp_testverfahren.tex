@@ -1,0 +1,257 @@
+% ============================================================
+% Kapitel 09 — Erster Prototyp: Testverfahren, Montagevorrichtungen und Aufbau
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Erster Prototyp: Testverfahren, Montagevorrichtungen und Aufbau}
+\label{sec:prototyp}
+
+\beob{Der erste Prototyp wird nicht als monolithischer Aufbau geprüft,
+sondern schrittweise: \emph{Einzelmessung} jedes Subsystems
+(E-Maschine, BZ-Stack, H$_2$-Speicher, Leistungselektronik,
+Halterung) auf einem separaten Prüfstand mit definiertem
+Sicherheitsabstand — erst danach \emph{Systemintegration} (Iron-Bird).
+Dieser Weg ist im DLR-Projekt BALIS (Brennstoffzellenbasierter
+Antriebsstrang für Luftfahrzeuge 1{,}5+ MW) belegt: dort werden
+BZ-System, E-Drive, Batterie und Tank jeweils in eigenen,
+getrennten \textbf{Feldern} aufgebaut und nur über eine
+\textbf{Schaltmatrix} elektrisch gekoppelt (2025 publiziert).
+Die Aufbauten der ersten Prototyp-Runde (2026--2027) orientieren
+sich an dieser Modularität.}
+\fund{DLR BALIS: DGLR 2025/630212 (Modular Test Environment);
+EUCASS 2025/399 (Multi-Stack-Kouplung); ISO 26262 / DO-178C.}
+
+\subsection{E-Maschine und Stromrichter}
+
+\textbf{Testverfahren:}
+\begin{enumerate}
+  \item \textbf{Effizienz-Map} (Back-to-Back-Dynamometer,
+    Motor + Generator als Last, 0--150\%\,Last, 1000--15000\,rpm):
+    Wirkungsgrad-Matrix $P_{\mathrm{el}}$--$n$, Verlusttrennung
+    (Laufrad-, Wicklungs-, Ummagnetisierungsverluste).
+  \item \textbf{Thermal-Run} (30\,min Dauerlast, Kühlung
+    aktiv): Abweichung $\Delta T_{\mathrm{End}}$ vs.\
+    Simulation $\le 15$\,\%.
+  \item \textbf{Wärmelauf-Charakteristik} (Kühlmittel-Nennpunkt,
+    ohne Kühlung): Grenzwerte für Flugbetrieb bei
+    $\rho_{\mathrm{Air}}(Alt)$.
+  \item \textbf{Unwucht-Justage} (G2.5 nach ISO 21940-1):
+    Restunwucht $\le 1{,}2$\,g·cm/kg bei Nenndrehzahl.
+  \item \textbf{Isolation} (1500\,V\,DC, 60\,s):
+    $R_{\mathrm{Isolation}} \ge 1$\,M$\Omega$ (IEC 60034-11).
+  \item \textbf{Schockspannung} (2500\,V, IEC 60034-18-21,
+    B-1/B-2): keine Durchschlag.
+  \item \textbf{Überlast} (150\%\,Mechanik-Dauerlast,
+    10\,min): keine thermische Zerstörung der Wicklung.
+  \item \textbf{Lebensdauer} (L10, 2--3\,Monate Dauerbetrieb
+    am Prüfstand): Endzustand $\ge 90$\,\% Effizienz
+    vs.\ Ausgang.
+\end{enumerate}
+
+\textbf{Montagevorrichtung} (Standbau, $M \approx 2$\,t):
+\begin{itemize}
+  \item Zwei-/Drei-Punkt-Feststellrahmen (statisch fest,
+    dynamisch frei): Motor im Stirnrahmen, Generator im
+    Hinterrahmen, Kupplung mit Flansch-DIN-740.
+  \item Kühlwasser-Kreislauf (20\,L/min, PTC-Vorheizung),
+    Öl-Kreislauf (Wälzlager), Hochvolt-Verzweigung
+    (Sicherungsautomat + E-Stop).
+  \item Drehmoment-Aufnehmer (Zahnkranz-Generator oder
+    Lastdrehmoment-Messkopf) als Referenz.
+  \item Schaltraum mit Stromrichtern und DC-Bus-Filter
+    (800\,V), separater Schutzbereich für Prüfrahmen.
+\end{itemize}
+\fund{DLR BALIS E-Drive-Feld: 2$\times$ Compact Dynamics
+600\,kW/500\,kW @ 17.000\,rpm, Summationsgetriebe;
+IEC 60034-18 (Isolation); ISO 21940 (Unwucht);
+SAE AS3710 (Elektroantriebskomponenten Luftfahrt).}
+\status{Testaufbau als Prototyp-1 (2027)--Voraussetzung:
+Welle, Gehäuse, Wicklung fertig — Auslegung in
+\texttt{cae\_orchestrator} abgeschlossen.}
+
+\subsection{Brennstoffzelle und BOP (H$_2$-Seite)}
+
+\textbf{Testverfahren} (drei Stufen nach BALIS/Flusys-Praxis):
+\begin{enumerate}
+  \item \textbf{Single-Cell} (50--100\,cm$^2$):
+    Polarisationskurve $U$--$i$ (0{,}5--2{,}0\,mA/cm$^2$),
+    EIS-Scan (1\,mHz--100\,kHz, $\Delta R_{\mathrm{Mem}}$-Tracking),
+    H$_2$-Crossover-Test (Membran-Integrität: $i_{\mathrm{cross}}$
+    unter 0{,}1\,mA/cm$^2$ bei Leerlauf).
+  \item \textbf{Short-Stack} (5--15 Zellen,
+    $50--100$\,kW): dynamische Lastprofile (0\,\%$\rightarrow$100\,\%
+    in 50\,ms), Start/Stop-Zyklen (800--1000), Degradationskurve
+    (500\,h) mit Zellspannungsverteilung $\sigma \le 10$\,mV
+    (Kriterium: Homogenität der Membranfeuchte).
+  \item \textbf{Full-Stack/System} (50\,kW+):
+    Effizienz-Kennlinie ($\eta_{\mathrm{el}}$ bei 10/30/50/100\,\%),
+    H$_2$-Verbrauch (kg/kWh) bei NEDC-ähnlichem Lastprofil,
+    Kaltstart-Verhalten (aus $-30^\circ$\,C, PTC-Vorbereitung),
+    Dauerlauf 5000\,h (L10-Extrapolation).
+\end{enumerate}
+
+\textbf{Montagevorrichtung} (Standbau, 3--5\,t):
+\begin{itemize}
+  \item BZ-Stack in \emph{Kühlwasser-Jacket} (Thermostat
+    40--80\,$^\circ\!\mathrm{C}$), mit Abgaskanal und Ablaufventilen
+    (Kondensat-Ableitung, §2.8).
+  \item Kompressor-Einheit (Zentrifugal oder Twin-Screw, §8.1)
+    mit Bypass-Ventil und Luftrückführung (Recirculation-Modus
+    vs.\ Purgierung).
+  \item H$_2$-Versorgung: 350/700\,bar-Zylinder $\rightarrow$
+    Reduzierventil $\rightarrow$ Massendurchflussmessung
+    (Coriolis, Genauigkeit $\pm 2$\,\% bei $\ge 1$\,g/s).
+  \item Sicherheit: H$_2$-Sensoren (SIL-2, 5\,ppm
+    Abgrenzung), \emph{SIL-2}-Not-Aus (Druck, Temperatur,
+    Gas), H$_2$-Leck-Detektor (UL-2594 / DIN 28467).
+  \item DAQ (LabVIEW / National Instruments cDAQ): 32 Kanäle
+    (Spannung, Strom, T, p, m), 20\,MHz, Trigger $100\,\mu\mathrm{s}$
+    (Spannungs-Einstürze erfassen).
+\end{itemize}
+\fund{Flusys (Single-Cell, Short-Stack, Full-Stack-Bench);
+DLR BALIS Fuel-Cell-Feld (12 $\times$ PowerCell PS-100,
+$120$\,kW/gross, 2s6p, 2025); SAE J2578 (PEMFC-Erzeugnisse);
+SAE J2552 (Kaltstart).}
+\status{Single-Cell-Standbau im Projektplan; Short-Stack
+wird aus dem 20-Pax-BZ-Design abgeleitet.}
+
+\subsection{H$_2$-Speicher: Tank und TPRD}
+
+\textbf{Zerspanungs- und Dichtigkeitsversuche} (SAE J2395,
+ISO 11439-3):
+\begin{enumerate}
+  \item \textbf{Hydrostatischer Zerstörungstest}:
+    $p_{\mathrm{Burst}} \ge 2{,}0\,\times$ NWP (Type-IV)
+    NWP = 700\,bar $\Rightarrow$
+    $p_{\mathrm{Burst,min}} = 1400$\,bar.
+  \item \textbf{Druckzyklen} (2.5: 4.5):
+    20.000 Zyklen bei 350$\rightarrow$700\,bar,
+    danach $p_{\mathrm{Burst}} \ge 80\,\%$ des Wertes
+    nach dem 2. Zyklen-Block (NHTSA §5.1.2.1).
+  \item \textbf{Feuer-Test} (lokalisiert, 10\,min,
+    dann \emph{total} Feuer): TPRD muss $\Delta p \le 1$\,MPa
+    (Druckabfall) innerhalb der Testzeit sicherstellen,
+    kein Durchschlag. (SAE J2395 §6.2.5 / ISO 11439 §8.)
+  \item \textbf{Prall-Test} (22,2\,kg Stahlkugeln,
+    100\,m/s auf Kugel, 15\,m/s auf Zylinder):
+    keine Deformation, Dichtigkeit $\le 1$\,cc/min.
+\end{enumerate}
+
+\textbf{Montagevorrichtung}: Explosionsgeschützter
+Prüfraum (8 $\times$ 4 $\times$ 4\,m, Schall-/Schutzdach
+$\ge 10$\,m), Druckzylinder mit Hochdruckpumpe (700\,bar/
+$\ge 100$\,L/min), TPRD-Testbank mit separatem
+Prüfkreis und Druckschaltern (SIL-2), Kamera (100\,fps,
+H$_2$-Flammen) und Infrarot-Kamera
+(FLIR, $\lambda = 2{,}5\,\mu$m H$_2$-Flammenspektren).
+\fund{SAE J2395 (2018); ISO 11439-3 (2020); EASA RMT.0728;
+NHTSA FMVSS Part 571 (2024); DOT/ROSAP 62645 (Praktik)
+\status{Zerstörungsversuche extern (z.\,B. TÜV/MTU),
+Prüfberichte als Zulassungs-Befund.}}
+
+\subsection{Elektronik und Leistungselektronik}
+
+\begin{itemize}
+  \item \textbf{Funktionaltest}: 800\,V DC-Bus,
+    Spannungsschwankung $\pm 3$\,\% bei Lastwechsel
+    $10/70/100$\,\% (Haltung $\le 100$\,ms),
+    Kurzschluss-reaktion $\le 5$\,ms (Strombegrenzung
+    $> 2$\,In), thermisches Verhalten (30\,min
+    Dauerlast, $T_{\mathrm{Kl.}} \le 75$\,$^\circ\!\mathrm{C}$).
+  \item \textbf{EMV} (DIB 30 / EASA CS-25 Annex Q):
+    Störaussendung (30\,MHz--3\,GHz), Störfestigkeit
+    (Burst 1\,kV, ESD 8\,kV, EFT 3\,kV).
+  \item \textbf{Isolationswiderstand} (IEC 60664,
+    1500\,V\,DC, 60\,s, $\ge 100$\,M$\Omega$):
+    DC-Linke, Steuerleiter (CAN, LVDS) vs.\ Chassis.
+  \item \textbf{Klimaschleusen} (IEC 60068): $-45^\circ$\,C
+    bis $+85^\circ$\,C (Kühlwasser-Voraussetzung),
+    \emph{thermischer Schock} 100 Zyklen,
+    \emph{Vibration} (MIL-STD-810H Method 513,
+    0{,}045\,g\,rms bei 0--200\,Hz — 20-Pax-Flugzeug).
+  \item \textbf{HIL-Test} (Hardware-in-the-Loop, dSPACE
+    SCALEXIO): Regler-Code auf Ziel-Controller,
+    Sensor-Fehler-Injektion (CAN-Bus-Sim.),
+    sicherer Zustand (SOI) bei 10-facher
+    Störungs-sequenz (ISO 26262 ASIL-D,
+    $P_{\mathrm{failure}} < 10^{-9}$/h).
+\end{itemize}
+\fund{IEC 60034 (E-Maschinen-Isolation); IEC 60664
+(Steuerleitungen); IEC 60068-2 (Klima);
+ISO 26262 (Funktional-Sicherheit, ASIL-D für
+Not-Aus-Regelung); MIL-STD-810H (Vibration).}
+\status{EMV-Messung extern (z.\,B. TÜV oder FES),
+HIL-Aufbau im Projekt (dSPACE ab ~€50\,k).}
+
+\subsection{Halterungen und Befestigungen}
+
+\begin{enumerate}
+  \item \textbf{Statische Last (Ultimate)}:
+    2$\times$ Design-Last (CS-25.337: 1{,}5$\times$ Design-Last,
+    3-sec-Haltung). BZ-Stack: 10\,kg $\times$ 5\,g $\times$
+    2{,}5 = 125\,kg (vertikal) $\times$ 3\,sec.
+    Welle/Halterung: 200\,kg (horizontal) $\times$ 3\,sec.
+    Tank: 40\,kg $\times$ 5\,g $\times$ 2{,}5 = 500\,kg.
+    \emph{Kriterium}: keine Plastische Verformung,
+    $U_{\mathrm{Ult}} \le U_{\mathrm{Design}} \times 1{,}1$.
+  \item \textbf{Fatigue} (DIN-FC-7118 / FAA-HS-8385475):
+    100 Zyklen bei Design-Last, 1$\times$ Ultimate,
+    anschließend 5$\times$ Design-Last (Bypass).
+    \emph{Kriterium}: keine Rissbildung (Visuelle +
+    Fluoreszenz-Penetrant), $U_{\mathrm{End}} \le 1{,}05\,U_{\mathrm{Design}}$.
+  \item \textbf{Unfester-Bolzen} (Loose-Bolt-Test,
+    FAA-HS-8385475): 100 Zyklen bei 5$\times$
+    Design-Vibration (0--200\,Hz), keine
+    Schraubverbindung-Loose (Vortragsmoment-Erkennung).
+  \item \textbf{Vibration} (0--200\,Hz Sweep,
+    0{,}045\,g\,rms, 20\,min pro Achse):
+    Schwingungs-Response-Funktion $H(f)$ messbar,
+    keine Resonanz innerhalb des 0--200\,Hz-Fensters
+    ($U_{\mathrm{max}} \le U_{\mathrm{zul}}$).
+\end{enumerate}
+
+\textbf{Montagevorrichtung}: Schwingungs-Prüfstand
+(Shaker 10\,kN, 0--600\,Hz, EMD-Magnet) mit
+$\mathbf{(x,y,z)}$-Aufnahme (3-Achsen-Transducern)
+und hochfrequenter DAQ (20\,kHz, 16\,Bit),
+\emph{Lastzelle} (5- oder 7-Komponenten, $p$-Kalibrierung
+$\pm 1$\,\%) als Referenz, \emph{Spannungsdehnungs-
+Messtechnik} (16 Kanäle, 1/4-Brücke, $140\,\mu\mathrm{m}$/g,
+Vorsatz $\le 10$\,\% von $140\,\mu\mathrm{m}$),
+\emph{Loose-Bolt-Kontrolle} (Piezo-Akustik,
+\texttt{S}$_{100}\,\mu\mathrm{s}$) nach jedem Zyklus.
+\fund{FAA-HS-8385475-2 (Loose-Bolt);
+DIN-FC-7118 (Fatigue-Struktur);
+CS-25.337 (Ultimate-Belastung);
+MIL-STD-810H (Vibration);
+SAE AS6110 (Composite-Structure).}
+\status{Vibrationstest am Prototyp-1 (2027),
+Loose-Bolt-Kriterium als Zulassungsvoraussetzung.}
+
+\subsection{Systemtest: Iron-Bird (End-Integration)}
+
+Der Iron-Bird-Test (End-Integration, 3--6\,Monate)
+kombiniert E-Maschine, BZ, Tank, Stromrichter und
+Halterung. \textbf{Lastprofile} (20-Pax,
+1000\,km, 250\,kt, 10.000\,ft):
+\begin{itemize}
+  \item \emph{Start}: 120\,s, $P = 1{,}5\,P_{\mathrm{Nenn}}$ (Ramp-up, BZ + Batterie)
+  \item \emph{Klettern}: 25\,min, $P = 1{,}2\,P_{\mathrm{Nenn}}$, $V = 200$\,kt
+  \item \emph{Reiseflug}: 45\,min, $P = 10$\,kW (Kreuzflug), $V = 250$\,kt
+  \item \emph{Klimatisierung}: konstant 22\,$^\circ\!\mathrm{C}$ (Kühlwasser-Kreislauf)
+  \item \emph{Landung}: 90\,s, $P = 1{,}2\,P_{\mathrm{Nenn}}$ (Batterie-Peak)
+\end{itemize}
+\textbf{Kriterien} (Zulassung): $H_2$-Verbrauch $\le 1{,}2$\,kg/kWh,
+$T_{\mathrm{BZ}}$ im Fenster $40--70$\,$^\circ\!\mathrm{C}$ über die
+5000\,h-Dauer, \emph{keine} H$_2$-Leckage ($\le 1$\,ppm/s
+Tank), \emph{keine} Vibration in der Halterung
+($\le 2$\,mm RMS bei 100\,Hz), \emph{keine}
+elektrische Kurzschlüsse (800\,V-Bus), \emph{keine}
+thermische Überlastung ($T_{\mathrm{Kl.}} \le 75$\,$^\circ\!\mathrm{C}$).
+\fund{EASA CS-23 §23.65 (Battery), SAE J2552 (Kaltstart),
+SAE J2578 (PEMFC), CS-25.337 (Load).}
+\status{Iron-Bird-Prototyp-1 (2028)--Voraussetzungen:
+alle Einzelprüfungen bestanden,
+Batteriesimulation (AVL 1250\,A/825\,kW oder äquivalent),
+H$_2$-Infrastruktur am Boden (700\,bar-Pumpe, 50\,L/min).}
+
+\clearpage

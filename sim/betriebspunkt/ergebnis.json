@@ -1,0 +1,366 @@
+{
+ "boden": {
+  "fall": "boden",
+  "beschreibung": "ISA Boden 15 °C",
+  "i_A_cm2": 1.0,
+  "p_kathode_bar": 2.2,
+  "umgebung": {
+   "T_C": 15.0,
+   "p_bar": 1.01325,
+   "rh": 0.6
+  },
+  "stack": {
+   "I_A": 280.0,
+   "U_zelle_V": 0.7197188880382493,
+   "U_stack_V": 179.92972200956234,
+   "P_el_kW": 50.38032216267745,
+   "eta_LHV": 0.5739385072075354,
+   "Q_waerme_kW": 37.399677837322535,
+   "m_kuehl_kg_s": 0.9869359429293448,
+   "E_rev_V": 1.1825442252505318
+  },
+  "gase": {
+   "m_luft_g_s": 50.144438591676426,
+   "m_h2_g_h": 2632.6993833238325,
+   "m_h2_g_s": 0.7313053842566202,
+   "m_wasser_prod_kg_h": 23.525833031041092,
+   "m_befeuchter_kg_h": 7.425323057416804
+  },
+  "luftkette": {
+   "T_umg_C": 15.0,
+   "p_umg_bar": 1.01325,
+   "druckverhaeltnis": 2.26992351344683,
+   "T_nach_verdichter_C": 123.63827470512115,
+   "P_verdichter_kW": 5.95091665340207,
+   "Q_llk_kW": 2.7031094779749902,
+   "T_stack_ein_C": 70.0,
+   "rh_ein": 0.5,
+   "taupunkt_ein_C": 54.78783460163835,
+   "T_stack_aus_C": 80.0,
+   "rh_aus_rechn": 1.1086659337479912,
+   "taupunkt_aus_C": 82.57039198158216,
+   "wasser_fluessig_aus_kg_h": 4.024409992868932,
+   "Q_gemisch_erwaermung_W": 574.8883740334473,
+   "x_o2_aus": 0.08869049912180266,
+   "x_h2o_aus": 0.24200315667022596
+  },
+  "kanal": {
+   "v_m_s": 4.833574144292818,
+   "Re": 290.64264840511345,
+   "d_h_mm": 0.5714285714285715,
+   "rho_kg_m3": 2.173348496041161,
+   "mu_Pa_s": 2.065381890716631e-05,
+   "fRe": 65.506670592,
+   "dp_kanal_kPa": 2.803873457363515,
+   "Q_zelle_l_min": 5.800288973151381,
+   "L_hyd_mm": 8.304075668717529,
+   "L_therm_mm": 5.8958937247894445,
+   "alpha_th_m2_s": 1.3585749246666686e-05,
+   "h_konv_W_m2K": 230.5685381281975,
+   "Pr": 0.71
+  },
+  "membran": {
+   "dp_anode_kathode_ein_kPa": 19.99999999999997,
+   "dp_anode_kathode_aus_kPa": 17.803873457363515,
+   "a_wasser_kathode_ein": 0.32905298797304255,
+   "a_wasser_kathode_aus": 1.0,
+   "T_C": 80.0
+  },
+  "annahmen": {
+   "lambda_kathode": 2.0,
+   "lambda_anode": 1.5,
+   "p_kathode_ein_bar": 2.2,
+   "p_anode_ein_bar": 2.4,
+   "t_luft_ein_C": 70.0,
+   "rh_luft_ein": 0.5,
+   "t_kuehl_ein_C": 70.0,
+   "t_kuehl_aus_C": 80.0,
+   "t_stack_C": 80.0,
+   "eta_verdichter_is": 0.7,
+   "eta_verdichter_mech": 0.92,
+   "dp_llk_befeuchter_bar": 0.1,
+   "i0_kalibriert_A_cm2": 4.323931228413579e-06,
+   "pol": {
+    "b_V_dec": 0.07,
+    "i0_A_cm2": 4.323931228413579e-06,
+    "r_ohm_cm2": 0.06,
+    "i_lim_A_cm2": 2.2,
+    "c_trans_V": 0.045,
+    "i_x_A_cm2": 0.002
+   }
+  }
+ },
+ "heiss": {
+  "fall": "heiss",
+  "beschreibung": "Heisstag Boden 40 °C",
+  "i_A_cm2": 1.0,
+  "p_kathode_bar": 2.2,
+  "umgebung": {
+   "T_C": 40.0,
+   "p_bar": 1.01325,
+   "rh": 0.4
+  },
+  "stack": {
+   "I_A": 280.0,
+   "U_zelle_V": 0.7197188880382493,
+   "U_stack_V": 179.92972200956234,
+   "P_el_kW": 50.38032216267745,
+   "eta_LHV": 0.5739385072075354,
+   "Q_waerme_kW": 37.399677837322535,
+   "m_kuehl_kg_s": 0.9869359429293448,
+   "E_rev_V": 1.1825442252505318
+  },
+  "gase": {
+   "m_luft_g_s": 50.144438591676426,
+   "m_h2_g_h": 2632.6993833238325,
+   "m_h2_g_s": 0.7313053842566202,
+   "m_wasser_prod_kg_h": 23.525833031041092,
+   "m_befeuchter_kg_h": 5.199872049167214
+  },
+  "luftkette": {
+   "T_umg_C": 40.0,
+   "p_umg_bar": 1.01325,
+   "druckverhaeltnis": 2.26992351344683,
+   "T_nach_verdichter_C": 158.06377138264338,
+   "P_verdichter_kW": 6.467220371378998,
+   "Q_llk_kW": 4.437987918129634,
+   "T_stack_ein_C": 70.0,
+   "rh_ein": 0.5,
+   "taupunkt_ein_C": 54.78783460163835,
+   "T_stack_aus_C": 80.0,
+   "rh_aus_rechn": 1.1086659337479912,
+   "taupunkt_aus_C": 82.57039198158216,
+   "wasser_fluessig_aus_kg_h": 4.024409992868932,
+   "Q_gemisch_erwaermung_W": 574.8883740334473,
+   "x_o2_aus": 0.08869049912180266,
+   "x_h2o_aus": 0.24200315667022596
+  },
+  "kanal": {
+   "v_m_s": 4.833574144292818,
+   "Re": 290.64264840511345,
+   "d_h_mm": 0.5714285714285715,
+   "rho_kg_m3": 2.173348496041161,
+   "mu_Pa_s": 2.065381890716631e-05,
+   "fRe": 65.506670592,
+   "dp_kanal_kPa": 2.803873457363515,
+   "Q_zelle_l_min": 5.800288973151381,
+   "L_hyd_mm": 8.304075668717529,
+   "L_therm_mm": 5.8958937247894445,
+   "alpha_th_m2_s": 1.3585749246666686e-05,
+   "h_konv_W_m2K": 230.5685381281975,
+   "Pr": 0.71
+  },
+  "membran": {
+   "dp_anode_kathode_ein_kPa": 19.99999999999997,
+   "dp_anode_kathode_aus_kPa": 17.803873457363515,
+   "a_wasser_kathode_ein": 0.32905298797304255,
+   "a_wasser_kathode_aus": 1.0,
+   "T_C": 80.0
+  },
+  "annahmen": {
+   "lambda_kathode": 2.0,
+   "lambda_anode": 1.5,
+   "p_kathode_ein_bar": 2.2,
+   "p_anode_ein_bar": 2.4,
+   "t_luft_ein_C": 70.0,
+   "rh_luft_ein": 0.5,
+   "t_kuehl_ein_C": 70.0,
+   "t_kuehl_aus_C": 80.0,
+   "t_stack_C": 80.0,
+   "eta_verdichter_is": 0.7,
+   "eta_verdichter_mech": 0.92,
+   "dp_llk_befeuchter_bar": 0.1,
+   "i0_kalibriert_A_cm2": 4.323931228413579e-06,
+   "pol": {
+    "b_V_dec": 0.07,
+    "i0_A_cm2": 4.323931228413579e-06,
+    "r_ohm_cm2": 0.06,
+    "i_lim_A_cm2": 2.2,
+    "c_trans_V": 0.045,
+    "i_x_A_cm2": 0.002
+   }
+  }
+ },
+ "fl100": {
+  "fall": "fl100",
+  "beschreibung": "FL100 (3048 m), ISA",
+  "i_A_cm2": 1.0,
+  "p_kathode_bar": 2.2,
+  "umgebung": {
+   "T_C": -4.810000000000002,
+   "p_bar": 0.697,
+   "rh": 0.3
+  },
+  "stack": {
+   "I_A": 280.0,
+   "U_zelle_V": 0.7197188880382493,
+   "U_stack_V": 179.92972200956234,
+   "P_el_kW": 50.38032216267745,
+   "eta_LHV": 0.5739385072075354,
+   "Q_waerme_kW": 37.399677837322535,
+   "m_kuehl_kg_s": 0.9869359429293448,
+   "E_rev_V": 1.1825442252505318
+  },
+  "gase": {
+   "m_luft_g_s": 50.144438591676426,
+   "m_h2_g_h": 2632.6993833238325,
+   "m_h2_g_s": 0.7313053842566202,
+   "m_wasser_prod_kg_h": 23.525833031041092,
+   "m_befeuchter_kg_h": 8.373031074060629
+  },
+  "luftkette": {
+   "T_umg_C": -4.810000000000002,
+   "p_umg_bar": 0.697,
+   "druckverhaeltnis": 3.299856527977045,
+   "T_nach_verdichter_C": 151.0209926636495,
+   "P_verdichter_kW": 8.536008620123765,
+   "Q_llk_kW": 4.083065952215334,
+   "T_stack_ein_C": 70.0,
+   "rh_ein": 0.5,
+   "taupunkt_ein_C": 54.78783460163835,
+   "T_stack_aus_C": 80.0,
+   "rh_aus_rechn": 1.1086659337479912,
+   "taupunkt_aus_C": 82.57039198158216,
+   "wasser_fluessig_aus_kg_h": 4.024409992868932,
+   "Q_gemisch_erwaermung_W": 574.8883740334473,
+   "x_o2_aus": 0.08869049912180266,
+   "x_h2o_aus": 0.24200315667022596
+  },
+  "kanal": {
+   "v_m_s": 4.833574144292818,
+   "Re": 290.64264840511345,
+   "d_h_mm": 0.5714285714285715,
+   "rho_kg_m3": 2.173348496041161,
+   "mu_Pa_s": 2.065381890716631e-05,
+   "fRe": 65.506670592,
+   "dp_kanal_kPa": 2.803873457363515,
+   "Q_zelle_l_min": 5.800288973151381,
+   "L_hyd_mm": 8.304075668717529,
+   "L_therm_mm": 5.8958937247894445,
+   "alpha_th_m2_s": 1.3585749246666686e-05,
+   "h_konv_W_m2K": 230.5685381281975,
+   "Pr": 0.71
+  },
+  "membran": {
+   "dp_anode_kathode_ein_kPa": 19.99999999999997,
+   "dp_anode_kathode_aus_kPa": 17.803873457363515,
+   "a_wasser_kathode_ein": 0.32905298797304255,
+   "a_wasser_kathode_aus": 1.0,
+   "T_C": 80.0
+  },
+  "annahmen": {
+   "lambda_kathode": 2.0,
+   "lambda_anode": 1.5,
+   "p_kathode_ein_bar": 2.2,
+   "p_anode_ein_bar": 2.4,
+   "t_luft_ein_C": 70.0,
+   "rh_luft_ein": 0.5,
+   "t_kuehl_ein_C": 70.0,
+   "t_kuehl_aus_C": 80.0,
+   "t_stack_C": 80.0,
+   "eta_verdichter_is": 0.7,
+   "eta_verdichter_mech": 0.92,
+   "dp_llk_befeuchter_bar": 0.1,
+   "i0_kalibriert_A_cm2": 4.323931228413579e-06,
+   "pol": {
+    "b_V_dec": 0.07,
+    "i0_A_cm2": 4.323931228413579e-06,
+    "r_ohm_cm2": 0.06,
+    "i_lim_A_cm2": 2.2,
+    "c_trans_V": 0.045,
+    "i_x_A_cm2": 0.002
+   }
+  }
+ },
+ "fl250": {
+  "fall": "fl250",
+  "beschreibung": "FL250 (7620 m), ISA",
+  "i_A_cm2": 1.0,
+  "p_kathode_bar": 2.2,
+  "umgebung": {
+   "T_C": -34.52999999999997,
+   "p_bar": 0.376,
+   "rh": 0.1
+  },
+  "stack": {
+   "I_A": 280.0,
+   "U_zelle_V": 0.7197188880382493,
+   "U_stack_V": 179.92972200956234,
+   "P_el_kW": 50.38032216267745,
+   "eta_LHV": 0.5739385072075354,
+   "Q_waerme_kW": 37.399677837322535,
+   "m_kuehl_kg_s": 0.9869359429293448,
+   "E_rev_V": 1.1825442252505318
+  },
+  "gase": {
+   "m_luft_g_s": 50.144438591676426,
+   "m_h2_g_h": 2632.6993833238325,
+   "m_h2_g_s": 0.7313053842566202,
+   "m_wasser_prod_kg_h": 23.525833031041092,
+   "m_befeuchter_kg_h": 8.563735271419171
+  },
+  "luftkette": {
+   "T_umg_C": -34.52999999999997,
+   "p_umg_bar": 0.376,
+   "druckverhaeltnis": 6.117021276595746,
+   "T_nach_verdichter_C": 196.5032704386544,
+   "P_verdichter_kW": 12.655390011256522,
+   "Q_llk_kW": 6.3751526535381275,
+   "T_stack_ein_C": 70.0,
+   "rh_ein": 0.5,
+   "taupunkt_ein_C": 54.78783460163835,
+   "T_stack_aus_C": 80.0,
+   "rh_aus_rechn": 1.1086659337479912,
+   "taupunkt_aus_C": 82.57039198158216,
+   "wasser_fluessig_aus_kg_h": 4.024409992868932,
+   "Q_gemisch_erwaermung_W": 574.8883740334473,
+   "x_o2_aus": 0.08869049912180266,
+   "x_h2o_aus": 0.24200315667022596
+  },
+  "kanal": {
+   "v_m_s": 4.833574144292818,
+   "Re": 290.64264840511345,
+   "d_h_mm": 0.5714285714285715,
+   "rho_kg_m3": 2.173348496041161,
+   "mu_Pa_s": 2.065381890716631e-05,
+   "fRe": 65.506670592,
+   "dp_kanal_kPa": 2.803873457363515,
+   "Q_zelle_l_min": 5.800288973151381,
+   "L_hyd_mm": 8.304075668717529,
+   "L_therm_mm": 5.8958937247894445,
+   "alpha_th_m2_s": 1.3585749246666686e-05,
+   "h_konv_W_m2K": 230.5685381281975,
+   "Pr": 0.71
+  },
+  "membran": {
+   "dp_anode_kathode_ein_kPa": 19.99999999999997,
+   "dp_anode_kathode_aus_kPa": 17.803873457363515,
+   "a_wasser_kathode_ein": 0.32905298797304255,
+   "a_wasser_kathode_aus": 1.0,
+   "T_C": 80.0
+  },
+  "annahmen": {
+   "lambda_kathode": 2.0,
+   "lambda_anode": 1.5,
+   "p_kathode_ein_bar": 2.2,
+   "p_anode_ein_bar": 2.4,
+   "t_luft_ein_C": 70.0,
+   "rh_luft_ein": 0.5,
+   "t_kuehl_ein_C": 70.0,
+   "t_kuehl_aus_C": 80.0,
+   "t_stack_C": 80.0,
+   "eta_verdichter_is": 0.7,
+   "eta_verdichter_mech": 0.92,
+   "dp_llk_befeuchter_bar": 0.1,
+   "i0_kalibriert_A_cm2": 4.323931228413579e-06,
+   "pol": {
+    "b_V_dec": 0.07,
+    "i0_A_cm2": 4.323931228413579e-06,
+    "r_ohm_cm2": 0.06,
+    "i_lim_A_cm2": 2.2,
+    "c_trans_V": 0.045,
+    "i_x_A_cm2": 0.002
+   }
+  }
+ }
+}

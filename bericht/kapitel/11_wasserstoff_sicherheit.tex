@@ -1,0 +1,133 @@
+% ============================================================
+% Kapitel 11 — Wasserstoff-Sicherheit im Luftfahrtbetrieb
+% übernommen aus entwurf/paper_bz_flugbetrieb.tex (V0.4)
+% ============================================================
+\section{Wasserstoff-Sicherheit im Luftfahrtbetrieb}\label{sec:sicher}
+
+\textbf{Einordnung:} Dieses Paper behandelt Gaswasserstoff (Type-IV, 700\,bar)
+als Brennstoff der PEM-Brennstoffzelle. Die Sicherheitsphilosophie des Systems
+ist keine Einzel-Groesse, sondern eine \textbf{multilayer-Architektur}:
+Detektion, Abspaltung, Druckschutz und Containment wirken zusammen.
+Genau so strukturieren die aktuellen EASA- und FAA-Roadmaps (beide 12/2024)
+den zertifikatsrechtlichen Nachweis (fail-operational design, votierte Sensorik).
+
+\subsection{Regulatorische Lage und Zertifikatsgrenzen}\label{sub:sicher-reg}
+\textbf{Stand:} Ein zertifiziertes FCS-Hauptantriebsflugzeug existiert
+noch nicht (Okt.\,2026). Die EASA-Fast-Track-Route (AD 2026-07-001)
+erlaubt Test- und Demonstrationsflüge — kein vollständiges Zertifikat.
+Auslegung und Nachweis stützen sich auf folgende Referenzstandards:
+\begin{itemize}
+  \item AS 6858 / ED-245 (2017, reaff.\,2020): gas-H$_2$-PEM-FCS an
+  größeren Verkehrsflugzeugen (APS, Galley, ESS) — means of compliance.
+  \item SAE AIR 7765 / ER-20 (2019): H$_2$/FCS airborne — hazards, mitigations.
+  \item ISO/TC 197: ISO 19880-6/7 (Gase H$_2$ — Tank, Verschraubung,
+  O-Ringe), ISO 14687 (Qualität), ISO 19881 (Kfz-Container).
+  \item SAE J 2601 / J 2719: FCS-Installation, Qualitätsnachweis.
+  \item NFPA 2 / NFPA 55: Hydrogen Technology Code — Detektion, Bunker,
+  Abschalt-Treppung (10\,\% / 25\,\% / 100\,\% LFL).
+  \item EN 17128: EU-Betankungsnorm (EASA-Referenz der Fast-Track-Route),
+  an den Bodenstationen und Bordanschlüssen.
+\end{itemize}
+\textbf{Fazit für dieses Projekt:} Für ein 20-Pax-Flugzeug mit FCS-Main
+Propulsion existiert \textbf{kein fertiger CS}; der Weg ist Pre-Application
+bzw.\,IPC bei EASA, mit AS 6858 / ED-245 als nachweisbare
+Konformitäts-Referenz und AIR 7765 für die Gefährdungsanalyse.
+\subsection{Sicherheitsrelevante Grenz- und Grenzwerte}\label{sub:sicher-gew}
+\begin{itemize}
+  \item \textbf{Flammbereich:} 4\,--\,75 vol.\-\% H$_2$ in Luft (Kerosin: 0{,}7\,--\,6 vol.\-\%) —
+  ein mehr als zehnmal breiteres Entzündungsfenster
+  (FAA-Roadmap 12/2024, S.~7).
+  \item \textbf{Mindestante Zündenergie:} \textasciitilde 0{,}02\,mJ — ein Bruchteil
+  der von Benzin ($\approx$ 0{,}2\,mJ); statische Entladung genügt.
+  \item \textbf{Abschalt-Treppung (NFPA 2/55):} 10\,\% LFL (0{,}4 vol.\-%)
+  Warnung; 25\,\% LFL (1{,}0 vol.\-%) automatische Abschaltung;
+  100\,\% LFL (4 vol.\-%) kritischer Zustand. Votierte (2oo3) Sensorik
+  verhindert Fehlalarme durch CO/Feuchte.
+  \item \textbf{Tankleck-Grenzwert (EASA Fast-Track AD):} $<1$\,mg/s
+  (0{,}001\,g/s) — sehr strenger Leckbudget-Wert für Demonstrationsflug.
+\end{itemize}
+\subsection{Sicherheitsrelevante Problemfelder}\label{sub:sicher-prob}
+Auswertung der HIAD-2-\textsc{D}-Datenbank (628 dokumentierte H$_2$-Vorfälle,
+Review 2025) und der FAA-/ICAO-Roadmap 2024:
+\begin{itemize}
+  \item \textbf{Technische Fehler:} 23\,\% — Tank- und Fitting-Versagen,
+  Druckentlastung, Perlecks.
+  \item \textbf{Bedienfehler:} 19\,\% — Betankung, Vent-Handling.
+  \item \textbf{Organisation:} 18\,\% — SOP- und Wartungslücken.
+\end{itemize}
+\textbf{Mechanismen in der Luft:}
+\begin{itemize}
+  \item \textbf{Innigkeits- und Schleichlecks:} H$_2$ diffundiert
+  durch CFK-Verbund und Dichtungen — unsichtbar, geruchlos,
+  Ansammlung in Bodenraum und Kabinen.
+  \item \textbf{Wasserstoffversprödung:} betrifft harte Legierungen
+ (34CrNiMo6, 42CrMo4, Titan): Rissbildung und Sprödigkeit.
+  \item \textbf{Rückzündung (Flashback):} sehr hohe Flammengeschwindigkeit
+  ($\approx$ 3\,m/s), Zündung in Fitting-Flanken, Rückzündung
+  bis in den Tank.
+  \item \textbf{Tank-Versagen:} 700\,bar $\to$ Bruch → Energie-
+  Fragmente; Venting muss gerichtet und kontrolliert sein.
+  \item \textbf{Ersticken (Asphyxiation):} H$_2$ verdrängt O2
+  in geschlossenen Kabinen; 100 vol.\%-H$_2$ $\Rightarrow$ 0 vol.\%-O2,
+  Bewusstlosigkeit ohne Warnsymptom (kein CO).
+  \item \textbf{FCS-intern:} H$_2$-Crossover durch die PEM-Membran
+  auf der Kathoden-Seite (explosionsfähiges Gemisch), Membran-Leck.
+  \item \textbf{Brandbekämpfung:} H$_2$-Flamme bei Tageslicht unsichtbar;
+  Löscher wirken nicht gegen die Leck-Quelle — erst Quelle (Ventil,
+  Zufuhr) unterbrechen.
+\end{itemize}
+\subsection{Abschalt- und Sicherheitsvorrichtungen (Stand der Technik)}
+\label{sub:sicher-abschalt}
+\textbf{Gaswasserstoff (700\,bar) — Kette von der Tank-
+Außenseite bis zur Membran:}\newline
+\begin{enumerate}
+  \item \textbf{Tank-Absperrventil (MTV):} motorisch, elektrisch +
+  manuell, fail-close, direkt am Tank-Auslauf.
+  \item \textbf{Solenoid-Abschaltventile} (2-Wege, fail-close) vor
+  der FCS und an jeder Zweigeleitung; SIL-2-Nachweis (IEC 61508).
+  \item \textbf{Rückschlagventile} (non-return) am Tank-
+  Ausläufer und am FCS-Auslass — verhindern Rückfluss.
+  \item \textbf{Druckentlastung:} PRV am Tank und am Manifold,
+  dahinter Safety-Scheibe als letzte Stufe (Bruch bei 1{,}5-
+  fachen des Betriebsdrucks); Ventöffnung gerichtet nach außen.
+  \item \textbf{N$_2$-Purge-System:} vor und nach jeder Abschaltung
+  30--60\,s, H$_2$ aus allen Leitungen verdrängt — Flush des
+  Manifold-Kreises unter Überdruck mit Druckluft.
+  \item \textbf{Sensorik:} 2oo3-Stimmung (2 von 3 Sensoren) mit
+  elektrochemischen H$_2$-Sensoren (Antwort $<$ 15\,s ab 10\,\% LFL)
+  am Tank, am Manifold, an der FCS-Kathode und im Kabinenbodenraum;
+  Warnstufe 10\,\% LFL, Abschaltstufe 25\,\% LFL.
+  \item \textbf{Trigger-Logik der Abschaltung:} Sensor 25\,\% LFL
+  (2oo3), H$_2$-Crossover an der Kathode, Membran-Leck (EIS),
+  N$_2$-Spurdruck unter Grenzwert, Überdruck am Manifold,
+  Ventilationsausfall — jede der Bedingungen schaltet ab.
+\end{enumerate}
+\textbf{FCS-interne Abschaltungen:}
+\begin{itemize}
+  \item H$_2$-Crossover-Detektion (O2 an Kathode, H$_2$ im Anodenabgas),
+  \item Membran-EIS: Abweichung $>20\,\%$ Warnung, $>50\,\%$ Abschaltung
+  (B-TP-001),
+  \item Stromgrenzen: Über- und Unterstrom-Abbruch (BMS, 2oo3),
+  \item Stack-Temperatur: Warnung $>90\,$°C, Abschaltung $>110\,$°C.
+\end{itemize}
+\subsection{Konsequenzen für dieses Projekt}
+Für das vorliegende Flugzeug (20 Pax, PEM-BZ, Gaswasserstoff 700\,bar,
+SFEER-Kugelspeicher) ergeben sich folgende Forderungen:
+\begin{itemize}
+  \item \textbf{Material:} H$_2$-feuchte Bauteile aus 316L / Inconel 625;
+  harte Legierungen (34CrNiMo6, 42CrMo4) nur trocken, nie im H$_2$-Durchlauf,
+  \item \textbf{Detektion:} 2oo3-H$_2$-Sensoren (elektrochemisch, Antwort
+  $<$ 15\,s) am Speicher-Auslass, am Manifold, an der BZ und im
+  Bodenraum; Alarm bei 10\,\% LFL, Abschalt bei 25\,\% LFL.
+  \item \textbf{Abspaltung:} Motorisches Tankventil (fail-close) am
+  Speicher, zwei Solenoid-Abschaltungen im Manifold, Rückschlagventile,
+  N$_2$-Purge 30--60\,s nach jeder Abschaltung.
+  \item \textbf{Druck:} PRV am Speicher und Manifold (gerichtete
+  Entlüftung nach außen), dahinter Safety-Scheibe als letzte Stufe.
+  \item \textbf{Containment:} SFEER-Speicher in einer geschlossenen
+  Hülle; alle Entlüftungsöffnungen zeigen nach außen, nie in die Kabine.
+\end{itemize}
+\beob{Befund: Die Abschalt- und Entluftungskette ist im Sicherheitsnachweis
+als geschlossene Kette nachzuweisen (fail-close, 2oo3).}
+\clearpage
+\clearpage

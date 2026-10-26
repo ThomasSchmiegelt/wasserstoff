@@ -1,0 +1,22 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Batteriespeicher: ja — und warum
+\subsection{Batteriespeicher: ja — und warum}
+\label{sec:batterie}
+
+\beob{Die BZ allein reicht \emph{nicht}.} Die BZ hat:
+(1) eine Antwortzeit von $\approx 100$\,ms--$2$\,s (Lastwechsel),
+(2) begrenzte Peak-Leistung (Stack-Thermik),
+(3) keine Lastabwürfe bei $45^\circ$ Neigung innerhalb von
+$1$\,s (Drain-Zeit). Das Flugzeug braucht:
+Takeoff-Spitzenlast, Landungs-Spitzenlast, und
+Notfall-Energie bei BZ-Ausfall.
+
+\mess{Empfehlung: Batterie $\geq 30$--$50$\,kWh (NMC 21700),
+Peak $300$--$500$\,A bei $800$\,V, Antwortzeit $< 50$\,ms.
+Die Batterie deckt: (a) Spitzenlast bei Takeoff/Landing,
+(b) Notlauf bei BZ-Ausfall ($\ge 10$\,min),
+(c) Lastspitzen bei Seitenlage-Drain.}
+
+\fund{CS-23 §23.65 (Batteriesicherheit bei Elektroflugzeugen, 2024);
+SAE-A4200-2 (Elektroflugzeug-Batterien, 2022).}
+\status{Batterie-Sizing in der Sizing-Runde (Abhängigkeit von
+BZ-kW und Enduranz).}

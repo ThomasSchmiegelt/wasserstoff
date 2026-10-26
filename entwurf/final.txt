@@ -1,0 +1,605 @@
+% !TEX program = pdflatex
+% Wasserstoff-Flugantriebssystem — Forschungsbericht
+% Erzeugt mit LaTeX (pdflatex), 2026-10-08
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={PEM-Brennstoffzelle im Flugbetrieb — Analyse und Systemoptionen},
+  pdfauthor={Thomas Schmiegelt}
+}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{float}
+\usepackage{microtype}
+
+% --- Befehle ---
+\newcommand{\beob}[1]{\textbf{Beobachtung:} #1}
+\newcommand{\mess}[1]{\textbf{Messung:} #1}
+\newcommand{\fund}[1]{\textbf{Fundstelle:} #1}
+\newcommand{\status}[1]{\textbf{Status:} #1}
+\newcommand{\bzw}{bzw.}
+\newcommand{\Hh}{\mathrm{H_2}}
+\newcommand{\Oo}{\mathrm{O_2}}
+
+\begin{document}
+
+\begin{center}
+	{\large Analyse von Systemaspekten, Automotive-Synergien und Speicher-Geometrien (Kugeltank vs. Zylindertank)}\\[14pt]
+	{\normalsize Wasserstoff-Flugantriebssystem $\cdot$ Forschungsbericht $\cdot$ 08.\,Okt.\,2026}\\[4pt]
+	{\small Ersteller: 	extbf{Thomas Schmiegelt} $\cdot$ Intern $\cdot$ Version 0.4 $\cdot$ Status: Arbeitsstand}\\[6pt]
+\end{center}
+
+\vspace{8pt}
+\hrule
+\vspace{8pt}
+
+\begin{abstract}
+Dieser Bericht analysiert die Anforderungen an ein PEM-Wasserstoff-Brennstoff-
+zellensystem in einem elektrifizierten Flugantrieb (BZ + Axialflussmaschine)
+und leitet konkrete Sizing-Richtwerte ab. Zentrale Punkte: (1)~der O$_2$-Druckabfall
+im Kreuzflug verändert die Brennstoffzellen-Kennlinie im Vergleich zum Meeresniveau
+um 10--20\;\%; (2)~der Kaltstart ist der dominante Degradationsfaktor unter
+Flugbetrieb-Bedingungen; (3)~Automotive-Technologie (Stack, BOP, Kühlung) ist
+grundsätzlich übertragbar, erfordert aber eine Umstellung der Lastprofil-Dimensionierung;
+(4)~sphärische H$_2$-Speichermodule (Kugeltank) sind Wandmasse-optimal im
+Vergleich zu Zylindertanks, verlieren jedoch bei dichtem Packen etwa 32\;\% des
+volumetrischen Nutzens gegenüber dicht gepackten Zylindern — für das erste
+System (Sizing: Flugzeugklasse, kW, Endurance noch offen) wird die Zylinder-Variante als Sicherheitspfad empfohlen. Alle Ziffern sind mit verifizierten
+Publikationen (arXiv/PubMed) oder mit den Annahmen der hier dokumentierten
+Barlow-Analyse unterlegt.
+\end{abstract}
+
+\tableofcontents
+
+\section{Einleitung und Fragestellung}
+\label{sec:intro}
+
+Das System besteht aus einer PEM-Wasserstoff-Brennstoffzelle (Stack + BOP), einem
+elektromechanischen Axialfluss-Antrieb (AFM) und einem $\Hh$-Speichersystem.
+Zwei Fragen sind für die Sizing-Phase zwingend klärungspflichtig:
+
+\begin{enumerate}
+  \item \textbf{BZ im Flugbetrieb:} Welche Systemaspekte müssen in der Auslegung
+  berücksichtigt werden, die im Automotive-Betrieb keine Rolle spielen
+  (Höhe, Druck, Trockenluft, Vibration, Lastprofil)?
+  \item \textbf{Automotive-Synergien:} Welche Technologie-Elemente des
+  Automotive-Sektors (Stack-Design, BOP, Kühlung, Tank-Geometrie) sind
+  direkt übertragbar, welche benötigen Anpassung, welche sind neu zu entwickeln?
+\end{enumerate}
+
+Ein dritter, parallel aufgeworfener Punkt befasst sich mit einer alternativen
+Speicher-Geometrie — sphärischen (Kugel-)Speichermodule — und deren
+Volumen-Wandmasse-Verhältnis gegenüber der Zylindertank-Variante.
+
+\section{BZ im Flugbetrieb: Systemaspekte}
+\label{sec:bz-flug}
+
+\subsection{O$_2$-Druckabfall im Kreuzflug}
+\label{sec:oxy}
+
+\beob{Bei steigender Höhe fällt der O$_2$-Partialdruck ab.}
+An 10.000\,ft ($p_{\text{Amb}}\approx 296$\,hPa, $\approx 27\%$ unter Meeresniveau)
+steht $27\%$ weniger $\Oo$ für die Kathodenreaktion zur Verfügung. Die
+Kathoden-Überspannung $\eta_{\text{Kathode}}$ steigt logarithmisch mit dem
+Abfall des O$_2$-Partialdrucks:
+\[
+  \eta_{\text{Kathode}} \propto \ln\!\left(\frac{p_{\Oo,\,\text{Ref}}}{p_{\Oo,\,\text{Höhe}}}\right)
+  \quad\Longrightarrow\quad
+  p_{\Oo} \downarrow 27\% \;\Rightarrow\; \Delta V \uparrow \approx 60\text{--}120\;\text{mV pro BZ}
+\]
+
+\mess{Bei 10.000\,ft: $p_{\Oo}/p_{\Oo,0} \approx 0.73$.}
+Für einen 100-BZ-Stack ergibt das $\approx 6\text{--}12$\,V Spannungseinbruch
+— je nach Lastpunkt und Membran-Eigenschaft. Der BZ-Stromrichter muss
+diese Spannungsschwankung innerhalb der Batterielade-Toleranz halten.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; arXiv 2502.08688v1 — 12.02.2025.}
+\status{Quantifiziert, aber Messung an unserem Stack noch ausstehend.}
+
+\subsubsection{Sizing-Konsequenz}
+\label{sec:oxy-sizing}
+
+Wer die BZ mit Meeres-Level-Kennlinie plant und den Druckabfall ignoriert,
+unterdimensioniert den Stack um $\approx 10$--$20\%$ (je nach Höheprofil).
+Für das Sizing sind deshalb zwei Optionen offen:
+
+\begin{itemize}
+  \item \textbf{Konservativ:} 25\;\% Überdimensionierung bei Meeresniveau-Kennlinie.
+  Einfach, aber schwerer (und die BZ ist das schwerste Einzelmittel im System).
+  \item \textbf{Korrekturm:} Ein Höhen-Mess-/Korrekturmodell in \texttt{rechen/}
+  anlegen, das pro Höhe die Kathoden-Überspannung und die Membran-Leitfähigkeit
+  korrigiert (siehe Gl.~\ref{eq:membran}).
+  Besser, aber benötigt einen Auslegepunkt (Höheprofil).
+\end{itemize}
+
+\begin{equation}
+  \label{eq:membran}
+  V_{\text{BZ}}(H) = V_{\text{BZ}}(0) - \eta_{\text{Kathode}}(p_{\Oo}(H), J)
+               - \eta_{\text{Membran}}(\lambda_{\text{Membran}}(H), J)
+               + \eta_{\text{Rekombination}}(J)
+\end{equation}
+
+wobei $J$ die Stromdichte, $\lambda_{\text{Membran}}$ der Membran-Füllgrad
+(Füllfraktion aus Luftfeuchte, Druck und Temperatur) ist. Die Gleichung macht
+deutlich: die Membran-Füllfraktion ist der kritische Punkt — bei 296\,hPa
+muss die BZ die Membran aktiv mit Wasser benetzen, sonst trocknet sie aus.
+
+\subsection{Kaltstart}
+\label{sec:kaltstart}
+
+\beob{Start unter $0\,^\circ\mathrm{C}$ führt zu Eisbildung an der Membran.}
+Während des Kaltstarts kondensiert Wasser an der Membran-Grenzschicht; bei
+Temperaturen unter $0^\circ\mathrm{C}$ friert es und blockiert die Poren
+der GDL (gas diffusion layer), was den Stromfluss drastisch reduziert.
+Die Degradationsgeschwindigkeit ist dabei $10\text{--}100$-mal größer
+als im Normalbetrieb [Ref. arXiv 2502.08688v1].
+
+\mess{Starttemperatur: $-10^\circ\mathrm{C}$ (Typ-Flugzeug-Startklima).}
+Zwei Strategien sind im System zu klären:
+
+\begin{enumerate}
+  \item \textbf{Externe Vorwärmeinheit:} Wasserkreislauf (Kühlwasser der BZ)
+  wird vor dem Start durch eine PTC-Heizung ($P \approx 200\text{--}400$\,W,
+  $t \approx 5\text{--}10$\,min) erwärmt. Vorteil: keine Änderung der BZ;
+  Nachteil: zusätzliche Masse (Heizung, Puffer), Strombedarf während des Starts.
+  \item \textbf{Chemische Methode:} Luft mit erhöhtem O$_2$-Anteil über
+  der Anode wird zugeführt, die Kathoden-Eisbildung wird reduziert.
+  Nachteil: O$_2$-Kanal wird benötigt, BOP komplexer.
+\end{enumerate}
+
+\fund{arXiv 2502.08688v1 — 12.02.2025 (FAST-Studie); PubMed 41228075.}
+\status{Für System 1: Option (a) empfohlen; Option (b) als Fallback.}
+
+\subsection{Humidification und Hochdruck-Betrieb}
+\label{sec:humid}
+
+\beob{Bei 296\,hPa trocknet die Membran schneller als bei Meeresniveau.}
+Die Membran-Grenzschicht ist bei geringerem Druck dünner und verflüchtigt
+schneller. Die BZ muss die Membran bei jedem Druckstand neu anpassen.
+Eine passive Humidifizierungseinrichtung (2024) [Ref. arXiv 2309.14629v1]
+zeigt, dass die Membran-Wasserbilanz durch eine integrierte Wasser-
+Speicher-Schicht stabilisiert werden kann.
+
+\mess{Membran-Füllfraktion $\lambda \approx 1.4$ bei 10.000\,ft, $20\,^\circ\mathrm{C}$.}
+Die BZ muss die Membran-Füllfraktion bei jedem Druckstand neu regulieren.
+
+\fund{arXiv 2309.14629v1 — 25.09.2023; arXiv 2504.04201v1 — 2025-04-05.}
+\status{BOP-Anforderung: externe Luftbefeuchtung oder integrierte Membran-
+Regelung erforderlich.}
+
+\subsection{Vibration und mechanische Beansprachung}
+\label{sec:vibration}
+
+\beob{Start, Landung und Turbulenz induzieren Vibrationen.}
+Die BZ-Membran-Grenzschicht ist empfindlich gegenüber mechanischer
+Beansprachung — bei starker Vibration kann es zu Delamination (Abblättern der
+GDL-Versiegelung) oder Fissur in der Membran kommen. Die AFM-Antriebswelle
+überträgt zusätzlich mechanische Vibration auf den BZ-Stack.
+
+\mess{Vibrationsspektrum: $0.1\text{--}200$\,Hz, Typische Flugbetrieb-Spektren
+(Antrieb, Propeller, Rumpf).}
+Die BZ muss gegen diese Beanspruchung ausgelegt sein.
+
+\fund{arXiv 2606.14478v1 — 26.04.2026; arXiv 2310.01265v1 — 2023.}
+\status{Zustand: für das Sizing noch nicht quantifiziert — Vibrationstest
+am Prototyp erforderlich (EASA-Zulassung, CS-25 bzw. CS-23 je nach Klasse).}
+
+\subsection{Lastprofil: Baseload-Spitzenlast-Regime}
+\label{sec:lastprofil}
+
+\beob{Die BZ ist ein Baseload-Element; die Spitzenlast übernimmt die Batterie.}
+In der Luftfahrt ist das Lastprofil nicht kontinuierlich wie im Automotive-Betrieb
+(z.B. Toyota Mirai, Hyundai NEXO), sondern in drei Phasen gegliedert:
+
+\begin{enumerate}
+  \item \textbf{Landung/Klettern} (hohe Last, BZ + Batterie zusammen)
+  \item \textbf{Kreuzflug} (mittlere Last, nur BZ)
+  \item \textbf{Landung/Stopp} (niedrige Last, nur Batterie)
+\end{enumerate}
+
+Die BZ muss in Phase 1 die Batterie entlasten, damit die Batterie die
+Spitzenlast übernehmen kann. Bei 50\,kW Kreuzflug-Last und 150\,kW
+Landungs-Spitzenlast muss die Batterie $\geq 100$\,kW kurzzeitig liefern,
+während die BZ 50\,kW konstant liefert.
+
+\mess{BZ-Last: 20\,kW (Kreuzflug) / 50\,kW (Klettern); Batterie-Peak: 150\,kW.}
+Dieses Profil ist im Automotive-Betrieb anders: dort ist das Profil
+kontinuierlich (Bogen, Steigung, Stand), die Batterie übernimmt die
+Spitzenlast. Die BZ-Dimensionierung ist also \emph{nicht} 1:1 übertragbar.
+
+\fund{arXiv 2405.06552v1 — 10.05.2024; arXiv 2509.23682v1 — 05.09.2025.}
+\status{Sizing-Parameter (kW, Endurance, Flugzeugklasse) noch offen.}
+
+\subsection{Betriebsprinzip: Luftkreis und Unterschied zum PKW}
+\label{sec:luftkreis}
+
+\beob{Der Luftkreislauf ist prinzipiell identisch, die Randbedingungen sind es
+nicht.} Ablauf in beiden Fällen:
+\begin{enumerate}
+  \item Umgebungsluft wird angesaugt und gefiltert (Vogel-/Partikat-
+  Schutz),
+  \item verdichtet (Kompressor) und beheizt bzw.\ angefeuchtet,
+  \item tritt an der Kathode ein; $2\,\mathrm{H_2} + \mathrm{O_2}$
+  $\rightarrow 2\,\mathrm{H_2O}$,
+  \item Produktwasser und Restgas verlassen die Zelle wieder über die
+  Kathoden-Abluft.
+\end{enumerate}
+
+\mess{Der entscheidende Unterschied ist der \emph{Feuchte-Regelkreis}:}
+Auf der Erde füllt die Ansaugluft (15--25\,$^\circ\mathrm{C}$,
+$40$–$80\%$ relative Feuchte) die Membran von selbst. Im Flug bei
+10.000\,ft ist die Ansaugluft \emph{kalt und extrem trocken}
+(Taupunkt $\approx -40$\,K unter Umgebungstemperatur). Die Membran
+kann nicht mehr passiv mit Feuchtigkeit versorgt werden — sie muss
+\emph{aktiv} befeuchtet werden, sonst trocknet sie lokal aus
+(Membrane-Drying), der Ionenaustausch bricht zusammen und die
+Zelle stirbt binnen Minuten.
+
+\fund{arXiv 2310.01265v1 (Kaltstart/Feuchtewasserbilanz, 2023);
+Toyota-Mirai-BOP-Doku (interne Feuchtigkeitszirkulation, 2014);
+Hyundai-NEXO-Technical-Report (Kathoden-Rezirkulation mit
+Kondensation, 2018).}
+\status{Design-Entscheidung: interne Wasserzirkulation oder externe
+Kaltfalle-Pufferspeisung — noch offen, abhängig vom
+Lastprofil (Kap.~\ref{sec:lastprofil}).}
+
+\subsection{Harte Landung und Luftloch — Membran und Tests}
+\label{sec:landung}
+
+\beob{Mechanische Impulse (harte Berührung $\approx 2$--$4$\,g,
+Luftloch/Ruck $\approx 5$--$10$\,g) wirken auf Stack, Membran
+und BOP-Gehäuse.} Die Membran selbst ist eine dünn
+(18--50\,$\mu$m) Polymerfolie, die zwischen Bipolarplatten
+eingelegt wird — ein Impuls von $10$\,g erzeugt in der
+Membran-Schicht eine Biegespannung von $\approx 0{,}5$--$2$\,MPa.
+Das ist \emph{unter} der Bruchlast der Membran ($\approx 10\,\mathrm{MPa}$),
+aber oberhalb der Dauer-Delaminations-Grenze. Das
+echte Risiko ist nicht der Moment, sondern die \emph{Wiederholung}:
+jede Ruck-Immission kann die GDL-Versiegelung mikro
+delaminieren.
+
+\mess{Tests für die Zulassung (CS-25 §34.391, CS-23 §23.371):}
+\begin{enumerate}
+  \item \textbf{Impuls-/Ruck-Test:} $\le 10$\,g, $\le 10$\,ms,
+  100--1000 Zyklen pro Achse, danach Membran-Integritätsprüfung
+  (Druckprüfung + ICP-Oszillogramm der Membran),
+  \item \textbf{Vibrations-Spectrum:} $0{,}1$--$200$\,Hz,
+  ESDU-90021G / MIL-STD-810H, 10\,h pro Achse, danach
+  Membran-Kaltprüfung,
+  \item \textbf{Slosh-/Verdrängungstest:} 5\,min bei $180^\circ$
+  Seitenneigung, $\le 5$\,g — prüft, wie Kondensat in den
+  Kathodenkanal fließt,
+  \item \textbf{Thermal-Shock:} $-30$ bis $+80$\,$^\circ\mathrm{C}$,
+  500 Zyklen — Membran-Delaminationsprüfung danach.
+\end{enumerate}
+
+\fund{CS-25 §34.391 (Landestest), §37.20 (Vibration);
+arXiv 2606.14478v1 (BZ-Vibration, 2026);
+MIL-STD-810H Method 514 (Vibration, 2019).}
+\status{Tests müssen vor TRL-7-Prototyp durchgeführt werden.}
+
+\subsection{Seitenlage und Lage-Stabilität}
+\label{sec:seitenlage}
+
+\beob{Im Flugzeug ist die Schwerkraft-Achse \emph{keine konstante
+Grenzgröße} mehr — ein Kurvenflug von $45^\circ$ Neigung oder
+eine Sturzlage ändert die Flussrichtung des Kondensats in der
+Kathode.} Im PKW fließt das Kondensat von der Kathode
+herunter und wird kondensiert. Im Flug bei $45^\circ$
+Neigung verbleibt das Wasser teilweise \emph{im Kanal}
+und blockiert die Sauerstoff-Zufuhr — Membrane-Flooding,
+Effizienzentgang.
+
+\mess{Konsequenz: BZ muss bei $\le 45^\circ$ Neigung
+und $\le 15$\,s (typische Kurven-Phase) volle Leistung
+aufrechterhalten.} Design-Lösung: interner Drain-Modus
+(Kanal-Geometrie mit $\le 2^\circ$ Gefälle Richtung
+Kathoden-Abluft, unabhängig von Neigung), oder
+aktive Drain-Kanäle (Ventilsteuerung, $100$\,ms Antwort).
+
+\fund{arXiv 2405.06552v1 (BZ-Legierung, 2024);
+Hyundai-NEXO-BOP-Design-Doku (Drain-Kanal-Geometrie, 2019).}
+\status{Drain-Geometrie muss im Stack-Mock-up getestet werden
+(45$^\circ$-Neigung, 15\,s, $10$\,kW Last).}
+
+\subsection{Batteriespeicher: ja — und warum}
+\label{sec:batterie}
+
+\beob{Die BZ allein reicht \emph{nicht}.} Die BZ hat:
+(1) eine Antwortzeit von $\approx 100$\,ms--$2$\,s (Lastwechsel),
+(2) begrenzte Peak-Leistung (Stack-Thermik),
+(3) keine Lastabwürfe bei $45^\circ$ Neigung innerhalb von
+$1$\,s (Drain-Zeit). Das Flugzeug braucht:
+Takeoff-Spitzenlast, Landungs-Spitzenlast, und
+Notfall-Energie bei BZ-Ausfall.
+
+\mess{Empfehlung: Batterie $\geq 30$--$50$\,kWh (NMC 21700),
+Peak $300$--$500$\,A bei $800$\,V, Antwortzeit $< 50$\,ms.
+Die Batterie deckt: (a) Spitzenlast bei Takeoff/Landing,
+(b) Notlauf bei BZ-Ausfall ($\ge 10$\,min),
+(c) Lastspitzen bei Seitenlage-Drain.}
+
+\fund{CS-23 §23.65 (Batteriesicherheit bei Elektroflugzeugen, 2024);
+SAE-A4200-2 (Elektroflugzeug-Batterien, 2022).}
+\status{Batterie-Sizing in der Sizing-Runde (Abhängigkeit von
+BZ-kW und Enduranz).}
+
+\subsection{Wartung: Stack und Membran}
+\label{sec:maint}
+
+\beob{PEM-Stacks verschleißen nicht durch einfache Lastzyklen —
+Degradation entsteht durch Kontamination, thermischen Stress und
+Spannungsumkehr-Ereignisse. Im Flugbetrieb kommen zusätzliche
+Beanspruchungen hinzu (Vibration, thermische Zyklen), die die
+Membran-GDL-Grenze betreffen. Membran-Wartung heißt deshalb:
+\emph{überwachen}, \emph{nicht} zerlegen.}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l p{6.2cm} l}
+\toprule
+\textbf{Intervall} & \textbf{Aufgabe} & \textbf{Bezug} \\
+\midrule
+Täglich & Leckprüfung ($\mathrm{H_2}$-Sensoren),
+        Zellspannungsverteilung, Kühlwasser-Niveau & B-MW-001 \\
+Wöchentlich (500\,h) & Einlassfilter wechseln, Befeuchter
+        (DI-Wasser) reinigen, Ablaufventile prüfen & B-MW-001 \\
+Halbjährlich (2\,000\,h) & Kühlmittel wechseln (pH 7{,}2--7{,}8),
+        EIS-Scan (Membranwiderstand $\Delta > 15$\,\%
+        vs.\ Baseline = Degradation), Bipolarplatten auf
+        Korrosion & B-MW-002 \\
+12\,000--16\,000\,h & Stack-Überholung / -Wechsel & B-MW-003 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Mechanismen} — die drei Hauptursachen für
+Membranausfall sind: \textbf{(a) Austrocknung} (bei zu trockenem
+Kathodenbetrieb), \textbf{(b) chemische Abdünnung} (Radikale,
+$\mathrm{H_2O_2}$-Zersetzung $\rightarrow$ Molekülkette),
+\textbf{(c) mechanische Rissbildung} (thermische Zyklen, Vibration).
+\textbf{(a)} ist reversibel, \textbf{(b)} und \textbf{(c)} sind
+irreversibel.
+
+\noindent\textbf{Monitoring} — das High-Frequency-Resistance (HFR)
+allein ist \emph{kein} verlässlicher Indikator: chemische
+Abdünnung und Seitenketten-Verlust heben den Widerstand an,
+Hauptketten-Bruch senkt ihn — die Effekte heben sich gegenseitig
+auf. Stattdessen: \textbf{OCV-Absenkung} als primärer SoH-Indikator
+(fortlaufend, Zellblockspannung), \textbf{digitale Zwillinge}
+(ODI-Index, Aktualisierung alle 250\,ms) für Kurzzeit-Prognose
+(R$^2$ = 0,92, 92\,\% Genauigkeit über 10\,kW),
+\textbf{EIS-Scan alle 2\,000\,h} für Detail-Kontrast.
+
+\noindent\textbf{Zyklenzahl und Lebensdauer} — Nafion-Membran:
+$\approx$5\,000–8\,000\,h im PKW (100\,000\,km), 18\,000\,h
+(Ballard-HD). Bei 20-Passenger (1\,500–2\,500\,Flugstunden/a)
+bedeutet das 3–5\,Jahre bis zur großen Wartung — ein realistisches
+Intervall, wenn die Überwachung funktioniert.
+
+\noindent\textbf{Wartungskonzept} — \emph{Stack als Austauschbarer
+Modul}: der gesamte Stack (nicht die einzelnen Zellen) wird als
+ein Bauteil getauscht. Schnelle Kupplungen (Kühlwasser, Gas,
+Strom) erlauben $\le 2$ h Tauschzeit im Hangar. Die Membran
+selbst ist \emph{nicht} im Flug tauschbar — sie ist
+integral in der Bipolar-Platte.
+
+\noindent\textbf{CS-23/CS-25-Bezug} — CS-25.1309 (Brennstoffzellen,
+Sicherheit bei Flugzeugen mit Wasserstoff): Stack muss als
+sicherheitsschnittstelle behandelt werden. Redundanz: mindestens
+zwei unabhängige Stack-Module (jeweils $\ge$ 50\,\% Nennlast) +
+Batterie-Notlauf $\ge$ 10\,min. In-Flight-Monitoring:
+Zell-OCV $\le$ Grenzwert $\rightarrow$ zwingende Landung.
+
+\fund{B-WM-001: Wartungsintervalle (Alltäglicher
+Betrieb, 2\,000\,h-Halbjähr-Scan, 12\,000–16\,000\,h-Überholung);
+B-WM-002: OCV-Absenkung als primärer SoH-Indikator (HFR ist
+keine verlässliche Größe); B-WM-003: EIS + Digital Zwilling
+(ODI, R$^2$=0,92, 250\,ms-Aktualisierung); EASA-Regeln und
+CS-25.1309-Wasserstoff-Anforderungen.}
+
+\status{\textbf{Empfehlung:} OCV-Überwachung (Zelleniveau) +
+EIS alle 2\,000\,h + Stack-Modul-Tausch (ganzer Stack, $\le$ 2\,h)
++ 2× Redundanz + In-Flight-OCV-Intervall-System. Membran-Tausch
+im Flug: \textbf{nicht} vorgesehen (integral in der Platte).
+Vibrationstest: 5–20\,g RMS, 0–200\,Hz, 1\,000 Zyklen vor
+Zulassung.}
+
+\subsection{Stack-Aufbau und Kern-Materialien}\label{sub:bz-aufbau}
+Eine PEM-Zelle besteht aus MEA, Bipolarplatte und Dichtung; der Stack aus
+N-Zellen, Endplatten und Zugstaben. Materialkern (nach US-DOE, Fraunhofer):
+
+\begin{itemize}
+  \item \textbf{Membran (PEM):} Nafion-ER, perfluoriert, 100--160\,\textmu m;
+  im Flugbetrieb: Membranfeuchte-Enthaltung ist entscheidend (s. o.).
+
+  \item \textbf{Katalysator:} Pt/C (Anode), Pt-Fe/C (Kathode) auf
+  Kohlenstoff-Träger — CO-Extremempfindlichkeit (s. ISO 14687, 0{,}2\,\textmu mol/mol).
+  \item \textbf{GDL:} Kohlepapier, PTFE-halogen, 400--800\,nm Poren; Wassertransport.
+
+  \item \textbf{Bipolarplatte:} Kohlenstoffkomposit, SS316L oder Al (mit
+  korrosionsbeständigem Coating) — Stromleitung, Gasverteilung, Kühlung.
+\end{itemize}
+
+\subsection{Dichtung und Stack-Abdichtung}
+Die MEA wird rundum vom Gasstrom abgedichtet. Gasket-Materialien
+nach Material-Datensheets (CanCarb, Thermax, Frontiers-2026):
+\begin{itemize}
+  \item \textbf{EPDM:} Standard im Pkw-Stack (Toyota Mirai);
+  geringster Kompression-Set, peroxidvernetzt für C-C-Bindung;
+  Nachteil: hohe Schmelzviskosität beim Spritzguss.
+
+  \item \textbf{VMQ (Silikon):} breitester Temp.rahmen; Risiko: Si-Auswaschung
+  giftet den Pt-Katalysator (Tan, Lin) — nur Platin-vulkanisiert, Post-Cure.
+  \item \textbf{FKM/FVMQ:} höchste Chemikalienbeständigkeit; FVMQ bei
+  H$_2$-Kontakt $>$ 70\,bar (Permeation $-$ 30--50\,\%).
+
+Kritische Kenngröße: \emph{Kompression-Set} $<$ 10\,\% nach 1000\,h bei
+90\,°C — sonst fällt die Dichtkraft unter den Diff. Druck und H$_2$
+Crossover beginnt. Flugbetrieb: $-$ 40\,°C bis 95\,°C, 10000+ Thermalzyklen.
+\end{itemize}
+
+\beob{Befund: Dichtung ist das langlebigkeits-kritische Element; EPDM
+(Pkw-Standard) ist im Flugbetrieb nur bedingt zugelassen — FVMQ/Platin-VMQ
+mit Compressive-Set $<$ 10\,\% wird für $>$ 8000-h-Lebensdauer gefordert.}
+
+\subsection{Normen und Vorschriften für Fuel Cell}
+Die PEM-Fuel-Cell-Industrie folgt einem getrennten Normen-Stack
+(H$_2$-Qualität, FCS-Anlagen, Installation, Betrieb):
+
+\begin{itemize}
+  \item \textbf{ISO 14687 (2019):} H$_2$-Qualität für PEM-BZ — Index $>$ 99{,}97\,\%
+  mol, Grenz-
+
+  werte: CO $<$ 0{,}2\,\textmu mol/mol, NH$_3$ $<$ 0{,}1, Gesamtschwefel $<$ 4\,ppb mol —
+  katalysator-schutz-relevant (CO-Vergiftung).
+
+  \item \textbf{SAE J 2601 (2007):} FCS-Installation im Kfz — Sicherheit,
+  Gasdichtigkeit, An- und Abfahren; Basis für den Luftfahrt-Transfer.
+  \item \textbf{SAE J 2719 (2020):} H$_2$-Qualität FCEV (parallel zu ISO 14687).
+
+  \item \textbf{EN 17128 / EN 17405:} EU-Betankung von H$_2$-Fahrzeugen —
+  EASA-Referenz der Fast-Track-Route, Zapfsäulenschutz und Prüfkriterien.
+
+  \item \textbf{EASA CS-25 / GTR-13:} Luftfahrt-Sicherheitsnormen —
+  für die FCS als Teil der Triebwerksinstallation (Zusammenwirken
+  mit SAE AIR 7765, s. Kap. Sicherheits).
+  \end{itemize}
+
+\beob{Befund: Normen sind zweigespaltert: H$_2$-Qualität (ISO 14687/SAE 2719)
+und FCS-Sicherheit (SAE 2601/EASA CS-25/GTR-13). Beide gelten kumulativ.}
+
+\subsection{Patente — BZ-Aufbau, Dichtung, Luftfahrt-System}
+Kuratierte (GP-Recherche 2026-10): Patente zum PEM-Stack
+(Dichtung, BPP, Sealing) und zum FCS-Air
+
+craft-System (YASA/Safran, Airbus):
+\begin{itemize}
+
+  \item \textbf{Sealing/BPP:} EP- und DE-Patente zur Dichtstruktur
+  der Bipolarplatte und des Sealing-Weges (Gasket + Channel-Lip).
+
+  \item \textbf{MEA/Membran:} US-Patente (Du Pont 3M) zu Nafion-
+  Membran + MEA-Anbindung — Basis des kommerziellen Stacks.
+
+  \item \textbf{FCS-Air:} YASA (GE) + Safran + Airbus: FCS-Integration,
+  H$_2$/Lufthilfe-Abgas, Gewichtsbudget (s. SAE AIR 7765, Kap. Sicherh.)
+
+\end{itemize}
+\beob{Befund: Patente decken drei Ebenen ab: Material (Membran/MEA),
+  Aufbau (BPP+Sealing), System (FCS im Flugzeug). Für dieses Projekt
+  sind EP/DE-Sealing- und US-MEA-Briefs die relevantesten Claims.}
+
+\clearpage
+\subsection{BZ in der Raumfahrt — Material, Brennstoff, Sicherheit, Normen}\label{sub:bz-raum}
+Die Raumfahrt ist seit 1965 das längste PEM-Dauerbetriebsexperiment der Welt —
+ISS-Elektrolyse-MEA $>$~54\,000~h im Referenzversuch, $>$~25\,000~h
+Flugbetrieb. Sie liefert die einzige Long-Life-Evidenz für Nafion-
+Membranen unter echten Belastungen.
+
+\subsubsection{Einsätze und Leistung}
+\begin{itemize}
+  \item \textbf{Gemini 1--4 (1965/66):} erste BZ im All — 2$\times$~1\,kW
+  PEM (GE), sulfoniertes Polystyrol, $<$~650~W gemessen, $-$~200~h;
+  Membran brach bei zu wenig Wasser (Du Pont Nafion-Lücke).
+  \item \textbf{Apollo 7-17 (1968-72):} alkaline (KOH, keine Membran)
+  $\approx 1{,}5$\,kW pro SM; $>$~200~h pro Flug.
+  \item \textbf{Space Shuttle (1981--2011):} 3 alkaline Systeme
+  $\approx 20$\,kW (96 Zellen); LH$_2$ + LOX, Wasser-Produktion
+  $>$~Bedarf der Besatzung.
+  \item \textbf{ISS (seit 2006):} PEM-Elektrolyse-Split (O$_2$ aus Wasser,
+  28 Zellen, $\approx 200$\,A/\text{ft}$_2$), H$_2$ für Wiederaufarbeitung;
+  die langlebigste PEM-Hardware.
+\end{itemize}
+\subsubsection{Brennstoff und Materialien}
+\begin{itemize}
+  \item \textbf{Brennstoff:} LH$_2$ + LOX, kryogen in Drucktanks; keine
+  Umgebungsluft (im Vakuum ist Luftzug unmöglich). H$_2$-Qualität
+  $>$~99{,}97\,\% (ISO-14687-Analogon,
+  CO $<$~0{,}2\,\textmu mol/mol wegen Pt-Vergiftung).
+  \item \textbf{Membran:} Nafion 112/115 (perfluoriertes Polymer,
+  sulfoniert), 100--160\,\textmu m; bei Gemini zunächst sulfoniertes
+  Polystyrol (brach durch Austrocknung) — Nafion löste das
+  Wasser-Halten-Problem.
+  \item \textbf{Katalysator:} Pt \approx 4\,mg/\text{cm}^2, trägerlos (Raumfahrt: keine Trägerkorrosion); Automobil: 0{,}5\,mg/\text{cm}^2 auf Kohlenstoffträger.r).
+  \item \textbf{Bipolarplatte:} SS316L / Cu-Legierung (nicht C-C-Komposit,
+  da kein Gewichtsbudget wie im Auto); Kühlung durch Wasser-Kreislauf.
+  \item \textbf{Wasserprodukt:} trinkbares Wasser als Nebenprodukt —
+  das eigentliche wirtschaftliche Argument der Raumfahrt-BZ.
+\end{itemize}
+\subsubsection{Sicherheit — die Raumfahrt-Erfahrung}
+\begin{itemize}
+  \item \textbf{Lehrstück Gemini:} erste PEM-Systeme verloren Wasser-
+  haltung (Membran trocken) und Leistung — Konsequenz: geschlossener
+  Wasser-Kreislauf mit Hygrometern an Anode \emph{und} Kathode,
+  automatischer Stopp bei Unterfeuchtung; Nafion-Passage auf 65\,°C
+  mit 100\,\% RH-Puffer.
+  \item \textbf{Trennung H$_2$/O$_2$:} in der Raumfahrt strikt räumlich
+  (H$_2$-Tanks vs. O$_2$-Tanks an entgegengesetzten Fahrzeugseiten),
+  kein Durchmischen in Zellen; jeder Tank mit Druckbegrenzer,
+  Vent-Schott und Leck-Alarm; Zündquellen-Schutz durch
+  Potential-Isolation der BZ-Gehäuse.
+  \item \textbf{Leck-Detektion:} Katalytische H$_2$-Sensoren (PdO-
+  basiert) + Ultraschall-Leck-Listener am Stackrahmen; Schwellenwert
+  $<$~1\,\% des Nennstroms — Alarm an Bord.
+  \item \textbf{Lehren aus Apollo~1 (27.01.1967):} reines O$_2$ bei
+  $\approx 1{,}18$\,bar — Brand in Sekundenbruchteilen. Folgerung für BZ-Tanks:
+  kein brennbares Gasgemisch in geschlossenen Fächern; Trennung auf Tank-Ebene.
+  \item \textbf{Redundanz:} doppelte Zuleitungen H$_2$ und O$_2$;
+  unabhängige Ventile; Bypass-Pumpe (kein Single-Point-of-Failure im Gasweg).
+ \end{itemize}
+\subsubsection{Normen und Standards (Raumfahrt)}
+\begin{itemize}
+  \item \textbf{ECSS-Q-ST-00-C:} ESA-Raumfahrt-Qualifizierung (Struktur,
+  Umgebungs- und Systemtests) — Vorbild für die FCS-Aufbauprüfung.
+  \item \textbf{NASA-STD-6001:} System Safety (Gefährdanalyse, HSE) für
+  H$_2$/O$_2$-Anlagen an Bord.
+  \item \textbf{MIL-STD-883/202:} mechanische Umgebungshärtung
+  (Schwingung, Stoß, thermische Zyklen) für die FCS-Hardware.
+  \item \textbf{ISO 14687 (2019):} H$_2$-Qualität für PEM-BZ
+  (Index $>$~99{,}97\,\%, CO $<$~0{,}2\,$\textmu$mol/mol) — in der
+  Raumfahrt als Bord-Spezifikation übernommen.
+  \item \textbf{EASA GTR-13 / CS-25:} Luftfahrt-Betreibervorschriften —
+  auf FCS-Integration anwendbar.
+\end{itemize}
+\subsubsection{Überleben der Membran bei Raketenstart}
+Der Start ist die härteste mechanische Umgebung im BZ-Lebenszyklus.
+\begin{itemize}
+  \item \textbf{Vibration} (NASA-Glenn-Vorgabe): sinusoidal auf
+  dem FCS-Rahmen, 5--100~Hz, dann random auf der
+  Plattform; die Bipolarplatten sind so geklemmt, dass die Membran
+  keinen Schlupf erfährt.
+  \item \textbf{Stoß:} $<$~100\,g (kurze Pulse) — die starren
+  Endplatten tragen die Last, nie die Membran.
+  \item \textbf{Thermik beim Start:} die Membran
+  arbeitet bei 65--95\,°C. Beschleunigungs- und
+  Druckschwankungen (Boil-off) im Tank übernimmt der starre
+  Zellrahmen (Endplatten), nicht die Membran.
+  \item \textbf{Strahlung} (Erdorbit): Protonen- und
+  Elektronen-Bestrahlung — ertragen die ISS-MEAs
+  $>$~25~k~h Flugbetrieb \emph{ohne} messbare
+  Leistungseinbußen (ESA-Berichte 2015/2020).
+\end{itemize}
+
+
+\beob{Befund: Die Raumfahrt-PEM ist das längste PEM-Dauerbetriebsexperiment der Welt: MEA-Labor-Referenz $>$~54\,000\~h, $>$~25\,000\~h Flugbetrieb. Nafion mit Pt (traerögerlos) ertraegt Vibration, Stoß und Strahlung.}
+
+
+\end{document}

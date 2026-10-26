@@ -1,0 +1,1 @@
+Erster Versuch 09:36-10:06: Timeout ohne Ergebnis (GPU parallel durch FluidX3D belegt). Neustart 10:07:32.

@@ -1,0 +1,33 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Betriebsprinzip: Luftkreis und Unterschied zum PKW
+\subsection{Betriebsprinzip: Luftkreis und Unterschied zum PKW}
+\label{sec:luftkreis}
+
+\beob{Der Luftkreislauf ist prinzipiell identisch, die Randbedingungen sind es
+nicht.} Ablauf in beiden Fällen:
+\begin{enumerate}
+  \item Umgebungsluft wird angesaugt und gefiltert (Vogel-/Partikat-
+  Schutz),
+  \item verdichtet (Kompressor) und beheizt bzw.\ angefeuchtet,
+  \item tritt an der Kathode ein; $2\,\mathrm{H_2} + \mathrm{O_2}$
+  $\rightarrow 2\,\mathrm{H_2O}$,
+  \item Produktwasser und Restgas verlassen die Zelle wieder über die
+  Kathoden-Abluft.
+\end{enumerate}
+
+\mess{Der entscheidende Unterschied ist der \emph{Feuchte-Regelkreis}:}
+Auf der Erde füllt die Ansaugluft (15--25\,$^\circ\mathrm{C}$,
+$40$–$80\%$ relative Feuchte) die Membran von selbst. Im Flug bei
+10.000\,ft ist die Ansaugluft \emph{kalt und extrem trocken}
+(Taupunkt $\approx -40$\,K unter Umgebungstemperatur). Die Membran
+kann nicht mehr passiv mit Feuchtigkeit versorgt werden — sie muss
+\emph{aktiv} befeuchtet werden, sonst trocknet sie lokal aus
+(Membrane-Drying), der Ionenaustausch bricht zusammen und die
+Zelle stirbt binnen Minuten.
+
+\fund{arXiv 2310.01265v1 (Kaltstart/Feuchtewasserbilanz, 2023);
+Toyota-Mirai-BOP-Doku (interne Feuchtigkeitszirkulation, 2014);
+Hyundai-NEXO-Technical-Report (Kathoden-Rezirkulation mit
+Kondensation, 2018).}
+\status{Design-Entscheidung: interne Wasserzirkulation oder externe
+Kaltfalle-Pufferspeisung — noch offen, abhängig vom
+Lastprofil (Kap.~\ref{sec:lastprofil}).}

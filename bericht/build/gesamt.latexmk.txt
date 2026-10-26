@@ -1,0 +1,26 @@
+Rc files read:
+  /etc/LatexMk
+Latexmk: Run number 1 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Missing bbl file 'build/gesamt.bbl' in following:
+ No file gesamt.bbl.
+Latexmk: Getting log file 'build/gesamt.log'
+Latexmk: Run number 1 of rule 'biber build/gesamt'
+Latexmk: Run number 2 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'build/gesamt.log'
+Latexmk: Run number 3 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'build/gesamt.log'
+Latexmk: Run number 4 of rule 'pdflatex'
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+Latexmk: Getting log file 'build/gesamt.log'
+

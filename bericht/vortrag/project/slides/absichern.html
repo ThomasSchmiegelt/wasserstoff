@@ -1,0 +1,26 @@
+<section id="absichern" data-transition="fade" style="background:#F5F3EE;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B4501F">03 · Absicherung</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:600;line-height:1.1">Wie man den Zahlen trauen kann</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:36px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Handrechnung</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">τ = m·g / 2A, Schubbalken-Eigenfrequenz, Federn in Reihe. Jede FE-Zahl hat eine Überschlagsrechnung.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:36px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Zweiter Löser</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">Membran unabhängig mit ElmerFEM nachgerechnet: +6 % Abweichung, Ursache erklärt.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:36px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Fragen zum Bild</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">Jedes Konturbild muss man erklären können. Was man nicht erklären kann, ist verdächtig.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:36px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:40px;font-weight:600">Protokoll</h3>
+<p style="font-size:30px;line-height:1.35;color:#4A5568">Jeder Schritt mit Eingabe und Ergebnis. Fehler werden nicht gelöscht, sondern markiert.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6372">KI an einem Beispiel · 26</p>
+<aside>Wie sichert man das ab? Mit denselben Mitteln wie bei jeder FE-Rechnung, nur konsequenter. Erstens Handrechnung: Für die Rutschsicherheit des Stacks unter Last genügt τ gleich m mal g durch zwei A. Die Eigenfrequenz prüft man mit einem Schubbalken, die Steifigkeit mit Federn in Reihe. Zweitens ein zweiter Löser: Die Membran wurde mit ElmerFEM unabhängig nachgerechnet. Drittens, und das ist der menschliche Teil: Fragen zum Bild. Und viertens das Protokoll. Fehler werden nicht überschrieben, sondern als Irrweg markiert und stehen damit im Bericht. Das ist für mich der wichtigste Punkt: Die Absicherung bleibt Ingenieursarbeit.</aside>
+</section>

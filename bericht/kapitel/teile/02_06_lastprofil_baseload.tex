@@ -1,0 +1,26 @@
+% Teil von kapitel/02_bz_im_flugbetrieb.tex — Lastprofil: Baseload-Spitzenlast-Regime
+\subsection{Lastprofil: Baseload-Spitzenlast-Regime}
+\label{sec:lastprofil}
+
+\beob{Die BZ ist ein Baseload-Element; die Spitzenlast übernimmt die Batterie.}
+In der Luftfahrt ist das Lastprofil nicht kontinuierlich wie im Automotive-Betrieb
+(z.B. Toyota Mirai, Hyundai NEXO), sondern in drei Phasen gegliedert:
+
+\begin{enumerate}
+  \item \textbf{Landung/Klettern} (hohe Last, BZ + Batterie zusammen)
+  \item \textbf{Kreuzflug} (mittlere Last, nur BZ)
+  \item \textbf{Landung/Stopp} (niedrige Last, nur Batterie)
+\end{enumerate}
+
+Die BZ muss in Phase 1 die Batterie entlasten, damit die Batterie die
+Spitzenlast übernehmen kann. Bei 50\,kW Kreuzflug-Last und 150\,kW
+Landungs-Spitzenlast muss die Batterie $\geq 100$\,kW kurzzeitig liefern,
+während die BZ 50\,kW konstant liefert.
+
+\mess{BZ-Last: 20\,kW (Kreuzflug) / 50\,kW (Klettern); Batterie-Peak: 150\,kW.}
+Dieses Profil ist im Automotive-Betrieb anders: dort ist das Profil
+kontinuierlich (Bogen, Steigung, Stand), die Batterie übernimmt die
+Spitzenlast. Die BZ-Dimensionierung ist also \emph{nicht} 1:1 übertragbar.
+
+\fund{arXiv 2405.06552v1 — 10.05.2024; arXiv 2509.23682v1 — 05.09.2025.}
+\status{Sizing-Parameter (kW, Endurance, Flugzeugklasse) noch offen.}

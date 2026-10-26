@@ -1,0 +1,33 @@
+<section id="surrogat" data-transition="fade" style="background:#F5F3EE;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<p style="font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#B4501F">02 · Surrogat</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:600;line-height:1.1">Was ein Surrogat macht: ein Kennfeld aus Stützstellen</h2>
+</div>
+<div style="display:flex;gap:16px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">Vollmodell</h3>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">Betriebspunkt, Membran-FEM, Luftverteilung: 4,5 s je Rechenpunkt</p>
+</div>
+<x-shape kind="arrow-right" style="background:#B4501F;width:56px;height:28px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">300 Stützstellen</h3>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">gestreut über Leistung, Höhe, Außen- und Stacktemperatur, Feuchte</p>
+</div>
+<x-shape kind="arrow-right" style="background:#B4501F;width:56px;height:28px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FDFDFB;border:1px solid #DDD8CC;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">Ausgleichsfläche</h3>
+<p style="font-size:24px;line-height:1.4;color:#4A5568">glatte Fläche durch die Punkte, mit Angabe der Unsicherheit</p>
+</div>
+<x-shape kind="arrow-right" style="background:#B4501F;width:56px;height:28px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#14213D;color:#F5F3EE;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600;color:#F0A06A">Millisekunden</h3>
+<p style="font-size:24px;line-height:1.4;color:#C9D3E3">H₂-Verbrauch, Abwärme, Kühlluft, Membran für jeden Flugzustand</p>
+</div>
+</div>
+<div style="display:flex;gap:48px">
+<p style="flex:1;font-size:30px;line-height:1.4;border-left:4px solid #B4501F;padding:0px 0px 0px 32px">Wie ein Motorkennfeld vom Prüfstand: einmal teuer messen, dann schnell nachschlagen.</p>
+<p style="flex:1;font-size:30px;line-height:1.4;border-left:4px solid #B4501F;padding:0px 0px 0px 32px">Prüfung: Vorhersage gegen Vollmodell, 99 % erklärte Streuung; Stichprobe 0,01 % daneben.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6372">KI an einem Beispiel · 16</p>
+<aside>Ein Begriff, der vielleicht nicht jedem geläufig ist: Surrogat, auf Deutsch Ersatzmodell. Die Idee kennt jeder Mechaniker vom Motorkennfeld. Das Vollmodell, also Betriebspunkt, Membran-FEM und Luftverteilung zusammen, braucht 4,5 Sekunden pro Rechenpunkt. Für eine Flugmission mit vielen Zuständen oder für eine Optimierung ist das zu langsam. Deshalb rechnet man 300 Punkte, sinnvoll über den ganzen Bereich gestreut: Leistung, Flughöhe, Außentemperatur, Stacktemperatur, Feuchte. Durch diese Punkte legt ein statistisches Verfahren, ein Gauß-Prozess, eine glatte Fläche, ähnlich einer Ausgleichsrechnung, aber mit der Angabe, wie sicher der Wert ist. Danach liefert das Surrogat jeden Zustand in Millisekunden. Geprüft wird, indem man Punkte weglässt, vorhersagt und mit dem Vollmodell vergleicht: 99 % der Streuung werden erklärt. Für jede Variante gibt es ein eigenes Surrogat. Grenze: Wo das Vollmodell einen Knick hat, etwa an der Fließgrenze, glättet das Surrogat ihn weg, dort ist es ungenau.</aside>
+</section>

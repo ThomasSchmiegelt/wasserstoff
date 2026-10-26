@@ -1,0 +1,228 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{fluidx3d}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=36e799d912ffed2dc0ad7f3bd37429cb}{%
+           family={Lehmann},
+           familyi={L\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{fullhash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{bibnamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authorbibnamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authornamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authorfullhash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \field{extraname}{1}
+      \field{labelalpha}{Leh}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Stand git 9f3a995 (Sept. 2026), nicht-kommerzielle Lizenz}
+      \field{title}{FluidX3D -- The fastest and most memory efficient lattice Boltzmann CFD software}
+      \verb{urlraw}
+      \verb https://github.com/ProjectPhysX/FluidX3D
+      \endverb
+      \verb{url}
+      \verb https://github.com/ProjectPhysX/FluidX3D
+      \endverb
+    \endentry
+    \entry{lehmann2022}{article}{}
+      \name{author}{1}{}{%
+        {{hash=36e799d912ffed2dc0ad7f3bd37429cb}{%
+           family={Lehmann},
+           familyi={L\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{fullhash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{bibnamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authorbibnamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authornamehash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \strng{authorfullhash}{36e799d912ffed2dc0ad7f3bd37429cb}
+      \field{extraname}{2}
+      \field{labelalpha}{Leh22}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computation}
+      \field{number}{6}
+      \field{title}{Esoteric Pull and Esoteric Push: Two Simple In-Place Streaming Schemes for the Lattice Boltzmann Method on GPUs}
+      \field{volume}{10}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{pages}{92}
+      \range{pages}{1}
+    \endentry
+    \entry{elmerfem}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=da01d0548d23e27471ade06bd01b7b14}{%
+           family={{CSC -- IT Center for Science}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{da01d0548d23e27471ade06bd01b7b14}
+      \strng{fullhash}{da01d0548d23e27471ade06bd01b7b14}
+      \strng{bibnamehash}{da01d0548d23e27471ade06bd01b7b14}
+      \strng{authorbibnamehash}{da01d0548d23e27471ade06bd01b7b14}
+      \strng{authornamehash}{da01d0548d23e27471ade06bd01b7b14}
+      \strng{authorfullhash}{da01d0548d23e27471ade06bd01b7b14}
+      \field{labelalpha}{CSC}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Version 26.2}
+      \field{title}{Elmer FEM -- Open Source Finite Element Software for Multiphysical Problems}
+      \verb{urlraw}
+      \verb https://www.elmerfem.org
+      \endverb
+      \verb{url}
+      \verb https://www.elmerfem.org
+      \endverb
+    \endentry
+    \entry{shah1978}{book}{}
+      \name{author}{2}{}{%
+        {{hash=aa9e52799a791bf30a1b4e32d1a57313}{%
+           family={Shah},
+           familyi={S\bibinitperiod},
+           given={Ramesh\bibnamedelima K.},
+           giveni={R\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=1f63e0bfb31f2cee34b820012da1465e}{%
+           family={London},
+           familyi={L\bibinitperiod},
+           given={Alexander\bibnamedelima L.},
+           giveni={A\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Academic Press}%
+      }
+      \strng{namehash}{8477dfd3d220abff9cb20e37e00833bf}
+      \strng{fullhash}{8477dfd3d220abff9cb20e37e00833bf}
+      \strng{bibnamehash}{8477dfd3d220abff9cb20e37e00833bf}
+      \strng{authorbibnamehash}{8477dfd3d220abff9cb20e37e00833bf}
+      \strng{authornamehash}{8477dfd3d220abff9cb20e37e00833bf}
+      \strng{authorfullhash}{8477dfd3d220abff9cb20e37e00833bf}
+      \field{labelalpha}{SL78}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Laminar Flow Forced Convection in Ducts}
+      \field{year}{1978}
+      \field{dateera}{ce}
+    \endentry
+    \entry{springer1991}{article}{}
+      \name{author}{3}{}{%
+        {{hash=f8d2f724feb87be6c17acf0f82d37f0f}{%
+           family={Springer},
+           familyi={S\bibinitperiod},
+           given={Thomas\bibnamedelima E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=718d76b9e553735122331e6837475d95}{%
+           family={Zawodzinski},
+           familyi={Z\bibinitperiod},
+           given={Thomas\bibnamedelima A.},
+           giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=8c90a32cdccfd68a4ee017d0c3e7318e}{%
+           family={Gottesfeld},
+           familyi={G\bibinitperiod},
+           given={Shimshon},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \strng{fullhash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \strng{bibnamehash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \strng{authorbibnamehash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \strng{authornamehash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \strng{authorfullhash}{c989fb4d659a258f3779f897fd9bf8c3}
+      \field{labelalpha}{SZG91}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of The Electrochemical Society}
+      \field{number}{8}
+      \field{title}{Polymer Electrolyte Fuel Cell Model}
+      \field{volume}{138}
+      \field{year}{1991}
+      \field{dateera}{ce}
+      \field{pages}{2334\bibrangedash 2342}
+      \range{pages}{9}
+    \endentry
+    \entry{kusoglu2006}{article}{}
+      \name{author}{5}{}{%
+        {{hash=a607f320a9143fef5c5b7396e76437f8}{%
+           family={Kusoglu},
+           familyi={K\bibinitperiod},
+           given={Ahmet},
+           giveni={A\bibinitperiod}}}%
+        {{hash=158612ef5ae56a2a1ec5c4ce7d4218a5}{%
+           family={Karlsson},
+           familyi={K\bibinitperiod},
+           given={Anette\bibnamedelima M.},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=9046fd1477815694aa09e3d87cb88cf8}{%
+           family={Santare},
+           familyi={S\bibinitperiod},
+           given={Michael\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=5599fe30b572aab5bbfe1daa03f49a59}{%
+           family={Cleghorn},
+           familyi={C\bibinitperiod},
+           given={Simon},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7ddf283c4fbbed10234ac444cb8f581a}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={William\bibnamedelima B.},
+           giveni={W\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{a006fe49cedaa8dbe56f9dcc050adc3c}
+      \strng{fullhash}{179e4438e9e969334cae01b47bd79dfd}
+      \strng{bibnamehash}{179e4438e9e969334cae01b47bd79dfd}
+      \strng{authorbibnamehash}{179e4438e9e969334cae01b47bd79dfd}
+      \strng{authornamehash}{a006fe49cedaa8dbe56f9dcc050adc3c}
+      \strng{authorfullhash}{179e4438e9e969334cae01b47bd79dfd}
+      \field{labelalpha}{Kus+06}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Power Sources}
+      \field{title}{Mechanical response of fuel cell membranes subjected to a hygro-thermal cycle}
+      \field{volume}{161}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{pages}{987\bibrangedash 996}
+      \range{pages}{10}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,57 @@
+% ============================================================
+% praeambel.tex — Pakete und Layout (gemeinsam für alle Kapitel)
+% Eigene Befehle gehören in makros.tex, nicht hierher.
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+\sisetup{locale=DE, per-mode=symbol}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm, headheight=14pt}
+\usepackage{graphicx}
+\graphicspath{{abbildungen/}}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+\usepackage{microtype}
+
+% --- Kopf-/Fußzeile ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\BerichtTitel}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\BerichtAutor\ $\cdot$ V\,\BerichtVersion}
+\fancyfoot[R]{\small Seite \thepage}
+
+% --- Quellen (alphabetic: Labels bleiben auch bei Einzel-Kapitel-Builds gleich) ---
+\usepackage[backend=biber, style=alphabetic, sorting=none, maxbibnames=5, urldate=iso, date=iso, seconds=true]{biblatex}
+\addbibresource{quellen.bib}
+% Verzeichnis als Liste mit fettem [Label] vorne (Labels können lang sein, z.B. „arXiv 2606.14478")
+\defbibenvironment{bibliography}
+  {\list{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-\leftmargin}%
+           \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}}
+  {\endlist}
+  {\item\textbf{[\printfield{labelprefix}\printfield{labelalpha}\printfield{extraalpha}]}\addspace}
+\DeclareFieldFormat[misc]{title}{#1}
+
+% --- hyperref immer zuletzt ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={\BerichtTitel},
+  pdfauthor={\BerichtAutor}
+}

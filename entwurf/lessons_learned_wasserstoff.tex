@@ -1,0 +1,457 @@
+% !TEX program = pdflatex
+% Lessons Learned — Wasserstoffprojekt (separates PDF, kein Teil von paper_bz_flugbetrieb.tex)
+% Erstellen mit pdflatex (2 Pässe)
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.4cm, headheight=15pt, headsep=18pt}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\setlist{itemsep=4pt, topsep=6pt, leftmargin=1.6em, parsep=0pt}
+\setlist[itemize,2]{label=--}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% --- Farbwelt ---
+\definecolor{h2navy}{RGB}{23,52,87}
+\definecolor{h2blue}{RGB}{41,84,133}
+\definecolor{beobc}{RGB}{41,84,133}
+\definecolor{konseqc}{RGB}{155,95,18}
+\definecolor{fundc}{RGB}{92,92,96}
+\definecolor{statusc}{RGB}{44,108,64}
+
+% --- Abschnitts-Headings ---
+\titleformat{\section}{\large\bfseries\color{h2navy}}{\thesection}{0.7em}{}[{\color{h2blue!45}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 3pt minus 3pt}{9pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{h2blue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{5pt}
+
+% --- Kopf- / Fußzeile ---
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=h2blue,
+  citecolor=h2blue,
+  urlcolor=h2navy,
+  pdftitle={Lessons Learned — Wasserstoffprojekt},
+  pdfauthor={Thomas Schmiegelt}
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{fundc} Lessons Learned — Wasserstoffprojekt}
+\fancyhead[R]{\footnotesize\itshape\color{fundc} T.\,Schmiegelt $\cdot$ V0.2}
+\fancyfoot[C]{\footnotesize\color{fundc}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{h2blue!35}\hrule width\headwidth height\headrulewidth}
+\renewcommand{\arrayrulecolor}{h2blue!35}
+
+% --- Befund-Blöcke (identische Logik wie im Forschungsbericht) ---
+\newtcolorbox{beobbox}{
+  enhanced,
+  colback=beobc!5, colframe=beobc!75, boxrule=0.6pt, arc=2.5pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  attach boxed title to top left={yshift=-3.2mm, xshift=6mm},
+  boxed title style={arc=2pt, boxrule=0pt, colback=beobc, left=7pt, right=7pt, top=2.4pt, bottom=2.4pt},
+  title={\color{white}\bfseries Beobachtung},
+  before skip=10pt, after skip=9pt
+}
+\newtcolorbox{konseqbox}{
+  enhanced,
+  colback=konseqc!5, colframe=konseqc!70, boxrule=0.6pt, arc=2.5pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  attach boxed title to top left={yshift=-3.2mm, xshift=6mm},
+  boxed title style={arc=2pt, boxrule=0pt, colback=konseqc, left=7pt, right=7pt, top=2.4pt, bottom=2.4pt},
+  title={\color{white}\bfseries Konsequenz},
+  before skip=8pt, after skip=9pt
+}
+\newtcolorbox{fundbox}{
+  enhanced,
+  colback=fundc!5, colframe=fundc!60, boxrule=0.6pt, arc=2.5pt,
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  attach boxed title to top left={yshift=-3.2mm, xshift=6mm},
+  boxed title style={arc=2pt, boxrule=0pt, colback=fundc, left=7pt, right=7pt, top=2.4pt, bottom=2.4pt},
+  title={\color{white}\bfseries Fundstelle},
+  before skip=7pt, after skip=7pt
+}
+\newtcolorbox{statusbox}{
+  enhanced,
+  colback=statusc!5, colframe=statusc!70, boxrule=0.6pt, arc=2.5pt,
+  left=8pt, right=8pt, top=4pt, bottom=4pt,
+  attach boxed title to top left={yshift=-3.2mm, xshift=6mm},
+  boxed title style={arc=2pt, boxrule=0pt, colback=statusc, left=7pt, right=7pt, top=2.4pt, bottom=2.4pt},
+  title={\color{white}\bfseries Status},
+  before skip=5pt, after skip=12pt
+}
+\newcommand{\beob}[1]{\begin{beobbox}#1\end{beobbox}}
+\newcommand{\konseq}[1]{\begin{konseqbox}#1\end{konseqbox}}
+\newcommand{\fund}[1]{\begin{fundbox}#1\end{fundbox}}
+\newcommand{\status}[1]{\begin{statusbox}#1\end{statusbox}}
+\newcommand{\Hh}{\mathrm{H_2}}
+
+\begin{document}
+
+% ---------------- Titelseite ----------------
+\begin{titlepage}
+\begin{center}
+\vspace*{2.2cm}
+{\color{h2navy}\rule{\textwidth}{1.4pt}}\\[4pt]
+{\color{h2navy}\bfseries\Large Lessons Learned — Wasserstoffprojekt}\\[8pt]
+{\normalsize Wasserstoff in der Verbrennung: Gaskinetik, Emission, Einblasung,\\
+Abdichtung, Druckregelung, Öl, Betrieb}\\[18pt]
+{\renewcommand{\arraystretch}{1.45}\begin{tabular}{ll}
+\textbf{Ersteller:} & Thomas Schmiegelt\\
+\textbf{Datum:}     & 21.\,Okt.\,2026\\
+\textbf{Version:}   & 0.2\\
+\textbf{Status:}    & Erfahrungsstand
+\end{tabular}}\\[14pt]
+{\color{h2navy}\rule{\textwidth}{1.4pt}}
+\end{center}
+\end{titlepage}
+
+% ---------------- Zweck ----------------
+\section*{Zweck}
+Dieses Dokument fasst die Lernerfahrungen aus dem Wasserstoffprojekt zusammen —
+erfasst aus der Praxis: Wasserstoff-Einblasung in ein Verbrennungsaggregat,
+das Ölthema im $\Hh$-Betrieb und der Betrieb eines konventionellen BHKW als
+Notstromaggregat in der Wohnsiedlung. Es dient als Checkliste für Auslegung,
+Betrieb und Sicherheit von $\Hh$-Systemen. Die Erfahrungspunkte stehen jeweils
+an erster Stelle; die Referenzwerte (Dichte, Zündenergie, Flammengeschwindigkeit,
+Moleküldurchmesser) sind Standardsdaten aus der Literatur.
+
+% ---------------- 1 ----------------
+\section{Wasserstoff steigt und sammelt sich oben}
+\label{sec:steigen}
+
+\beob{Persönliche Erfahrung aus dem Projekt: Wasserstoff sammelt sich
+\emph{oben}. $\Hh$ ist das leichteste Gas: $\rho(\Hh) \approx 0{,}084$\,kg/m$^3$
+(15\,$^{\circ}$C, 1\,atm), ca.\ 14--15-mal leichter als Luft, und steigt in
+geschlossenen Räumen sehr schnell in die höchsten Zonen.}
+
+Im Gegensatz zu Erdgas/CH$_4$ (schwerer als Luft, sammelt sich unten)
+bleibt $\Hh$ in den höchsten Bereichen eines Raums stehen.
+Referenzwerte: $\Hh$-Explosionsspanne 4--75\,vol\,\% (die breiteste unter den
+technisch relevanten Kraftstoffen), Zündenergie $\lesssim 0{,}02$\,mJ (sehr
+gering) — kleine Leckagen mit geringer Zündenergie sind gefährlich.
+
+\konseq{
+\begin{itemize}
+  \item $\Hh$-Detektoren an der \emph{höchsten} Stelle montieren, nicht auf Arbeitsniveau.
+  \item Abluft- / Lüftungsöffnungen \emph{oben}.
+  \item Keine Stauzonen in Mulden, Gruben, Leitungskanälen im $\Hh$-Raum
+        (dort sammelt sich $\Hh$ zwar nicht, aber ggf.\ schwerere Begleitgase).
+  \item Bei Leckage: \emph{oben} (Fenster, Luke, Dach) öffnen, nicht unten.
+  \item $\Hh$-Raum als \emph{Gefahrgut} klassifizieren: Zündquellen
+        (elektrische) intrinsisch sicher (Ex-Zone).
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+Hintergrund: $\Hh$-Dichte und Explosionsspanne:
+DIN/ISO-$\Hh$-Literatur, Standard-Verbrennungsbücher.}
+\status{Prüfpunkt — bei jedem $\Hh$-Betriebssystem zu prüfen.}
+
+% ---------------- 2 ----------------
+\section{Verbrennung: NO$_x$ ist das zentrale Emissions-Thema}
+\label{sec:nox}
+
+\beob{Bei der Verbrennung von Wasserstoff im Verbrennungsaggregat ist die
+NO$_x$-Bildung \emph{das} zentrale Emissions-Thema (persönliche Erfahrung).}
+
+$\Hh$ hat die höchste Laminarflammengeschwindigkeit aller Kraftstoffe
+(ca.\ 2,8--3,0\,m/s, ca.\ 8-fach von Benzin). Daraus folgt: hohe
+Flammentemperatur $\rightarrow$ thermische (Zeldovich-)NO$_x$-Bildung. Im
+Vergleich mit Fossil-Kraftstoffen:
+\emph{keine} CO-Vorläufer-NO$_x$ (kein Heteroatom), \emph{kein} Ruß/C-Partikel
+— aber viel thermisches NO$_x$.
+Das erlaubte $\lambda$-Fenster ist eng:
+mager ($\lambda$ groß) $\rightarrow$ hohe NO$_x$;
+fett ($\lambda$ klein) $\rightarrow$ Zündungsverhalten unzuverlässig
+(nahe der Explosionsspanne).
+
+\konseq{
+\begin{itemize}
+  \item $\Hh$-Verbrennung ist grundsätzlich ein NO$_x$-Thema, kein CO/Ruß-Thema.
+  \item Abgasnachbereitung (Katalysator/SCR) oder niedrige Flammentemperatur /
+        Verdünnungslauf nötig, um NO$_x$-Emission einzuhalten.
+  \item $\lambda$-Betriebsfenster ist die zentrale Steuergröße
+        (Zündungssicherheit vs.\ NO$_x$-Bildung) — kontinuierliche Messung.
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+Laminarflammengeschwindigkeit: Standardwerte ($\Hh$ 280--300\,cm/s, Benzin
+ca.\ 40\,cm/s); thermische NO$_x$-Bildung: Zeldovich-Gleichungen.}
+\status{Auslegungs-/Betriebspunkt: NO$_x$-Messung / Katalysator /
+$\lambda$-Fenster bei jedem $\Hh$-Verbrennungsaggregat zu bestimmen.}
+
+% ---------------- 3 ----------------
+\section{Einblasung: $\Hh$ verdrängt die nötige Luft — und sie soll \emph{ventilnah} erfolgen}
+\label{sec:einblasung}
+
+\beob{Wenn man $\Hh$ in den Verbrennungsraum (bzw.\ Ansaugtrakt) einbläst,
+dann \emph{verdrängt} das eingeblasene $\Hh$ einen Teil der nötigen
+Verbrennungsluft — dieser Volumen-Effekt ist nicht vernachlässigbar
+(persönliche Erfahrung).}
+
+\textbf{Zusätzlich — Einblasposition:} die Einblasung des Wasserstoffs soll
+\emph{ventilnah} geschehen (persönliche Erfahrung): kurz vor dem Einlassventil /
+im Einlasskanal, \emph{nicht} weitstromaufwärts im Ansaugtrakt.
+Gründe:
+\begin{itemize}
+  \item kurze Mischeinspritzstrecke $\rightarrow$ gleichmäßigere
+        Luft/$\Hh$-Verteilung über den Ventilhub,
+  \item weniger Rückzünd-Gefahr im Trakt,
+  \item weniger Einblasverluste (Druckabfall im Trakt) bei Lastwechsel.
+\end{itemize}
+
+Bei gleichem nominalem Luftdurchsatz wird der \emph{tatsächliche} Luftanteil
+durch das zugeführte $\Hh$-Volumen reduziert.
+Folgewirkung:
+\begin{itemize}
+  \item Das Zündungsmischungsverhältnis wird \emph{magerer} als kalkuliert
+        (Luftüberschuss $\uparrow$).
+  \item Die obere Leistungsgrenze kann sich verschieben — bei Einblasung kann
+        \emph{Luft} der limitierende Faktor sein, nicht $\Hh$.
+  \item Es existiert eine Obergrenze für den $\Hh$-Anteil in der Zündung —
+        ca.\ 19--20\,vol\,\% $\Hh$ im Einblasstrom (Standardwerte für
+        $\Hh$/Benzin-Ersatz).
+\end{itemize}
+
+\konseq{
+\begin{itemize}
+  \item $\Hh$-Einblasmaß aus \emph{übrig gebliebener} Luft berechnen (nicht
+        aus nominalem Luftdurchsatz).
+  \item Das $\lambda$-Fenster (Zündungssicherheit vs.\ NO$_x$-Bildung) bei der
+        Auslegung der $\Hh$-Einblasmenge berücksichtigen.
+  \item \emph{Einblasposition ventilnah}: Injektor kurz vor dem Einlassventil
+        bzw.\ im Einlasskanal; \emph{nicht} mittig im Ansaugtrakt
+        (s.~\S\ref{sec:einblasung}).
+  \item Einblasstrategie bewusst wählen:
+        Ansaugtrakt-Prämischung (Rückzünd-Risiko, NO$_x$-Bildung) vs.\
+        Direkteinblasung in den Verbrennungsraum (Einblaszeitfenster,
+        Rückzünd-, Flammenübertrag-, $\Hh$-Anteils-Grenze).
+  \item Einblasdruck hoch ($\gg$ Verbrennungsraum-Druck):
+        $\Hh$-Dichte bei 700\,bar ca.\ 41\,kg/m$^3$, bei 15\,$^{\circ}$C
+        (reales Gas, $Z\approx 0{,}79$) — $\Hh$-Einblasmasse wird
+        \emph{massenbasiert} dosiert, nicht volumenbasiert.
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+$\Hh$-Dichte 700\,bar ca.\ 41\,kg/m$^3$: \texttt{rechen/speicher\_vergleich.py};
+SAE J2395; Mischungs-/Zündungsgrenzen: Standardwerte.}
+\status{Auslegungs-/Betriebspunkt: $\Hh$-Anteils-Grenze, Einblasposition
+(\emph{ventilnah}), Einblasstrategie, Erfahrungswerte der Verbleibenden-Luft bei
+jedem $\Hh$-Einblasaggregat zu bestimmen.}
+
+% ---------------- 4 ----------------
+\section{Abdichtung: nicht unterschätzen}
+\label{sec:abdichtung}
+
+\beob{Die Abdichtung ist im Wasserstoffprojekt ein zentrales Thema
+(persönliche Erfahrung).}
+
+Hintergrund: $\Hh$ hat den kleinsten Moleküldurchmesser aller technisch
+relevanten Gase (kinetischer Durchmesser ca.\ 2,9\,\AA, kleiner als
+N$_2$ 3,64\,~\AA, O$_2$ 3,46\,~\AA, CH$_4$ 3,8\,~\AA).
+$\Hh$ \emph{permeiert} durch Elastomere und Fugen, die für schwerere Gase
+dicht sind. Ein $\Hh$-Dichtstoff, der für CH$_4$/N$_2$ passt, ist dafür
+\emph{nicht} geeignet.
+
+\konseq{
+\begin{itemize}
+  \item $\Hh$-Dichtheit kann \emph{nicht} aus herkömmlicher
+        (CH$_4$/N$_2$)-Dichtheit abgeleitet werden.
+  \item $\Hh$-gerechte Dichtstoffe (FFKM, PTFE, Graphit/Spiralwickel-
+        Metalldichtung, Metal-to-Metal);
+        \emph{keine} Standard-NBR-/EPDM-Dichtstoffe in $\Hh$-Dichtstellen.
+  \item Verschraubungen (Gewinde, Flansche, Schweißnähte):
+        $\Hh$-Kompatibilität der Dichtflächen prüfen
+        (ISO 16032, ISO 17087).
+  \item Laufende $\Hh$-Dichtheitsüberwachung ($\Hh$-Sensor, massen-basierte
+        Dichtheitsprüfung); Seifenblasentest \emph{nicht} als alleiniges
+        Prüfmittel ($\Hh$-Permeation ist zu schnell, um einen stabilen
+        Schlieren-Film zu bilden) — $\Hh$-Dichtheitsprüfung nach
+        ISO-17087-Verfahren.
+  \item Dichtheitsprüfungen (Drucktest, Helium-Lecktest,
+        $\Hh$-Sensor-Kalibrierung) im Wartungsplan führen.
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+Molekül-Durchmesser: Standardwerte (kinetischer Durchmesser:
+$\Hh$ 2,9\,\AA, N$_2$ 3,64\,~\AA, O$_2$ 3,46\,~\AA, CH$_4$ 3,8\,~\AA).
+ISO 16032, ISO 17087, SAE J2395.}
+\status{Dichtstoff-Auswahl, Wartungsplan, $\Hh$-Dichtheitsprüfung bei jedem
+$\Hh$-Aggregat zu klären.}
+
+% ---------------- 5 ----------------
+\section{Druckregelung der $\Hh$-Einblasung: ebenso nicht unterschätzen}
+\label{sec:druckregelung}
+
+\beob{Eine \emph{präzise} Druckregelung bei der $\Hh$-Einblasung ist im
+Wasserstoffprojekt ein zentrales Thema (persönliche Erfahrung).}
+
+Der Einblasdruck ist hoch ($\gg$ Verbrennungsraum-Druck); das
+Dosierverhältnis (Luft/$\Hh$) wird durch die Druckregelung
+\emph{direkt} beeinflusst. Eine ungenaue Druckregelung führt zu:
+\begin{itemize}
+  \item schwankendem $\lambda$-Fenster (Zündungssicherheit / NO$_x$-Bildung),
+  \item schwankendem Einblasverhältnis (Leistung, Abgase),
+  \item erhöhter Emissionsbelastung (bei mageren Betriebsfenstern NO$_x$,
+        bei fetten Zündungs-/Rückzünd-Risiko),
+  \item \emph{Sicherheitsrisiko} (Überdruck, nicht kontrollierbare
+        Emissionen).
+\end{itemize}
+
+\konseq{
+\begin{itemize}
+  \item \emph{Kombination}: Hochdruck-Druckregler + Fein-Druckregler +
+        Dosier-Ventil (elektromagnetische Injektoren) — sichert die
+        Druckregelung auch bei Lastwechsel im Aggregat.
+  \item \emph{Drucktransmitter} im Dosierkreis, Feedback in die Regelung
+        (geschlossener Regelkreis, kein Blindbetrieb).
+  \item \emph{Überdruckschutz} (Rissplatte / PSV) im Hochdruckkreis;
+        \emph{Druckabfall-Automatik} im Fallback.
+  \item \emph{Druckregel-Schleife} (Sensoren, Ventile, Ventil-Regler) bei
+        jedem Lastwechsel im BHKW / Motor prüfen.
+  \item \emph{Dichtheit} aller Druckregel-Elemente (Ventile, Schläuche,
+        Fittinge) — siehe \S\ref{sec:abdichtung}.
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+$\Hh$-Dichte 700\,bar ca.\ 41\,kg/m$^3$:
+\texttt{rechen/speicher\_vergleich.py};
+SAE J2395; ISO 16032, ISO 17087.}
+\status{Druckregelkreis (Druckregler, Drucktransmitter, Dosier-Ventile,
+Überdruckschutz, Druckabfall-Automatik) bei jedem $\Hh$-Einblasaggregat
+auszulegen, laufend abzuprüfen und im Wartungsplan zu führen.}
+
+% ---------------- 6 ----------------
+\section{Öl — im Wasserstoffbetrieb kein Nebenschauplatz mehr}
+\label{sec:oele}
+
+\beob{Öl im Wasserstoffbetrieb ist \emph{ebenfalls} ein zentrales Thema
+(persönliche Erfahrung).}
+
+Im Unterschied zur rein fossilen Verbrennung wirkt $\Hh$ in drei
+Richtungen auf das Schmier- und Kühlsystem des Aggregats:
+\begin{itemize}
+  \item $\Hh$-\emph{Diffusion} in das Öl:
+        $\Hh$-Moleküle (kinetischer Durchmesser 2,9\,\AA,
+        s.~\S\ref{sec:abdichtung}) dringen in die Ölphase ein und
+        degradieren die Ölqualität: Basenzahl fällt, Säurezahl steigt,
+        Viskosität verändert sich, Oxidation beschleunigt.
+  \item \emph{Wasser im Öl}: $\Hh$-Verbrennung erzeugt Wasser als
+        einziges Verbrennungsprodukt (vgl.\ \S\ref{sec:einblasung}):
+        Wasseranteil im Öl steigt $\rightarrow$ Emulgierung,
+        Schlamm-/Varnish-Neigung, Korrosion an nichtmetallischen
+        Ölkreis-Teilen.
+  \item \emph{Thermische Ölalterung}: hohe Flamm-/Abgastemperatur bei
+        $\Hh$-Verbrennung (vgl.\ \S\ref{sec:nox}) $\rightarrow$
+        spürbare Ölwärme, kurze Warmlauf-Zeiten im
+        Notstrom-/Lastwechsel-Regime beschleunigen die Ölalterung.
+\end{itemize}
+
+\konseq{
+\begin{itemize}
+  \item \emph{Ölspezifikation}: $\Hh$-kompatibles Öl
+        (Ester-/PAO-Basis) spezifizieren; nicht das Standard-Fossil-Öl
+        aus dem bisherigen Betrieb übernehmen.
+  \item \emph{Ölintervall}: für $\Hh$-Betrieb \emph{kürzer} ansetzen
+        als für Fossil; Ölanalyse im Wartungsplan (Basenzahl,
+        Viskosität, Wasseranteil, Schlamm-/Varnish-Neigung).
+  \item \emph{Ölkreis-Dichtheit}: Öl-Kühler, Ölwanne, Lagerdichtungen
+        als $\Hh$-Dichtstellen behandeln (s.~\S\ref{sec:abdichtung}).
+  \item \emph{Kaltstart-/Wärmetauscher-Auslegung}: Öl-Wärmetauscher
+        und Ölwarmhalte-Kreis im $\Hh$-Lastwechsel-Szenario (kurze
+        Warmlauf, hohe Lastwechsel) auslegen.
+  \item \emph{Geruchs-Budget}: Ölgeruch als \emph{zusätzliche}
+        Geruchsquelle neben Abgas (vgl.\ \S\ref{sec:operating}).
+\end{itemize}}
+\fund{\textbf{Praxis} aus dem Wasserstoffprojekt.
+$\Hh$--Öl-Wechselwirkung: Literatur zu $\Hh$-Verbrennungsmotoren
+($\Hh$-Einspritzung, $\Hh$-BHKW); kinetischer Durchmesser
+2,9\,\AA: Standardwerte (s.~\S\ref{sec:abdichtung}).}
+\status{Ölspezifikation, Ölintervall, Ölanalyse, Ölkreis-Dichtheit,
+Kaltstart-/Wärmehalt-Auslegung und Geruchs-Budget im Wartungsplan
+und in der Betriebsanleitung des Aggregats festzuhalten.}
+
+% ---------------- 7 ----------------
+\section{Betriebserfahrung: BHKW als Notstrom (Wohnsiedlung)}
+\label{sec:operating}
+
+\beob{Im Rahmen des Projekts betreiben wir ein konventionelles BHKW als
+Notstromaggregat in der Wohnsiedlung; beim Betrieb entsteht eine
+\emph{immens}e Geruchsbelästigung (persönliche Erfahrung).}
+
+Dieser Punkt ist \emph{unabhängig} vom $\Hh$-Thema —
+er betrifft die \emph{Betriebstauglichkeit} des Aggregats in einem
+\emph{direkten Wohnumfeld}:
+\begin{itemize}
+  \item \textbf{Geruch/Emission} bei Betrieb (Abgas, ggf.\
+        Kraftstoff-, Ölgeruch): für die Anwohner \emph{unverträglich}.
+  \item \textbf{Betriebszeitfenster} (Nacht, Wochenende, Testlauf):
+        Notstrom muss \emph{kurz} sein; der reguläre Test-Betrieb ist
+        für die Wohnsiedlung \emph{belastend}.
+\end{itemize}
+
+\konseq{
+\begin{itemize}
+  \item \textbf{Emissionsbelastung} der Wohnsiedlung \emph{vor}
+        Betrieb klären (Abgasgeruch, Partikel, ggf.\ CO$_2$-, Ölgeruch).
+  \item \textbf{Abgas-/Emissionsrichtung}: Abgas zur
+        \emph{niedrigsten} / \emph{am weitesten} entfernten Stelle
+        (nicht direkt auf Anwohner-Fenster / Terrasse zuschalten).
+  \item \textbf{Test-/Betriebs-Zyklus} im Wartungsplan
+        (kurze, kontrollierte Testläufe, \emph{kein} Dauerbetrieb
+        in der Wohnumgebung).
+\end{itemize}}
+\fund{\textbf{Persönliche Erfahrung} (BHKW als Notstrom in der
+Wohnsiedlung). Kein Normenbezug, keine Messung — reine
+Betriebserfahrung.}
+\status{Wohnsiedlung: Geruch, Emission, Betriebszeitfenster beim
+BHKW-Betrieb prüfen — separat von den $\Hh$-Spezifikationen dieses
+Dokuments.}
+
+% ---------------- Checkliste ----------------
+\section{Zusammenfassung — Checkliste}
+\label{sec:checkliste}
+
+\small
+\begin{tabular}{@{}p{4.2cm}p{8.8cm}@{}}
+\toprule
+\textbf{Punkt} & \textbf{Maßnahme im Betrieb} \\
+\midrule
+1.\ $\Hh$ steigt & Sensor oben, Abluft oben, keine Mulden, Ex-Zone \\
+2.\ NO$_x$ & $\lambda$-Fenster + laufende NO$_x$-Messung \\
+3.\ Einblasung & $\Hh$-Menge aus \emph{verbleibender} Luft; $\Hh$-Anteilsgrenze praktisch bestimmen \\
+4.\ Einblasposition & \emph{ventilnah} (kurz vor Einlassventil, nicht mittig im Ansaugtrakt) \\
+5.\ Abdichtung & $\Hh$-Dichtstoffe (FFKM/PTFE/Metal-to-Metal); ISO 16032/17087; laufende Prüfung \\
+6.\ Druckregelung & Hochdruck- + Feindruckregler + PSV + Drucktransmitter im Regelkreis \\
+7.\ Öl & $\Hh$-kompatibles Öl (Ester/PAO), kürzeres Ölintervall, Ölanalyse, Ölkreis-Dichtheit, Geruchs-Budget \\
+8.\ BHKW-Geruch & Abgas-/Emissionsrichtung, Test-Zyklen, Betriebszeitfenster in der Wohnsiedlung \\
+\bottomrule
+\end{tabular}
+
+% ---------------- Quellen ----------------
+\section*{Quellen}
+
+\begin{itemize}
+  \item \textbf{Persönliche Erfahrung} aus dem Wasserstoffprojekt
+        (Einblasung von $\Hh$ in ein Verbrennungsaggregat, BHKW-Betrieb in der
+        Wohnsiedlung) — alle Erfahrungspunkte in
+        \S\ref{sec:steigen}–\S\ref{sec:operating}.
+  \item \textbf{Standardwerte} (Dichte, Explosionsspanne, Zündenergie,
+        Laminarflammengeschwindigkeit, Moleküldurchmesser):
+        DIN/ISO-$\Hh$-Literatur (ISO 16032, ISO 17087, SAE J2395),
+        Standard-Verbrennungsbücher.
+  \item \textbf{Referenz} (intern):
+        \texttt{rechen/speicher\_vergleich.py} ($\Hh$-Dichte
+        700\,bar ca.\ 41\,kg/m$^3$);
+        \texttt{entwurf/paper\_bz\_flugbetrieb.tex}
+        V0.5 (Kontext, nicht hier zitiert).
+\end{itemize}
+
+\end{document}
