@@ -1,67 +1,116 @@
-# Wasserstoff — Brennstoffzellen + Axialflussmaschine
+# Wasserstoff: PEM-Brennstoffzellen-Stack für ein Flugzeug
 
-**Flugzeug-Einsatz.** Elektrifizierter Antrieb: Wasserstoff-Brennstoffzellen
-(BZ) als Energiequelle, Axialflussmaschine (AFM) als Antriebsmotor.
-Projektordner: `/home/cae/hermes/wasserstoff`
+Berechnung und Analyse eines 50-kW-PEM-Brennstoffzellen-Stacks für ein Kleinflugzeug.
+Die Arbeit reicht von der Recherche bis zum Bericht. Durchgeführt wurde sie mit KI-Agenten:
+Claude Code als Hauptagent, PI mit lokalem Sprachmodell zur Gegenkontrolle, Hermes für Recherche und Bericht.
+Die KI rechnet dabei nicht selbst. Sie schreibt den Code, der rechnet, startet ihn und dokumentiert jeden Schritt.
 
-## Zweck
+![Stack, Explosionsdarstellung](bericht/abbildungen/bz_stack_explosion.jpg)
 
-Den Antrieb als Ganzes denken und bemessen: Brennstoffzellen-System +
-Leistungselektronik + Axialfluss-Antrieb + Wasserstoffspeicher, auf ein
-konkretes Flugzeug abgestimmt. Kernfragen:
+> **Status:** Vorauslegung und Variantenvergleich, kein Festigkeitsnachweis.
+> Die Werkstoffwerte stammen aus der Literatur, nicht aus Datenblättern. Die Modelle sind 2D bzw. ein Einzelkanal.
 
-1. **Auslegepunkt** — welche Leistung, welches Flugprofil, welche Flugzeugklasse?
-2. **Brennstoffzelle** — BZ-Typ (PEM/H2), Stack-Größe, Effizienz, H2-Verbrauch,
-   Volumen/Masse, Abwärme, Degradation.
-3. **Axialflussmaschine** — Bauenform (Radialfluss vs. Axialfluss), Ø,
-   Polzahl, Magnetkonfiguration, Drehzahl, Masse/Dichte, Kühlung.
-4. **Systembilanz** — Masse, Volumen, Wirkungsgrad, Reichweite/Endurance,
-   H2-Nachschub, thermisches Management.
+## Der Stack
+
+| Größe | Wert |
+|---|---|
+| Leistung | 50 kW elektrisch |
+| Zellen | 250, je 280 cm² aktive Fläche |
+| Luftkanäle | 50 je Zelle, 1 × 0,4 mm |
+| Membran | 25 µm (NR-211), in v2 PTFE-verstärkt |
+| Verspannung | 8 Zugstangen M10, Stack rund 33 kg |
+
+## Ablauf
+
+1. **Recherche:** Literatur, Patente und Normen (`forschung/`). Daraus entstanden die Grundlagenkapitel des Berichts.
+2. **CAD-Modell in Blender:** parametrisch, zunächst um die Konstruktion zu verstehen (`cad/`).
+3. **Erste Berechnung:** Betriebspunkt, Membran, Gasverteilung und Ersatzmodell für den Flugbetrieb.
+4. **Modell anpassen:** Modellfehler korrigiert, daraus die optimierte Variante v2.
+5. **Zweite Berechnung mit Optimierung:** alt gegen neu, Stackmechanik, Verbrauch über die Mission.
+6. **Bericht und Vortrag:** `bericht/`.
+
+## Kernergebnisse
+
+| Thema | Ergebnis | Befund |
+|---|---|---|
+| Membran | NR-211 fließt bei behinderter Quelldehnung (Ausnutzung ≈ 3,5). Verstärkte Membran: Einspielen (Shakedown). Gegenrechnung mit ElmerFEM: +6 % | B-BZ-006, 007, 010 |
+| Gasverteilung (FluidX3D) | Ungleichverteilung max/min: U-Anordnung 2,15 → Z 1,17 → Z + 25-mm-Zone 1,07. Einzelkanal Re 291: Luft nach 21 mm auf 95 % Stacktemperatur | B-BZ-004, 005 |
+| Ersatzmodell Flugbetrieb | Gaußprozess über Leistung, Höhe, Temperatur, Feuchte → H₂, Abwärme, Kühlluft, Membran | B-BZ-008 |
+| Fluglasten (CS-23) | für die Membran unkritisch. Eigenfrequenzen 67/78 Hz liegen nahe der Propelleranregung | B-BZ-011 |
+| Vorspannung unter Temperatur/Feuchte | +19 % im Flug, −3 % kalt. Fest-feste Lagerung leitet 18 kN in den Rumpf → Fest-/Loslager, Tellerfedern | B-BZ-012 |
+| Variante v2 gegen v1 | Nettoleistung +2,7 %, Kühlerlüfter 12,3 → 0,8 kW | B-BZ-013 |
+| Montage, Transport, Einbau | Fallstoß aus 30 cm ≈ 200 g, Einbau-Lagefehler 0,5 mm → Stangen lose. Polster ≥ 30 mm | B-BZ-014 |
+| Verbrauch über die Mission (zwei Surrogate) | H₂ −2,1 % (ISA), −3,8 % (Heißtag). v1 hat beim Heißtag-Start 4,7 kW Defizit | B-BZ-015 |
+
+Details mit Messwert und Fundstelle stehen in [`BEFUNDE.md`](BEFUNDE.md), der Bericht ist [`bericht/bericht.pdf`](bericht/bericht.pdf).
 
 ## Aufbau
 
 | Ordner/Datei | Inhalt |
 |---|---|
-| `README.md` | diese Datei: Zweck, Scope, Aufbau |
-| `ERINNERUNGEN.md` | **meine Projekterinnerungen** — Kontext, offene Parameter, Entscheidungen, nächste Schritte (laufend gepflegt) |
-| `ENTWURF.md` | Systemübersicht + Sizing-Rahmen (Blockdiagramm, Leistungsfluss, Rahmenannahmen) |
-| `BEFUNDE.md` | Befund-Logik (Beobachtung · Messung · Fundstelle · Status) — was wir über das System/Modell wissen, auch wo es hakt |
-| `forschung/`  | **Forschung & Patente**: `research_stack.py` (abfragebares API-Kit), `PAPIERE.md` (Kuratiertes-Reading), `patente/` (Tabelle) |
-| `quellen/` | Referenzen: Datasheets, Papers, Normen, Vergleichsbauformen |
-| `rechen/` | Bemessungsskripte (Python), Modell, Sensitivitäten |
-| `entwurf/` | Geometrie/CAD-Referenzen, Ansichten |
-| `bericht/` | **LaTeX-Bericht, kapitelweise** (`kapitel/NN_*.tex`, `build.sh`, Anleitung: `bericht/ANLEITUNG.md`) |
-| `cad/` | **3D-Modell BZ-Stack** (Blender, parametrisch: `bz_stack.py` → `.blend`/`.glb`/`.stl` + Renderings), s. `cad/README.md` |
+| `bericht/` | LaTeX-Bericht, kapitelweise (`kapitel/`, `build.sh`, Anleitung `ANLEITUNG.md`). Kapitel 09a–09c: Berechnung, alt gegen neu, Lessons Learned |
+| `bericht/vortrag/` | Quellen des Firmenvortrags „Anwendung von KI an einem Beispiel“ (31 Folien mit Sprechernotizen) |
+| `bericht/linkedin/` | Artikelentwürfe |
+| `cad/` | parametrisches Blender-Modell `bz_stack.py`, Varianten v1 und `v2/`, Renderings, Exporte (`.blend`, `.glb`, `.stl`) |
+| `sim/betriebspunkt/` | 0D-Betriebspunkt: Polarisation, ISA-Atmosphäre, Luftkette mit Verdichter |
+| `sim/membran/` | 2D-FEM der Membran (eigener Löser), Gegenrechnung mit ElmerFEM (`elmer/`) |
+| `sim/gas/` | FluidX3D-Läufe: ganze Platte (Re-Leiter) und Einzelkanal thermisch, Video |
+| `sim/surrogat/` | Vollmodell und GP-Ersatzmodelle je Variante, Flugmission, Verbrauch |
+| `sim/stack_mechanik/` | 2D-Stack-FEM: Fluglasten, Vorspannung, Montage/Transport/Einbau, Fallstoß |
+| `sim/vergleich/` | Vergleich v1 gegen v2 über die ganze Rechenkette |
+| `sim/pi/` | Aufträge und Prüfberichte des lokalen Agenten PI |
+| `forschung/` | Recherche-Werkzeug `research_stack.py`, Literatur- und Patentlisten |
+| `entwurf/`, `rechen/` | ältere Entwürfe, Sizing-Skripte (Speicher, Axialflussmaschine) |
 
-## Research- & Patent-Stack (2026-10-08)
+### Dokumentation des Laufs
 
-Venv in `.venv/` (Python 3.12, `requests`, `semanticscholar`, `paperscraper`).
-Abfrage-Kit: `forschung/research_stack.py` — Quellen & Zustand:
+| Datei | vergleichbar mit … |
+|---|---|
+| [`sim/LAUFPROTOKOLL.md`](sim/LAUFPROTOKOLL.md) | Versuchsprotokoll: jeder Schritt, Irrwege eingeschlossen |
+| [`BEFUNDE.md`](BEFUNDE.md) | Prüfbericht: Beobachtung · Messung · Fundstelle · Status |
+| [`LESSONS_LEARNED.md`](LESSONS_LEARNED.md) | 8D-Report light: Fehler, Ursache, Maßnahme |
+| [`ERINNERUNGEN.md`](ERINNERUNGEN.md) | Schichtübergabe: Stand, offene Punkte, nächste Schritte |
 
-| Quelle | Status | Wie |
-|---|---|---|
-| **arXiv** | ✅ keyless | `... research_stack.py arxiv` |
-| **PubMed** | ✅ keyless | `... research_stack.py pubmed` |
-| **Semantic Scholar** | ⚠️ hart 429 ohne Key | `export S2_API_KEY=…` (kostenlos: api-key-form) |
-| **Google Patents** | ❌ hier bot-geblockt (503/400) | nur per Browser oder Proxy |
-| **EPO-OPS** | ✅ sauberer Pfad, kostenlos, 4M/Mon | `export OPS_TOKEN='<user> <key>'` → `... research_stack.py ops` |
-| SerpApi | ⏸ optional | `export SERPAPI_KEY=…` (Freemium-Credits) |
-| Crawl4AI/Playwright | ⏸ nicht installiert | nur falls JS-lastige Seiten |
+Die Agenten haben kein Gedächtnis über eine Sitzung hinaus. Was sie sich merken sollen, steht in diesen Dateien.
+
+## Nachrechnen
+
+Voraussetzungen: Python 3.12 mit `numpy`, `scipy`, `scikit-learn`, `matplotlib`. Für die einzelnen Teile zusätzlich
+Blender (CAD), ElmerFEM (Gegenrechnung), FluidX3D mit OpenCL-GPU (Strömung) und LaTeX (Bericht).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install numpy scipy scikit-learn matplotlib
+
+# CAD (Blender, ohne Oberfläche)
+cd cad && blender -b -P bz_stack.py                      # Variante v1
+blender -b -P bz_stack.py -- --variante=v2 --vorschau    # Variante v2
+
+# Berechnung
+python3 sim/betriebspunkt/betriebspunkt.py
+python3 sim/membran/membran_fem.py --membran nr211 --fall fl100
+python3 sim/stack_mechanik/stack_fem.py
+python3 sim/vergleich/vergleich_alt_neu.py
+python3 sim/surrogat/surrogat.py doe --n 300              # Stichproben aus dem Vollmodell
+python3 sim/surrogat/surrogat.py trainiere
+python3 sim/surrogat/surrogat.py verbrauch                # Verbrauch alt gegen neu, ISA
+python3 sim/gas/lauf_fluidx3d.py <fall>                   # Fälle in sim/gas/faelle/
+
+# Bericht
+cd bericht && ./build.sh alle
+```
+
+Die rohen FluidX3D-Feldausgaben (`*.bin`, rund 1,2 GB) sind nicht im Repository. Sie entstehen mit `lauf_fluidx3d.py` neu.
+Ausgewertete Bilder, Kennwerte und Logs sind enthalten.
 
 ## Konventionen
 
-- **Sprache:** Deutsch (Dokumente & Kommentare), englisch bei Fachbegriffen/Kennwerten.
-- **Befund statt Stille:** Mangel/Modellgrenze aufschreiben (in `BEFUNDE.md`) statt
-  still um die Ecke rechnen. Format: *Beobachtung · Messung · Fundstelle · Status*.
-- **Messung schlägt Schätzung:** Zahlen mit Fundquelle, keine bloßen Annahmen
-  ohne Kennzeichnung.
-- **Anbindung an `~/ai-workspace/cae_orchestrator`:** dort stehen die
-  Axialfluss-Bemessung (`ema_axial.py`), der FDM-Kern, die Welle-Logik und die
-  thermische Kette. Dieses Projekt ist die **Systemebene darüber** — Flugzeug +
-  BZ + AFM zusammen. Dorthin verweisen, nicht duplizieren.
+- **Sprache:** Deutsch, Fachbegriffe und Kennwerte gegebenenfalls englisch.
+- **Befund statt Stille:** Mängel und Modellgrenzen kommen in `BEFUNDE.md`, statt still umgangen zu werden.
+- **Messung schlägt Schätzung:** Zahlen mit Fundstelle, Annahmen gekennzeichnet.
+- **Handrechnung zu jeder FE-Zahl**, zweiter Löser wo möglich.
+- **Irrwege werden markiert, nicht gelöscht.**
 
-## Status
+## Lizenzen
 
-- [ ] Projekt aufgesetzt (08.10.2026), Struktur + Notizen initial
-- [x] **Offen:** Auslegepunkt (Flugzeug, Leistung, Flugprofil) — s. `ERINNERUNGEN.md`
-- [ ] Erste Sizing-Runde (BZ + AFM) nach Auswahl des Auslegepunkts (s. `ERINNERUNGEN.md`)
+Die Kopien von FluidX3D unter `sim/gas/fluidx3d*/` unterliegen der Lizenz von FluidX3D (Dr. Moritz Lehmann: Nutzung für öffentliche Forschung, Lehre und privat; siehe `LICENSE.md` dort). Die Kopien sind verändert.
+Privates Repository, alle Rechte vorbehalten.
